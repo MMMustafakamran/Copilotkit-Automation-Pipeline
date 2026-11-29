@@ -1,0 +1,9 @@
+# Flow B: a testing day (existing framework)
+
+1. **Read the docs first, drifted pages first.** `node .qa/tools/drift.mjs --out=drift` per repo; for every drifted page read the rendered page (all tabs, Code tab, links), apply the change to the harness verbatim (DRIFT §3), probe it, update its status and `FINDINGS.md`, then `drift.mjs --sync=<docPath>`, commit, push.
+2. **CI films the working pages:** `gh workflow run daily.yml -R <owner>/<repo> -f scope=all` (drift on, latest versions; never `ignore_drift` or `use_lockfile` on a normal day, DRIFT §1). Download that day's run(s) only.
+3. **Probe the pages that are not ✅.** Filming no longer re-tests them, so every testing day each ❌/⚠️ page is probed: `gh workflow run daily.yml -R <owner>/<repo> -f mode=probe` (every page, no clips) or locally `npx tsx ../.qa/tools/probe.mts <ids>`. A page that passes twice becomes ✅ (step 5).
+4. **A person watches every clip filmed today.** Clip review is never automated (CORE). For each clip the reviewer says: good, refilm (a glitch), or the page fails.
+5. **Act on what the reviewer said.** Refilm glitches (`-f pages=<ids>`, at most 3 rounds); each refilmed clip is watched again. A working page that now fails: probe twice, then status ❌, a finding, clip removed. A failing page whose probe now passes twice (step 3): status ✅, finding closed, film it.
+6. **Deliver:** `python 2-shared/qa-kit/pages/deliver.py --date <date> --from <run videos dir> --approved <clip ids the reviewer approved> --apply` copies those clips to `3-output/<date>/deliver/`. Uploading is done by hand by the owner; when a link is pasted back, it goes in the page's `links[].loom` with `links[].filmed`.
+7. **Tell the owner:** version change yes/no, drift pages and what was applied, status changes, new breaks (✅ pages now ❌), how many clips are in `deliver/`.

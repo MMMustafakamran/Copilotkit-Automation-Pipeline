@@ -1,0 +1,204 @@
+{
+ "_about": "The one place a harness's identity, ports and CI settings are written. REPOS.md, 2-shared/rules/PORTS.md and each harness's .github/workflows/daily.yml are generated from it: python 2-shared/qa-kit/registry.py gen. Never edit those by hand.",
+ "owner": "MMMustafakamran",
+ "reservedPorts": [
+  3000,
+  8000
+ ],
+ "templates": {
+  "react": "openai-agents-python/react",
+  "react-native": "openai-agents-python/react-native",
+  "vue": "openai-agents-python/vue",
+  "angular": "openai-agents-python/angular"
+ },
+ "repos": {
+  "openai-agents-python/angular": {
+   "repo": "copilotkit-openai-agents-python-angular",
+   "branch": "main",
+   "state": "active",
+   "framework": "OpenAI Agents (Python)",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/openai-agents-python",
+   "videoPrefix": "OAP-angular",
+   "ports": {
+    "4290": "frontend (ng serve)",
+    "4291": "ng serve for frontend-headless/ (Headless UI page only)",
+    "8290": "Copilot Runtime (frontend/server.ts), /threads mount",
+    "8291": "agent server (backend/agent_server.py), one AG-UI endpoint per agent"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8290); the browser posts to it across origins.",
+    "Each doc page is a route in `frontend/` with a chrome-free `<route>/demo`; doc snippets that don't compile are kept verbatim in `frontend/doc-verbatim/`.",
+    "The Headless UI page runs alone in `frontend-headless/` (4291): its verbatim code fails `ng serve` (FINDINGS.md #14).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).",
+    "`ng serve` type-checks: TypeScript errors in a page's code are dev blockers, not build-only findings."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "frontend-headless"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8291/health",
+     "8290/api/copilotkit/info",
+     "4290/"
+    ]
+   }
+  },
+  "openai-agents-python/vue": {
+   "repo": "copilotkit-openai-agents-python-vue",
+   "branch": "main",
+   "state": "active",
+   "framework": "OpenAI Agents (Python)",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue/openai-agents-python",
+   "videoPrefix": "OAI-vue",
+   "ports": {
+    "5130": "frontend (Vite)",
+    "8130": "runtime (my-copilot-app/server.openai.ts, one runtime per path prefix)",
+    "8131": "agent for the guide pages (backend/main.py)",
+    "8132": "page agents: chat (backend/pages_chat.py)",
+    "8134": "page agents: generative UI (backend/genui/app.py)",
+    "8135": "the Vue quickstart's own server.ts (quickstart route only)",
+    "8136": "page agents: shared state, HITL, sub-agents (backend/interact/app.py)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "The doc's ports 5173 / 8200 / 8000 are overridden. Page agents take 8132–8139; the runtime is one CopilotRuntime per path prefix (`/<page>/api/copilotkit`).",
+    "The Vue quickstart has no Vue steps or Python agent (FINDINGS #1): the runtime's `HttpAgent`s (`default`, `openai_agent`) and the agents behind them are harness wiring; the finding stands.",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`).",
+    "`vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "my-copilot-app",
+    "npm": [
+     "my-copilot-app"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8131/agent/health",
+     "8132/",
+     "8134/",
+     "8135/",
+     "8136/",
+     "8130/api/copilotkit/info",
+     "5130/"
+    ],
+    "probeShards": 3,
+    "syncNote": "runner Python 3.13; doc requires >=3.13",
+    "filmBlockedInput": true
+   }
+  },
+  "openai-agents-python/react": {
+   "repo": "copilotkit-openai-agents-python-react",
+   "branch": "main",
+   "state": "active",
+   "framework": "OpenAI Agents (Python)",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/openai-agents-python",
+   "videoPrefix": "OAP-react",
+   "ports": {
+    "3090": "frontend (Next.js; Copilot Runtime at /api/copilotkit)",
+    "8091": "quickstart agent (backend/main.py)",
+    "8092": "page agents group A: chat, look and feel, threads, frontend tools",
+    "8093": "page agents group B: generative UI",
+    "8094": "page agents group C: shared state, HITL, WebMCP, sub-agents"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Guide pages' agent names are registered in `frontend/harness/agents-{a,b,c}.ts` (no doc step registers them).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.local` (`AGENT_URL`).",
+    "`npm run dev` never type-checks: TS errors are build-only findings.",
+    "The doc's port 8000 is overridden with `--port` and its own `AGENT_URL`."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 6,
+    "syncNote": "runner Python 3.13; doc says 3.10+",
+    "health": [
+     "8091/agent/health",
+     "8092/docs",
+     "8093/docs",
+     "8094/docs",
+     "3090/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  },
+  "openai-agents-python/react-native": {
+   "repo": "copilotkit-openai-agents-python-react-native",
+   "branch": "main",
+   "state": "active",
+   "framework": "OpenAI Agents (Python)",
+   "ui": "react-native",
+   "docs": "https://docs.copilotkit.ai/react-native/openai-agents-python",
+   "videoPrefix": "OAP-rn",
+   "ports": {
+    "8300": "Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8300",
+    "8301": "quickstart Copilot Runtime (MyCopilotApp/server.ts, built-in agent)",
+    "8302": "page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent",
+    "8303": "Python agent server (backend/agent_server.py)",
+    "8309": "device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window"
+   },
+   "keys": [
+    "OPENAI_API_KEY"
+   ],
+   "notes": [
+    "The app is `MyCopilotApp/` (React Native CLI, Android). Each doc page is a screen in `MyCopilotApp/pages/<id>/`, opened with the deep link `copilotqa://page/<id>` (harness router `MyCopilotApp/App.tsx`).",
+    "The recorder films the doc and the code in Chromium and the demo on the Android emulator: `autorecorder/actions/android-mirror.ts` (started by `npm run record`) shows the screen in the demo window and `autorecorder/actions/android.actions.ts` drives the app over adb.",
+    "Probe on the emulator with `cd autorecorder && npm run probe -- <ids>` (tools/probe-android.mts; prompts and steps in tools/probe-prompts.json). One emulator runs one page at a time.",
+    "Build the debug APK with `bash tools/build-apk.sh` (on Windows it builds from a mirror in a short folder, `QA_BUILD_DIR`: the native build hits the 260-character path limit, and a `subst` drive breaks codegen).",
+    "Env files: `backend/.env` and `MyCopilotApp/.env` (`OPENAI_API_KEY`).",
+    "The doc's runtime port 8200 is overridden with its own `PORT`; guide pages' `localhost:8200` runtime URLs are `CHANGED:` to `10.0.2.2:<harness port>`."
+   ],
+   "ci": {
+    "template": "react-native",
+    "appDir": "MyCopilotApp",
+    "npm": [
+     "MyCopilotApp"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 4,
+    "probeShards": 4,
+    "probeTimeout": 120,
+    "syncNote": "runner Python 3.13; the doc gives no Python version",
+    "health": [
+     "8300/status",
+     "8301/api/copilotkit/info",
+     "8302/",
+     "8303/docs"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  }
+ }
+}

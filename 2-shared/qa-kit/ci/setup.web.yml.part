@@ -1,0 +1,93 @@
+      - name: Today's lockfiles from the plan job
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: plan
+          path: plan-out
+      - name: Use today's lockfiles (absent = the committed ones)
+        run: |
+          if [ -d plan-out/resolved ]; then cp -rv plan-out/resolved/. . ; else echo "no resolved lockfiles: installing the committed ones"; fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+@@LOCK_PATHS@@
+
+      # uv from PyPI: astral-sh/setup-uv kept failing on runners (504 on the release lookup,
+      # 300 s cache-lock timeouts). pip + PyPI is one plain download, retried.
+      - name: Install uv (PyPI)
+        run: |
+          for i in 1 2 3; do python3 -m pip install --user --quiet "uv==0.9.*" && break; echo "uv install attempt $i failed; retrying"; sleep 10; done
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/uv" --version
+      # Python from the runner's tool cache (actions/setup-python), never downloaded by uv:
+      # uv's own Python download (github.com release assets) kept failing on runners.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+@@UV_SYNC_STEPS@@
+
+      - name: Cache node_modules + Playwright browser
+        id: nm-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+@@NM_PATHS@@
+            ~/.cache/ms-playwright
+          key: nm-${{ runner.os }}-node22-v1-${{ hashFiles(@@LOCK_HASH@@) }}
+      - name: Install dependencies
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          for d in @@NPM_DIRS@@ autorecorder; do
+            if [ "${{ steps.nm-cache.outputs.cache-hit }}" = "true" ] && [ -d "$d/node_modules" ]; then echo "$d: node_modules from cache"; continue; fi
+            if [ -f "$d/package-lock.json" ]; then npm ci --prefix "$d" --no-audit --no-fund
+            else npm install --prefix "$d" --no-audit --no-fund; fi
+          done
+          # apt mirrors sometimes stall on runners: fail fast and retry instead of hanging.
+          echo 'Acquire::Retries "3"; Acquire::http::Timeout "30"; Acquire::https::Timeout "30";' | sudo tee /etc/apt/apt.conf.d/99net-timeouts > /dev/null
+          # --with-deps installs xvfb and the browser libraries.
+          for i in 1 2 3; do
+            (cd autorecorder && timeout 300 npx playwright install --with-deps chromium) && break
+            echo "playwright install attempt $i failed or stalled; retrying"; sleep 10
+          done
+          for i in 1 2 3; do
+            (cd autorecorder && timeout 300 npx playwright install chromium) && break
+            echo "chromium download attempt $i failed; retrying"; sleep 10
+          done
+          (cd autorecorder && node -e "const {chromium}=require('playwright'); require('fs').accessSync(chromium.executablePath()); console.log('chromium ok:', chromium.executablePath())")
+          command -v xvfb-run
+          # The CLI capture uses node-pty (no Linux prebuild, so npm builds it).
+          (cd autorecorder && node -e "require('node-pty'); console.log('node-pty ok')")
+
+      - name: Write env files (secrets from repo settings, never logged)
+        run: bash @@ENV_SCRIPT@@
+      - name: Repo prep before the servers start (ci/pre-start.sh, only if the repo has one)
+        run: if [ -f ci/pre-start.sh ]; then bash ci/pre-start.sh; else echo "no ci/pre-start.sh"; fi
+
+      - name: Start servers (start-all.sh)
+        run: |
+          set -euo pipefail
+          mkdir -p logs
+          nohup bash start-all.sh > logs/start-all.log 2>&1 &
+          for hp in @@HEALTH@@; do
+            port=${hp%%/*}; path=/${hp#*/}
+            ok=
+            tries=120; case "$port" in 8???) tries=48 ;; esac   # a dead backend costs 4 min, not 10
+            for i in $(seq 1 $tries); do
+              if [ "$path" = "/" ]; then curl -s -o /dev/null "http://localhost:$port/" && ok=1 && break
+              else curl -sf -o /dev/null "http://localhost:$port$path" && ok=1 && break; fi
+              sleep 5
+            done
+            if [ -z "$ok" ]; then
+              # The frontend is needed by every page; a backend only by its own pages (their clips
+              # then show the real error, e.g. a doc import that no longer installs).
+              case "$port" in @@FRONTEND_PORT@@) echo "::error::frontend :$port did not come up"; tail -n 40 logs/*.log; exit 1 ;; esac
+              echo "::warning::server on :$port did not come up; pages that use it will show the error"; tail -n 40 logs/*.log
+              continue
+            fi
+            echo "up: :$port$path"
+          done
+

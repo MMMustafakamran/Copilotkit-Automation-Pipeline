@@ -1,0 +1,178 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "QA assignment (one per repo)",
+ "type": "object",
+ "required": [
+  "framework",
+  "ui",
+  "repo",
+  "docBase",
+  "pages"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "framework": {
+   "type": "string",
+   "description": "e.g. LangGraph JS, Google ADK"
+  },
+  "ui": {
+   "enum": [
+    "react",
+    "vue",
+    "angular",
+    "react-native"
+   ]
+  },
+  "repo": {
+   "type": "string",
+   "description": "workspace folder, e.g. LangGraph-react"
+  },
+  "docBase": {
+   "type": "string",
+   "format": "uri",
+   "description": "prefix for page docPath, ends with /"
+  },
+  "versions": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   },
+   "description": "package -> version from FINDINGS.md Stack: line; @copilotkit/* go in the hard-failure block"
+  },
+  "testedContext": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "os": {
+     "type": "string"
+    },
+    "packageManager": {
+     "type": "string"
+    }
+   }
+  },
+  "pages": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "docPath",
+     "reachable",
+     "status",
+     "links"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+     },
+     "label": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "quickstart",
+       "guide"
+      ],
+      "default": "guide"
+     },
+     "group": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "section label; null = before the first section"
+     },
+     "child": {
+      "type": "boolean",
+      "description": "render with '- ' prefix"
+     },
+     "docPath": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "relative to docBase (may carry ?query) or an absolute URL"
+     },
+     "reachable": {
+      "enum": [
+       "sidebar",
+       "in-content",
+       "none"
+      ],
+      "description": "none = omitted from HTML and delivery"
+     },
+     "excluded": {
+      "type": "string",
+      "description": "owner took the page out of scope (reason); omitted from HTML, delivery and CI recording"
+     },
+     "reachableVia": {
+      "type": "string",
+      "description": "evidence for reachable: sidebar section label, or linking page URL + link text"
+     },
+     "status": {
+      "enum": [
+       "✅",
+       "⚠️",
+       "❌",
+       "N/A",
+       "–",
+       "python-only"
+      ]
+     },
+     "findings": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "FINDINGS.md numbers of the repo"
+     },
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "one short line each (Issue: / Note:)"
+     },
+     "links": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "clip",
+        "loom"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "clip": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "clip id = file stem = Loom title; null = not recorded yet"
+        },
+        "loom": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "pattern": "^https://www\\.loom\\.com/share/[0-9a-f]{32}$",
+         "description": "share link, pasted in by hand after the owner uploads the clip; null until then"
+        },
+        "filmed": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+         "description": "YYYY-MM-DD the clip was filmed; CI scope=auto re-films a working page when this is missing or 4+ days old"
+        }
+       }
+      },
+      "description": "clips of this page; only a working (✅) page has any"
+     }
+    }
+   }
+  }
+ }
+}

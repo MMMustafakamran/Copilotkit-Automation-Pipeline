@@ -1,0 +1,14 @@
+# Repos
+
+Generated from [registry.json](registry.json) by `python 2-shared/qa-kit/registry.py gen`. Do not edit: change the registry.
+
+GitHub owner: `MMMustafakamran`. One repo per framework and frontend. Only working pages are filmed. Rules: [2-shared/rules/CORE.md](2-shared/rules/CORE.md).
+
+| Folder | Repo | Branch | Docs | Ports | State |
+|---|---|---|---|---|---|
+| `1-frameworks/openai-agents-python/angular` | copilotkit-openai-agents-python-angular | main | [docs](https://docs.copilotkit.ai/angular/openai-agents-python) | 4290-4291 · 8290-8291 | active |
+| `1-frameworks/openai-agents-python/vue` | copilotkit-openai-agents-python-vue | main | [docs](https://docs.copilotkit.ai/vue/openai-agents-python) | 5130 · 8130-8132 · 8134-8136 | active |
+| `1-frameworks/openai-agents-python/react` | copilotkit-openai-agents-python-react | main | [docs](https://docs.copilotkit.ai/openai-agents-python) | 3090 · 8091-8094 | active |
+| `1-frameworks/openai-agents-python/react-native` | copilotkit-openai-agents-python-react-native | main | [docs](https://docs.copilotkit.ai/react-native/openai-agents-python) | 8300-8303 · 8309 | active |
+
+Template to copy for a new framework, by frontend: react → `openai-agents-python/react`, react-native → `openai-agents-python/react-native`, vue → `openai-agents-python/vue`, angular → `openai-agents-python/angular`.

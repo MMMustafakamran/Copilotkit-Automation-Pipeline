@@ -1,0 +1,17 @@
+# never committed
+4-private/*
+!4-private/README.md
+*.env
+*.env.*
+!.env.example
+# each framework harness is its own GitHub repo (its "repo" in registry.json); the reference harnesses are git submodules (.gitmodules)
+1-frameworks/*/*/
+# media and scratch
+3-output/**/runs/
+3-output/**/deliver/
+3-output/**/work/
+*.webm
+node_modules/
+__pycache__/
+.venv/
+plan-out/
