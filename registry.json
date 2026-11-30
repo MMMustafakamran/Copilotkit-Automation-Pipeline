@@ -1048,57 +1048,6 @@
     "envScript": "ci/write-env.sh"
    }
   },
-  "vue-quickstarts/vue": {
-   "repo": "copilotkit-vue-quickstarts-vue",
-   "branch": "main",
-   "state": "building",
-   "framework": "Vue quickstarts (every framework)",
-   "ui": "vue",
-   "docs": "https://docs.copilotkit.ai/vue",
-   "videoPrefix": "VQS",
-   "ports": {
-    "5180": "frontend (Vite)",
-    "8540": "runtime (my-copilot-app/server.openai.ts, one runtime per path prefix)",
-    "8541": "agent for the guide pages (backend/main.py)",
-    "8542": "page agents: chat (backend/pages_chat.py)",
-    "8544": "page agents: generative UI (backend/genui/app.py)",
-    "8545": "the Vue quickstart's own server.ts (quickstart route only)",
-    "8546": "page agents: shared state, HITL, sub-agents (backend/interact/app.py)"
-   },
-   "keys": [
-    "OPENAI_API_KEY",
-    "CPK_INTELLIGENCE_API_KEY"
-   ],
-   "notes": [
-    "The doc's ports 5173 / 8200 / 8000 are overridden. Page agents take 8132–8139; the runtime is one CopilotRuntime per path prefix (`/<page>/api/copilotkit`).",
-    "The Vue quickstart has no Vue steps or Python agent (FINDINGS #1): the runtime's `HttpAgent`s (`default`, `openai_agent`) and the agents behind them are harness wiring; the finding stands.",
-    "Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`).",
-    "`vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings."
-   ],
-   "ci": {
-    "template": "web",
-    "appDir": "my-copilot-app",
-    "npm": [
-     "my-copilot-app"
-    ],
-    "uv": [
-     "backend"
-    ],
-    "shards": 5,
-    "health": [
-     "8541/agent/health",
-     "8542/",
-     "8544/",
-     "8545/",
-     "8546/",
-     "8540/api/copilotkit/info",
-     "5180/"
-    ],
-    "probeShards": 3,
-    "syncNote": "runner Python 3.13; doc requires >=3.13",
-    "filmBlockedInput": true
-   }
-  },
   "claude-sdk-python/react-native": {
    "repo": "copilotkit-claude-sdk-python-react-native",
    "branch": "main",

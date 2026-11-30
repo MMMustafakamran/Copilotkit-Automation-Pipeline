@@ -123,13 +123,6 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8242 | page agents group A: chat, look and feel, threads, frontend tools |
 |  | 8243 | page agents group B: generative UI |
 |  | 8244 | page agents group C: shared state, HITL, WebMCP, sub-agents |
-| copilotkit-vue-quickstarts-vue (`vue-quickstarts/vue`) | 5180 | frontend (Vite) |
-|  | 8540 | runtime (my-copilot-app/server.openai.ts, one runtime per path prefix) |
-|  | 8541 | agent for the guide pages (backend/main.py) |
-|  | 8542 | page agents: chat (backend/pages_chat.py) |
-|  | 8544 | page agents: generative UI (backend/genui/app.py) |
-|  | 8545 | the Vue quickstart's own server.ts (quickstart route only) |
-|  | 8546 | page agents: shared state, HITL, sub-agents (backend/interact/app.py) |
 | copilotkit-claude-sdk-python-react-native (`claude-sdk-python/react-native`) | 8340 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8340 |
 |  | 8341 | quickstart Copilot Runtime (MyCopilotApp/server.ts, built-in agent) |
 |  | 8342 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page, each with its Claude agent |
