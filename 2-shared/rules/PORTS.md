@@ -130,12 +130,12 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8544 | page agents: generative UI (backend/genui/app.py) |
 |  | 8545 | the Vue quickstart's own server.ts (quickstart route only) |
 |  | 8546 | page agents: shared state, HITL, sub-agents (backend/interact/app.py) |
-| copilotkit-claude-sdk-python-react-native (`claude-sdk-python/react-native`) | 8340 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8300 |
+| copilotkit-claude-sdk-python-react-native (`claude-sdk-python/react-native`) | 8340 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8340 |
 |  | 8341 | quickstart Copilot Runtime (MyCopilotApp/server.ts, built-in agent) |
-|  | 8342 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent |
-|  | 8343 | Python agent server (backend/agent_server.py) |
+|  | 8342 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page, each with its Claude agent |
+|  | 8343 | Python agent server (backend/agent_server.py), every guide page's Claude Agent SDK agent |
 |  | 8349 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
-| copilotkit-claude-sdk-typescript-react-native (`claude-sdk-typescript/react-native`) | 8350 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8300 |
+| copilotkit-claude-sdk-typescript-react-native (`claude-sdk-typescript/react-native`) | 8350 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8350 |
 |  | 8351 | quickstart Copilot Runtime (MyCopilotApp/server.ts, built-in agent) |
 |  | 8352 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent |
 |  | 8353 | Python agent server (backend/agent_server.py) |
