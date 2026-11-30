@@ -259,8 +259,8 @@
    "ports": {
     "8320": "Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8320",
     "8321": "quickstart Copilot Runtime (MyCopilotApp/server.ts)",
-    "8322": "page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent",
-    "8323": "Python agent server (backend/agent_server.py)",
+    "8322": "page runtimes (MyCopilotApp/runtime/pages-server.ts, LangGraphAgent), one per guide page with an agent",
+    "8323": "Deep Agents server (`langgraph dev`, backend/langgraph.json), one graph per agent",
     "8329": "device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window"
    },
    "keys": [
@@ -272,7 +272,8 @@
     "Probe on the emulator with `cd autorecorder && npm run probe -- <ids>` (tools/probe-android.mts; prompts and steps in tools/probe-prompts.json). One emulator runs one page at a time.",
     "Build the debug APK with `bash tools/build-apk.sh` (on Windows it builds from a mirror in a short folder, `QA_BUILD_DIR`: the native build hits the 260-character path limit, and a `subst` drive breaks codegen).",
     "Env files: `backend/.env` and `MyCopilotApp/.env` (`OPENAI_API_KEY`).",
-    "The doc's runtime port 8200 is overridden with its own `PORT`; guide pages' `localhost:8200` runtime URLs are `CHANGED:` to `10.0.2.2:<harness port>`."
+    "The doc's runtime port 8200 is overridden with its own `PORT`; guide pages' `localhost:8200` runtime URLs are `CHANGED:` to `10.0.2.2:<harness port>`.",
+    "Each Deep Agents page's agent is the doc's code verbatim in `backend/*.py`, served by `langgraph dev` on 8323; pages with no agent code run on the quickstart runtime (8321)."
    ],
    "ci": {
     "template": "react-native",
