@@ -55,11 +55,13 @@ def port_span(ports):
 def repos_md(reg):
     rows = []
     for name, r in reg["repos"].items():
-        rows.append(f"| `1-frameworks/{name}` | {r['repo']} | {r['branch']} | "
+        # A repo entry's own `owner` overrides the top-level one; its row then names the owner.
+        repo = f"{r['owner']}/{r['repo']}" if r.get("owner") and r["owner"] != reg["owner"] else r["repo"]
+        rows.append(f"| `1-frameworks/{name}` | {repo} | {r['branch']} | "
                     f"[docs]({r['docs']}) | {port_span(r['ports'])} | {r['state']} |")
     return ("# Repos\n\nGenerated from [registry.json](registry.json) by `python 2-shared/qa-kit/registry.py gen`. "
             "Do not edit: change the registry.\n\n"
-            f"GitHub owner: `{reg['owner']}`. One repo per framework and frontend. Only working pages are filmed. Rules: "
+            f"GitHub owner: `{reg['owner']}` unless the row names another. One repo per framework and frontend. Only working pages are filmed. Rules: "
             "[2-shared/rules/CORE.md](2-shared/rules/CORE.md).\n\n"
             "| Folder | Repo | Branch | Docs | Ports | State |\n"
             "|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n"

@@ -2,7 +2,7 @@
 
 Generated from [registry.json](registry.json) by `python 2-shared/qa-kit/registry.py gen`. Do not edit: change the registry.
 
-GitHub owner: `MMMustafakamran`. One repo per framework and frontend. Only working pages are filmed. Rules: [2-shared/rules/CORE.md](2-shared/rules/CORE.md).
+GitHub owner: `MMMustafakamran` unless the row names another. One repo per framework and frontend. Only working pages are filmed. Rules: [2-shared/rules/CORE.md](2-shared/rules/CORE.md).
 
 | Folder | Repo | Branch | Docs | Ports | State |
 |---|---|---|---|---|---|
@@ -27,5 +27,9 @@ GitHub owner: `MMMustafakamran`. One repo per framework and frontend. Only worki
 | `1-frameworks/antigravity/vue` | copilotkit-antigravity-vue | main | [docs](https://docs.copilotkit.ai/vue/google-antigravity) | 5170 · 8530-8532 · 8534-8536 | building |
 | `1-frameworks/antigravity/angular` | copilotkit-antigravity-angular | main | [docs](https://docs.copilotkit.ai/angular/google-antigravity) | 4330-4331 · 8430-8431 | building |
 | `1-frameworks/antigravity/react-native` | copilotkit-antigravity-react-native | main | [docs](https://docs.copilotkit.ai/react-native/google-antigravity) | 8330-8333 · 8339 | building |
+| `1-frameworks/strands-typescript/angular` | AhmedSaeed5000/Strands-Typescript-Angular | main | [docs](https://docs.copilotkit.ai/angular/strands-typescript) | 4250-4251 · 8250-8251 | building |
+| `1-frameworks/strands-typescript/vue` | AhmedSaeed5000/Strands-Typescript-Vue | main | [docs](https://docs.copilotkit.ai/vue/strands-typescript) | 5140 · 8140-8141 · 8144-8146 | building |
+| `1-frameworks/strands-typescript/react` | AhmedSaeed5000/Strands-Typscript-React | main | [docs](https://docs.copilotkit.ai/strands-typescript) | 3110 · 8111-8113 | building |
+| `1-frameworks/strands-typescript/react-native` | AhmedSaeed5000/Strands-Typescript-React-Native | main | [docs](https://docs.copilotkit.ai/react-native/strands-typescript) | 8340-8343 · 8349 | building |
 
 Template to copy for a new framework, by frontend: react → `openai-agents-python/react`, react-native → `openai-agents-python/react-native`, vue → `openai-agents-python/vue`, angular → `openai-agents-python/angular`.
