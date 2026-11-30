@@ -43,10 +43,10 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8153 | page agents group B |
 |  | 8154 | page agents group C |
 | copilotkit-langgraph-typescript-react (`langgraph-typescript/react`) | 3160 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
-|  | 8161 | quickstart agent |
-|  | 8162 | page agents group A |
-|  | 8163 | page agents group B |
-|  | 8164 | page agents group C |
+|  | 8161 | quickstart agent (agent/, LangGraph CLI) |
+|  | 8162 | page agents group A (agent/group-a, LangGraph CLI) |
+|  | 8163 | page agents group B (agent/group-b, LangGraph CLI) |
+|  | 8164 | page agents group C (agent/group-c, LangGraph CLI) |
 | copilotkit-ag2-react (`ag2/react`) | 3170 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
 |  | 8171 | quickstart agent |
 |  | 8172 | page agents group A |
