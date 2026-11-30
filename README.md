@@ -24,7 +24,7 @@ REPOS.md                       generated from the registry
 4-private/                     never committed: keys
 ```
 
-Each framework harness is its own GitHub repo and its folder is gitignored here. The four `1-frameworks/openai-agents-python/` harnesses (`react`, `react-native`, `vue`, `angular`) are the references a new harness is copied from, one per frontend. They are linked here as git submodules: clone with `git clone --recurse-submodules` (or run `git submodule update --init` after cloning).
+Each framework harness is its own GitHub repo and its folder is gitignored here. The four `1-frameworks/openai-agents-python/` harnesses (`react`, `react-native`, `vue`, `angular`) are the references a new harness is copied from, one per frontend. Every harness is linked here as a git submodule once its repo is pushed, the references included: clone with `git clone --recurse-submodules` (or run `git submodule update --init` after cloning).
 
 `CLAUDE.md` (here and in each harness) loads the rules for anyone working on this repo with Claude Code.
 

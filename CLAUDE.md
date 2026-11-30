@@ -18,7 +18,7 @@ REPOS.md                       generated from the registry (never edited)
 4-private/                     never committed: .env (keys)
 ```
 
-**Each framework harness is its own GitHub repo**, named by its `repo` in `registry.json`. Its folder is gitignored in this repo: commit and push inside the harness folder, never here. The four `1-frameworks/openai-agents-python/` harnesses (`react`, `react-native`, `vue`, `angular`) are the references a new harness is copied from, one per frontend. They are linked here as git submodules: clone with `git clone --recurse-submodules` (or run `git submodule update --init` after cloning).
+**Each framework harness is its own GitHub repo**, named by its `repo` in `registry.json`. Its folder is gitignored in this repo: commit and push inside the harness folder, never here. The four `1-frameworks/openai-agents-python/` harnesses (`react`, `react-native`, `vue`, `angular`) are the references a new harness is copied from, one per frontend. Every harness is linked here as a git submodule once its repo is pushed (`git submodule add <repo url> 1-frameworks/<fw>/<ui>`), the references included: clone with `git clone --recurse-submodules` (or run `git submodule update --init` after cloning).
 
 Harness layout: `frontend/` or `my-copilot-app/` (one route per doc page) · `backend/` · `doc-snapshot/` · `autorecorder/` (`config/` and `actions/` are the harness's own; `core/` is generated) · `assignment.json` (one record per page: status, findings, and for a working page its clip) · `FINDINGS.md` · `ci/write-env.sh` · `start-all.sh` · `.qa/`, `CLAUDE.md` and `.github/workflows/daily.yml` (generated, never edited).
 

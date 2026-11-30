@@ -4,7 +4,7 @@
 *.env
 *.env.*
 !.env.example
-# each framework harness is its own GitHub repo (its "repo" in registry.json); the reference harnesses are git submodules (.gitmodules)
+# each framework harness is its own GitHub repo (its "repo" in registry.json); every pushed harness is linked as a git submodule (.gitmodules)
 1-frameworks/*/*/
 # media and scratch
 3-output/**/runs/
