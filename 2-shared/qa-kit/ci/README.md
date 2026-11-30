@@ -4,8 +4,8 @@ Each repo's `.github/workflows/daily.yml` is rendered from here by `registry.py`
 
 | File | What |
 |---|---|
-| `daily.web.yml.tmpl` | the workflow: plan → record / probe → report. `@@NAME@@` values come from the repo's `registry.json` entry (`ci`, `keys`, `ports`) |
-| `setup.web.yml.part` | the setup steps the record and probe jobs share (lockfiles, node, uv, install, env files, start servers); included twice by `@@include setup@@` |
+| `daily.web.yml.tmpl` | the workflow: plan → record / probe / smoke → report. `@@NAME@@` values come from the repo's `registry.json` entry (`ci`, `keys`, `ports`) |
+| `setup.web.yml.part` | the setup steps the record, probe and smoke jobs share (lockfiles, node, uv, install, env files, start servers); included by `@@include setup@@` |
 | `daily.react-native.yml.tmpl` | the React Native workflow: plan → build (APK) → record (emulator) → report; see *React Native* below |
 
 Per repo, only these are written by hand: the `ci` block of its registry entry, `ci/write-env.sh` (the env files CI writes from secrets) and, only if the repo needs one, `ci/pre-start.sh` (runner prep before `start-all.sh`, e.g. a root-owned path the doc hardcodes; the workflow skips it when absent).
@@ -36,6 +36,7 @@ Preview without writing: `python 2-shared/qa-kit/registry.py render <fw>/<ui>`.
 
 - Both templates film only working pages: the plan job drops every page whose `assignment.json` status is not ✅ (`mode=probe` still covers every page). `scope` is `auto` (every working page when a CopilotKit version changed, else only those whose clip is missing or 4+ days old) or `all`.
 - **Not run on GitHub from this workspace.** Before the first filming run of a repo, dispatch `mode=probe` once.
+- `mode=smoke` (web template): starts everything and loads every page once (`tools/smoke.mts`, headless, nothing typed or sent, no model calls); `smoke-summary.md` in the `smoke-<date>` artifact. Used after a build, before the first recording run.
 
 ## React Native
 
