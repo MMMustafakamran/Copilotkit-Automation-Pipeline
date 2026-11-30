@@ -455,9 +455,8 @@
    ],
    "notes": [
     "Guide pages' agent names are registered in `frontend/harness/agents-{a,b,c}.ts` (no doc step registers them).",
-    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.local` (`AGENT_URL`).",
     "`npm run dev` never type-checks: TS errors are build-only findings.",
-    "The doc's port 8000 is overridden with `--port` and its own `AGENT_URL`."
+    "`main.py` hardcodes port 8000 and the runtime route hardcodes the agent URL; both CHANGED to 8181. Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env` (`CPK_INTELLIGENCE_API_KEY`), `frontend/.env.local` (`OPENAI_TRANSCRIPTION_API_KEY`)."
    ],
    "ci": {
     "template": "web",
@@ -469,12 +468,12 @@
      "backend"
     ],
     "shards": 6,
-    "syncNote": "runner Python 3.13; doc says 3.10+",
+    "syncNote": "runner Python 3.13; doc says 3.12+",
     "health": [
-     "8181/agent/health",
-     "8182/docs",
-     "8183/docs",
-     "8184/docs",
+     "8181/",
+     "8182/",
+     "8183/",
+     "8184/",
      "3180/"
     ],
     "envScript": "ci/write-env.sh"
@@ -496,13 +495,12 @@
     "8194": "page agents group C: shared state, HITL, WebMCP, sub-agents"
    },
    "keys": [
-    "GOOGLE_API_KEY",
     "OPENAI_API_KEY",
     "CPK_INTELLIGENCE_API_KEY"
    ],
    "notes": [
     "Guide pages' agent names are registered in `frontend/harness/agents-{a,b,c}.ts` (no doc step registers them).",
-    "Env files: `backend/.env` (`GOOGLE_API_KEY`), `frontend/.env` (`CPK_INTELLIGENCE_API_KEY`), `frontend/.env.local` (`MCP_SERVER_URL`, `OPENAI_TRANSCRIPTION_API_KEY`).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`; the ADK agents run on OpenAI via LiteLlm), `frontend/.env` (`CPK_INTELLIGENCE_API_KEY`), `frontend/.env.local` (`MCP_SERVER_URL`, `OPENAI_TRANSCRIPTION_API_KEY`).",
     "`npm run dev` never type-checks: TS errors are build-only findings.",
     "The doc hardcodes port 8000 (runtime `HttpAgent` and `uv run main.py`); both are changed to 8191 (`CHANGED:`)."
    ],
@@ -611,6 +609,200 @@
      "8420/api/copilotkit/info",
      "4320/"
     ]
+   }
+  },
+  "google-adk/vue": {
+   "repo": "copilotkit-google-adk-vue",
+   "branch": "main",
+   "state": "building",
+   "framework": "Google ADK",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue/google-adk",
+   "videoPrefix": "ADK-vue",
+   "ports": {
+    "5150": "frontend (Vite)",
+    "8500": "runtime (my-copilot-app/server.openai.ts, one runtime per path prefix)",
+    "8501": "agent for the guide pages (backend/main.py)",
+    "8502": "page agents: chat (backend/pages_chat.py)",
+    "8504": "page agents: generative UI (backend/genui/app.py)",
+    "8505": "the Vue quickstart's own server.ts (quickstart route only)",
+    "8506": "page agents: shared state, HITL, sub-agents (backend/interact/app.py)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "The doc's ports 5173 / 8200 / 8000 are overridden. Page agents take 8132–8139; the runtime is one CopilotRuntime per path prefix (`/<page>/api/copilotkit`).",
+    "The Vue quickstart has no Vue steps or Python agent (FINDINGS #1): the runtime's `HttpAgent`s (`default`, `openai_agent`) and the agents behind them are harness wiring; the finding stands.",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`).",
+    "`vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "my-copilot-app",
+    "npm": [
+     "my-copilot-app"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8501/agent/health",
+     "8502/",
+     "8504/",
+     "8505/",
+     "8506/",
+     "8500/api/copilotkit/info",
+     "5150/"
+    ],
+    "probeShards": 3,
+    "syncNote": "runner Python 3.13; doc requires >=3.13",
+    "filmBlockedInput": true
+   }
+  },
+  "langgraph-typescript/vue": {
+   "repo": "copilotkit-langgraph-typescript-vue",
+   "branch": "main",
+   "state": "building",
+   "framework": "LangGraph (TypeScript)",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue/langgraph-typescript",
+   "videoPrefix": "LGT-vue",
+   "ports": {
+    "5160": "frontend (Vite)",
+    "8510": "runtime (my-copilot-app/server.openai.ts, one runtime per path prefix)",
+    "8511": "agent for the guide pages (backend/main.py)",
+    "8512": "page agents: chat (backend/pages_chat.py)",
+    "8514": "page agents: generative UI (backend/genui/app.py)",
+    "8515": "the Vue quickstart's own server.ts (quickstart route only)",
+    "8516": "page agents: shared state, HITL, sub-agents (backend/interact/app.py)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "The doc's ports 5173 / 8200 / 8000 are overridden. Page agents take 8132–8139; the runtime is one CopilotRuntime per path prefix (`/<page>/api/copilotkit`).",
+    "The Vue quickstart has no Vue steps or Python agent (FINDINGS #1): the runtime's `HttpAgent`s (`default`, `openai_agent`) and the agents behind them are harness wiring; the finding stands.",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`).",
+    "`vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "my-copilot-app",
+    "npm": [
+     "my-copilot-app"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8511/agent/health",
+     "8512/",
+     "8514/",
+     "8515/",
+     "8516/",
+     "8510/api/copilotkit/info",
+     "5160/"
+    ],
+    "probeShards": 3,
+    "syncNote": "runner Python 3.13; doc requires >=3.13",
+    "filmBlockedInput": true
+   }
+  },
+  "mastra/react": {
+   "repo": "copilotkit-mastra-react",
+   "branch": "main",
+   "state": "building",
+   "framework": "Mastra",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/mastra",
+   "videoPrefix": "MASTRA-react",
+   "ports": {
+    "3210": "frontend (Next.js; Copilot Runtime at /api/copilotkit)",
+    "8211": "quickstart agent (backend/main.py)",
+    "8212": "page agents group A: chat, look and feel, threads, frontend tools",
+    "8213": "page agents group B: generative UI",
+    "8214": "page agents group C: shared state, HITL, WebMCP, sub-agents"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Guide pages' agent names are registered in `frontend/harness/agents-{a,b,c}.ts` (no doc step registers them).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.local` (`AGENT_URL`).",
+    "`npm run dev` never type-checks: TS errors are build-only findings.",
+    "The doc's port 8000 is overridden with `--port` and its own `AGENT_URL`."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 6,
+    "syncNote": "runner Python 3.13; doc says 3.10+",
+    "health": [
+     "8211/agent/health",
+     "8212/docs",
+     "8213/docs",
+     "8214/docs",
+     "3210/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  },
+  "pydantic-ai/react": {
+   "repo": "copilotkit-pydantic-ai-react",
+   "branch": "main",
+   "state": "building",
+   "framework": "Pydantic AI",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/pydantic-ai",
+   "videoPrefix": "PYD-react",
+   "ports": {
+    "3220": "frontend (Next.js; Copilot Runtime at /api/copilotkit)",
+    "8221": "quickstart agent (backend/main.py)",
+    "8222": "page agents group A: chat, look and feel, threads, frontend tools",
+    "8223": "page agents group B: generative UI",
+    "8224": "page agents group C: shared state, HITL, WebMCP, sub-agents"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Guide pages' agent names are registered in `frontend/harness/agents-{a,b,c}.ts` (no doc step registers them).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.local` (`AGENT_URL`).",
+    "`npm run dev` never type-checks: TS errors are build-only findings.",
+    "The doc's port 8000 is overridden with `--port` and its own `AGENT_URL`."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 6,
+    "syncNote": "runner Python 3.13; doc says 3.10+",
+    "health": [
+     "8221/agent/health",
+     "8222/docs",
+     "8223/docs",
+     "8224/docs",
+     "3220/"
+    ],
+    "envScript": "ci/write-env.sh"
    }
   }
  }
