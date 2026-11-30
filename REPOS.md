@@ -27,5 +27,9 @@ GitHub owner: `MMMustafakamran`. One repo per framework and frontend. Only worki
 | `1-frameworks/antigravity/vue` | copilotkit-antigravity-vue | main | [docs](https://docs.copilotkit.ai/vue/google-antigravity) | 5170 · 8530-8539 | building |
 | `1-frameworks/antigravity/angular` | copilotkit-antigravity-angular | main | [docs](https://docs.copilotkit.ai/angular/google-antigravity) | 4330-4331 · 8430-8431 | building |
 | `1-frameworks/antigravity/react-native` | copilotkit-antigravity-react-native | main | [docs](https://docs.copilotkit.ai/react-native/google-antigravity) | 8330-8333 · 8339 | building |
+| `1-frameworks/deepagents/react` | copilotkit-deepagents-react | main | [docs](https://docs.copilotkit.ai/deepagents) | 3240 · 8241-8244 | building |
+| `1-frameworks/vue-quickstarts/vue` | copilotkit-vue-quickstarts-vue | main | [docs](https://docs.copilotkit.ai/vue) | 5180 · 8540-8542 · 8544-8546 | building |
+| `1-frameworks/claude-sdk-python/react-native` | copilotkit-claude-sdk-python-react-native | main | [docs](https://docs.copilotkit.ai/react-native/claude-sdk-python) | 8340-8343 · 8349 | building |
+| `1-frameworks/claude-sdk-typescript/react-native` | copilotkit-claude-sdk-typescript-react-native | main | [docs](https://docs.copilotkit.ai/react-native/claude-sdk-typescript) | 8350-8353 · 8359 | building |
 
 Template to copy for a new framework, by frontend: react → `openai-agents-python/react`, react-native → `openai-agents-python/react-native`, vue → `openai-agents-python/vue`, angular → `openai-agents-python/angular`.

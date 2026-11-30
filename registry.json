@@ -1001,6 +1001,203 @@
     ],
     "envScript": "ci/write-env.sh"
    }
+  },
+  "deepagents/react": {
+   "repo": "copilotkit-deepagents-react",
+   "branch": "main",
+   "state": "building",
+   "framework": "Deep Agents (Python)",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/deepagents",
+   "videoPrefix": "DPA-react",
+   "ports": {
+    "3240": "frontend (Next.js; Copilot Runtime at /api/copilotkit)",
+    "8241": "quickstart agent (backend/main.py)",
+    "8242": "page agents group A: chat, look and feel, threads, frontend tools",
+    "8243": "page agents group B: generative UI",
+    "8244": "page agents group C: shared state, HITL, WebMCP, sub-agents"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Guide pages' agent names are registered in `frontend/harness/agents-{a,b,c}.ts` (no doc step registers them).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.local` (`AGENT_URL`).",
+    "`npm run dev` never type-checks: TS errors are build-only findings.",
+    "The doc's port 8000 is overridden with `--port` and its own `AGENT_URL`."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 6,
+    "syncNote": "runner Python 3.13; doc says 3.10+",
+    "health": [
+     "8241/agent/health",
+     "8242/docs",
+     "8243/docs",
+     "8244/docs",
+     "3240/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  },
+  "vue-quickstarts/vue": {
+   "repo": "copilotkit-vue-quickstarts-vue",
+   "branch": "main",
+   "state": "building",
+   "framework": "Vue quickstarts (every framework)",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue",
+   "videoPrefix": "VQS",
+   "ports": {
+    "5180": "frontend (Vite)",
+    "8540": "runtime (my-copilot-app/server.openai.ts, one runtime per path prefix)",
+    "8541": "agent for the guide pages (backend/main.py)",
+    "8542": "page agents: chat (backend/pages_chat.py)",
+    "8544": "page agents: generative UI (backend/genui/app.py)",
+    "8545": "the Vue quickstart's own server.ts (quickstart route only)",
+    "8546": "page agents: shared state, HITL, sub-agents (backend/interact/app.py)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "The doc's ports 5173 / 8200 / 8000 are overridden. Page agents take 8132–8139; the runtime is one CopilotRuntime per path prefix (`/<page>/api/copilotkit`).",
+    "The Vue quickstart has no Vue steps or Python agent (FINDINGS #1): the runtime's `HttpAgent`s (`default`, `openai_agent`) and the agents behind them are harness wiring; the finding stands.",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`).",
+    "`vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "my-copilot-app",
+    "npm": [
+     "my-copilot-app"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8541/agent/health",
+     "8542/",
+     "8544/",
+     "8545/",
+     "8546/",
+     "8540/api/copilotkit/info",
+     "5180/"
+    ],
+    "probeShards": 3,
+    "syncNote": "runner Python 3.13; doc requires >=3.13",
+    "filmBlockedInput": true
+   }
+  },
+  "claude-sdk-python/react-native": {
+   "repo": "copilotkit-claude-sdk-python-react-native",
+   "branch": "main",
+   "state": "building",
+   "framework": "Claude Agent SDK (Python)",
+   "ui": "react-native",
+   "docs": "https://docs.copilotkit.ai/react-native/claude-sdk-python",
+   "videoPrefix": "CLS-rn",
+   "ports": {
+    "8340": "Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8300",
+    "8341": "quickstart Copilot Runtime (MyCopilotApp/server.ts, built-in agent)",
+    "8342": "page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent",
+    "8343": "Python agent server (backend/agent_server.py)",
+    "8349": "device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window"
+   },
+   "keys": [
+    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY"
+   ],
+   "notes": [
+    "No Anthropic key in CI: the Claude Agent SDK runs only on Anthropic models, so agent pages fail until an ANTHROPIC_API_KEY secret is added; not filmed until then.",
+    "The app is `MyCopilotApp/` (React Native CLI, Android). Each doc page is a screen in `MyCopilotApp/pages/<id>/`, opened with the deep link `copilotqa://page/<id>` (harness router `MyCopilotApp/App.tsx`).",
+    "The recorder films the doc and the code in Chromium and the demo on the Android emulator: `autorecorder/actions/android-mirror.ts` (started by `npm run record`) shows the screen in the demo window and `autorecorder/actions/android.actions.ts` drives the app over adb.",
+    "Probe on the emulator with `cd autorecorder && npm run probe -- <ids>` (tools/probe-android.mts; prompts and steps in tools/probe-prompts.json). One emulator runs one page at a time.",
+    "Build the debug APK with `bash tools/build-apk.sh` (on Windows it builds from a mirror in a short folder, `QA_BUILD_DIR`: the native build hits the 260-character path limit, and a `subst` drive breaks codegen).",
+    "Env files: `backend/.env` and `MyCopilotApp/.env` (`OPENAI_API_KEY`).",
+    "The doc's runtime port 8200 is overridden with its own `PORT`; guide pages' `localhost:8200` runtime URLs are `CHANGED:` to `10.0.2.2:<harness port>`."
+   ],
+   "ci": {
+    "template": "react-native",
+    "appDir": "MyCopilotApp",
+    "npm": [
+     "MyCopilotApp"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 4,
+    "probeShards": 4,
+    "probeTimeout": 120,
+    "syncNote": "runner Python 3.13; the doc gives no Python version",
+    "health": [
+     "8340/status",
+     "8341/api/copilotkit/info",
+     "8342/",
+     "8343/docs"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  },
+  "claude-sdk-typescript/react-native": {
+   "repo": "copilotkit-claude-sdk-typescript-react-native",
+   "branch": "main",
+   "state": "building",
+   "framework": "Claude Agent SDK (TypeScript)",
+   "ui": "react-native",
+   "docs": "https://docs.copilotkit.ai/react-native/claude-sdk-typescript",
+   "videoPrefix": "CLT-rn",
+   "ports": {
+    "8350": "Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8300",
+    "8351": "quickstart Copilot Runtime (MyCopilotApp/server.ts, built-in agent)",
+    "8352": "page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent",
+    "8353": "Python agent server (backend/agent_server.py)",
+    "8359": "device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window"
+   },
+   "keys": [
+    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY"
+   ],
+   "notes": [
+    "No Anthropic key in CI: the Claude Agent SDK runs only on Anthropic models, so agent pages fail until an ANTHROPIC_API_KEY secret is added; not filmed until then.",
+    "The app is `MyCopilotApp/` (React Native CLI, Android). Each doc page is a screen in `MyCopilotApp/pages/<id>/`, opened with the deep link `copilotqa://page/<id>` (harness router `MyCopilotApp/App.tsx`).",
+    "The recorder films the doc and the code in Chromium and the demo on the Android emulator: `autorecorder/actions/android-mirror.ts` (started by `npm run record`) shows the screen in the demo window and `autorecorder/actions/android.actions.ts` drives the app over adb.",
+    "Probe on the emulator with `cd autorecorder && npm run probe -- <ids>` (tools/probe-android.mts; prompts and steps in tools/probe-prompts.json). One emulator runs one page at a time.",
+    "Build the debug APK with `bash tools/build-apk.sh` (on Windows it builds from a mirror in a short folder, `QA_BUILD_DIR`: the native build hits the 260-character path limit, and a `subst` drive breaks codegen).",
+    "Env files: `backend/.env` and `MyCopilotApp/.env` (`OPENAI_API_KEY`).",
+    "The doc's runtime port 8200 is overridden with its own `PORT`; guide pages' `localhost:8200` runtime URLs are `CHANGED:` to `10.0.2.2:<harness port>`."
+   ],
+   "ci": {
+    "template": "react-native",
+    "appDir": "MyCopilotApp",
+    "npm": [
+     "MyCopilotApp"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 4,
+    "probeShards": 4,
+    "probeTimeout": 120,
+    "syncNote": "runner Python 3.13; the doc gives no Python version",
+    "health": [
+     "8350/status",
+     "8351/api/copilotkit/info",
+     "8352/",
+     "8353/docs"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
   }
  }
 }
