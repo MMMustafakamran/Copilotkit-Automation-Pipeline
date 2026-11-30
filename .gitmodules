@@ -40,3 +40,6 @@
 [submodule "1-frameworks/google-adk/vue"]
 	path = 1-frameworks/google-adk/vue
 	url = https://github.com/MMMustafakamran/copilotkit-google-adk-vue.git
+[submodule "1-frameworks/langgraph-typescript/vue"]
+	path = 1-frameworks/langgraph-typescript/vue
+	url = https://github.com/MMMustafakamran/copilotkit-langgraph-typescript-vue.git
