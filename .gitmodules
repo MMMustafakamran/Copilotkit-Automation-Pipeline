@@ -19,3 +19,21 @@
 [submodule "1-frameworks/langgraph-typescript/react"]
 	path = 1-frameworks/langgraph-typescript/react
 	url = https://github.com/MMMustafakamran/copilotkit-langgraph-typescript-react.git
+[submodule "1-frameworks/langgraph-python/react"]
+	path = 1-frameworks/langgraph-python/react
+	url = https://github.com/MMMustafakamran/copilotkit-langgraph-python-react.git
+[submodule "1-frameworks/ag2/react"]
+	path = 1-frameworks/ag2/react
+	url = https://github.com/MMMustafakamran/copilotkit-ag2-react.git
+[submodule "1-frameworks/agno/react"]
+	path = 1-frameworks/agno/react
+	url = https://github.com/MMMustafakamran/copilotkit-agno-react.git
+[submodule "1-frameworks/google-adk/react"]
+	path = 1-frameworks/google-adk/react
+	url = https://github.com/MMMustafakamran/copilotkit-google-adk-react.git
+[submodule "1-frameworks/ag2/angular"]
+	path = 1-frameworks/ag2/angular
+	url = https://github.com/MMMustafakamran/copilotkit-ag2-angular.git
+[submodule "1-frameworks/agno/angular"]
+	path = 1-frameworks/agno/angular
+	url = https://github.com/MMMustafakamran/copilotkit-agno-angular.git
