@@ -425,7 +425,7 @@
     "shards": 6,
     "syncNote": "runner Python 3.13; doc says 3.10+",
     "health": [
-     "8171/agent/health",
+     "8171/docs",
      "8172/docs",
      "8173/docs",
      "8174/docs",
