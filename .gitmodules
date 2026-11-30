@@ -43,3 +43,6 @@
 [submodule "1-frameworks/langgraph-typescript/vue"]
 	path = 1-frameworks/langgraph-typescript/vue
 	url = https://github.com/MMMustafakamran/copilotkit-langgraph-typescript-vue.git
+[submodule "1-frameworks/antigravity/react-native"]
+	path = 1-frameworks/antigravity/react-native
+	url = https://github.com/MMMustafakamran/copilotkit-antigravity-react-native.git
