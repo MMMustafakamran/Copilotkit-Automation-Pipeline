@@ -496,7 +496,12 @@ jobs:
         run: |
           if [ ! -x ~/ffmpeg-static/ffprobe ]; then
             mkdir -p ~/ffmpeg-static
-            curl -fsSL --retry 3 https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar -xJ --strip-components=1 -C ~/ffmpeg-static
+            if ! curl -fsSL --retry 2 --connect-timeout 20 --max-time 300 https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar -xJ --strip-components=1 -C ~/ffmpeg-static; then
+              echo "static ffmpeg download failed: using apt"
+              sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+              ln -sf "$(command -v ffmpeg)" ~/ffmpeg-static/ffmpeg
+              ln -sf "$(command -v ffprobe)" ~/ffmpeg-static/ffprobe
+            fi
           fi
           echo "$HOME/ffmpeg-static" >> "$GITHUB_PATH"
 
