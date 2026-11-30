@@ -23,5 +23,9 @@ GitHub owner: `MMMustafakamran`. One repo per framework and frontend. Only worki
 | `1-frameworks/langgraph-typescript/vue` | copilotkit-langgraph-typescript-vue | main | [docs](https://docs.copilotkit.ai/vue/langgraph-typescript) | 5160 · 8510-8515 | building |
 | `1-frameworks/mastra/react` | copilotkit-mastra-react | main | [docs](https://docs.copilotkit.ai/mastra) | 3210 · 8211 | building |
 | `1-frameworks/pydantic-ai/react` | copilotkit-pydantic-ai-react | main | [docs](https://docs.copilotkit.ai/pydantic-ai) | 3220 · 8221-8224 | building |
+| `1-frameworks/antigravity/react` | copilotkit-antigravity-react | main | [docs](https://docs.copilotkit.ai/google-antigravity) | 3230 · 8231-8234 | building |
+| `1-frameworks/antigravity/vue` | copilotkit-antigravity-vue | main | [docs](https://docs.copilotkit.ai/vue/google-antigravity) | 5170 · 8530-8532 · 8534-8536 | building |
+| `1-frameworks/antigravity/angular` | copilotkit-antigravity-angular | main | [docs](https://docs.copilotkit.ai/angular/google-antigravity) | 4330-4331 · 8430-8431 | building |
+| `1-frameworks/antigravity/react-native` | copilotkit-antigravity-react-native | main | [docs](https://docs.copilotkit.ai/react-native/google-antigravity) | 8330-8333 · 8339 | building |
 
 Template to copy for a new framework, by frontend: react → `openai-agents-python/react`, react-native → `openai-agents-python/react-native`, vue → `openai-agents-python/vue`, angular → `openai-agents-python/angular`.
