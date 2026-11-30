@@ -67,3 +67,6 @@
 [submodule "1-frameworks/claude-sdk-typescript/react-native"]
 	path = 1-frameworks/claude-sdk-typescript/react-native
 	url = https://github.com/MMMustafakamran/copilotkit-claude-sdk-typescript-react-native.git
+[submodule "1-frameworks/deepagents/react"]
+	path = 1-frameworks/deepagents/react
+	url = https://github.com/MMMustafakamran/copilotkit-deepagents-react.git

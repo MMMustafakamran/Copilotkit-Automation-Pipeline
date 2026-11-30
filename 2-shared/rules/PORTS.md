@@ -119,10 +119,10 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8333 | Python agent server (backend/agent_server.py) |
 |  | 8339 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
 | copilotkit-deepagents-react (`deepagents/react`) | 3240 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
-|  | 8241 | quickstart agent (backend/main.py) |
-|  | 8242 | page agents group A: chat, look and feel, threads, frontend tools |
-|  | 8243 | page agents group B: generative UI |
-|  | 8244 | page agents group C: shared state, HITL, WebMCP, sub-agents |
+|  | 8241 | quickstart agent (backend/main.py, FastAPI tab) |
+|  | 8242 | page agents group A (backend/a, langgraph dev; also the quickstart Deep Agent tab's sample_agent) |
+|  | 8243 | page agents group B (backend/b, langgraph dev): generative UI |
+|  | 8244 | page agents group C (backend/c, langgraph dev): shared state, human-in-the-loop |
 | copilotkit-claude-sdk-python-react-native (`claude-sdk-python/react-native`) | 8340 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8340 |
 |  | 8341 | quickstart Copilot Runtime (MyCopilotApp/server.ts, built-in agent) |
 |  | 8342 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page, each with its Claude agent |
