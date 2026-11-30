@@ -46,3 +46,18 @@
 [submodule "1-frameworks/antigravity/react-native"]
 	path = 1-frameworks/antigravity/react-native
 	url = https://github.com/MMMustafakamran/copilotkit-antigravity-react-native.git
+[submodule "1-frameworks/mastra/react"]
+	path = 1-frameworks/mastra/react
+	url = https://github.com/MMMustafakamran/copilotkit-mastra-react.git
+[submodule "1-frameworks/pydantic-ai/react"]
+	path = 1-frameworks/pydantic-ai/react
+	url = https://github.com/MMMustafakamran/copilotkit-pydantic-ai-react.git
+[submodule "1-frameworks/antigravity/react"]
+	path = 1-frameworks/antigravity/react
+	url = https://github.com/MMMustafakamran/copilotkit-antigravity-react.git
+[submodule "1-frameworks/antigravity/vue"]
+	path = 1-frameworks/antigravity/vue
+	url = https://github.com/MMMustafakamran/copilotkit-antigravity-vue.git
+[submodule "1-frameworks/antigravity/angular"]
+	path = 1-frameworks/antigravity/angular
+	url = https://github.com/MMMustafakamran/copilotkit-antigravity-angular.git
