@@ -496,14 +496,15 @@
     "8194": "page agents group C: shared state, HITL, WebMCP, sub-agents"
    },
    "keys": [
+    "GOOGLE_API_KEY",
     "OPENAI_API_KEY",
     "CPK_INTELLIGENCE_API_KEY"
    ],
    "notes": [
     "Guide pages' agent names are registered in `frontend/harness/agents-{a,b,c}.ts` (no doc step registers them).",
-    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.local` (`AGENT_URL`).",
+    "Env files: `backend/.env` (`GOOGLE_API_KEY`), `frontend/.env` (`CPK_INTELLIGENCE_API_KEY`), `frontend/.env.local` (`MCP_SERVER_URL`, `OPENAI_TRANSCRIPTION_API_KEY`).",
     "`npm run dev` never type-checks: TS errors are build-only findings.",
-    "The doc's port 8000 is overridden with `--port` and its own `AGENT_URL`."
+    "The doc hardcodes port 8000 (runtime `HttpAgent` and `uv run main.py`); both are changed to 8191 (`CHANGED:`)."
    ],
    "ci": {
     "template": "web",
@@ -515,9 +516,9 @@
      "backend"
     ],
     "shards": 6,
-    "syncNote": "runner Python 3.13; doc says 3.10+",
+    "syncNote": "runner Python 3.13; doc says 3.12+",
     "health": [
-     "8191/agent/health",
+     "8191/docs",
      "8192/docs",
      "8193/docs",
      "8194/docs",
