@@ -10,3 +10,12 @@
 [submodule "1-frameworks/openai-agents-python/angular"]
 	path = 1-frameworks/openai-agents-python/angular
 	url = https://github.com/MMMustafakamran/copilotkit-openai-agents-python-angular.git
+[submodule "1-frameworks/langgraph-python/react-native"]
+	path = 1-frameworks/langgraph-python/react-native
+	url = https://github.com/MMMustafakamran/copilotkit-langgraph-python-react-native.git
+[submodule "1-frameworks/deepagents/react-native"]
+	path = 1-frameworks/deepagents/react-native
+	url = https://github.com/MMMustafakamran/copilotkit-deepagents-react-native.git
+[submodule "1-frameworks/langgraph-typescript/react"]
+	path = 1-frameworks/langgraph-typescript/react
+	url = https://github.com/MMMustafakamran/copilotkit-langgraph-typescript-react.git

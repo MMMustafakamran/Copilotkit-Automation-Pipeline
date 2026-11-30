@@ -14,7 +14,7 @@ This file is the only one every job loads. Add the file for the job at hand:
 | Recorder actions and clips | [packs/clip.md](packs/clip.md) |
 
 - Section names such as `QA-RULES §8a`, `DRIFT §3` or `Flow A8` are stable IDs, cited in rule text and code comments. [INDEX.md](INDEX.md) says which file holds each one.
-- **One GitHub repo per framework harness.** `1-frameworks/<fw>/<ui>/` is its own git repo (named by its `repo` in `registry.json`) and is gitignored in this workspace repo; commit, push and run CI inside it. The `openai-agents-python` harnesses (react, react-native, vue, angular) are the references, linked as git submodules.
+- **One GitHub repo per framework harness.** `1-frameworks/<fw>/<ui>/` is its own git repo (named by its `repo` in `registry.json`) and is gitignored in this workspace repo; commit, push and run CI inside it. The `openai-agents-python` harnesses (react, react-native, vue, angular) are the references. Every harness is linked here as a git submodule once its repo is pushed.
 - Repos, ports, docs URLs and keys per repo: `registry.json` at the workspace root. `REPOS.md` and [PORTS.md](PORTS.md) are generated from it.
 - **Only working pages are filmed.** A failing page is built, probed, given a status and logged in `FINDINGS.md`; it gets no clip. A clip is the docs page, the code and the demo, nothing else. Finished clips are collected in `3-output/<date>/deliver/` and the owner uploads them by hand.
 - **Every clip is watched by a person before it is uploaded.** Reviewing clips is never automated and never handed to a script or a model: judging whether a recording really shows the page working needs a human. Tools may film, list and copy clips; they never pass or fail one.

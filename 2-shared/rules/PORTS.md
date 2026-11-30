@@ -38,10 +38,10 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8323 | Deep Agents server (`langgraph dev`, backend/langgraph.json), one graph per agent |
 |  | 8329 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
 | copilotkit-langgraph-python-react (`langgraph-python/react`) | 3150 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
-|  | 8151 | quickstart agent |
-|  | 8152 | page agents group A |
-|  | 8153 | page agents group B |
-|  | 8154 | page agents group C |
+|  | 8151 | quickstart agent (backend/main.py, FastAPI tab) |
+|  | 8152 | page agents group A (backend/a, langgraph dev; also the quickstart LangSmith-tab sample_agent) |
+|  | 8153 | page agents group B (backend/b, langgraph dev) |
+|  | 8154 | page agents group C (backend/c, langgraph dev) |
 | copilotkit-langgraph-typescript-react (`langgraph-typescript/react`) | 3160 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
 |  | 8161 | quickstart agent (agent/, LangGraph CLI) |
 |  | 8162 | page agents group A (agent/group-a, LangGraph CLI) |

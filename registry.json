@@ -307,10 +307,10 @@
    "videoPrefix": "LGP-react",
    "ports": {
     "3150": "frontend (Next.js; Copilot Runtime at /api/copilotkit)",
-    "8151": "quickstart agent",
-    "8152": "page agents group A",
-    "8153": "page agents group B",
-    "8154": "page agents group C"
+    "8151": "quickstart agent (backend/main.py, FastAPI tab)",
+    "8152": "page agents group A (backend/a, langgraph dev; also the quickstart LangSmith-tab sample_agent)",
+    "8153": "page agents group B (backend/b, langgraph dev)",
+    "8154": "page agents group C (backend/c, langgraph dev)"
    },
    "keys": [
     "OPENAI_API_KEY",
@@ -318,9 +318,9 @@
    ],
    "notes": [
     "Guide pages' agent names are registered in `frontend/harness/agents-{a,b,c}.ts` (no doc step registers them).",
-    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.local` (`AGENT_URL`).",
     "`npm run dev` never type-checks: TS errors are build-only findings.",
-    "The doc's port 8000 is overridden with `--port` and its own `AGENT_URL`."
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.local` (`LANGGRAPH_DEPLOYMENT_URL`, `CPK_INTELLIGENCE_API_KEY`, `OPENAI_TRANSCRIPTION_API_KEY`).",
+    "The doc's ports 8000 / 8123 are overridden with `--port` and its own `LANGGRAPH_DEPLOYMENT_URL`."
    ],
    "ci": {
     "template": "web",
@@ -334,10 +334,10 @@
     "shards": 6,
     "syncNote": "runner Python 3.13; doc says 3.10+",
     "health": [
-     "8151/agent/health",
-     "8152/docs",
-     "8153/docs",
-     "8154/docs",
+     "8151/health",
+     "8152/ok",
+     "8153/ok",
+     "8154/ok",
      "3150/"
     ],
     "envScript": "ci/write-env.sh"

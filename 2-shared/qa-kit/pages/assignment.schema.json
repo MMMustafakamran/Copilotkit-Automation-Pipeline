@@ -123,6 +123,10 @@
        "python-only"
       ]
      },
+     "probed": {
+      "type": "boolean",
+      "description": "false = status not yet confirmed by a CI run (set from reading the docs); removed once a recording or probe run confirms it"
+     },
      "findings": {
       "type": "array",
       "items": {
