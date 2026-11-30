@@ -91,11 +91,13 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8222 | page agents group A: chat, look and feel, threads, frontend tools |
 |  | 8223 | page agents group B: generative UI |
 |  | 8224 | page agents group C: shared state, HITL, WebMCP, sub-agents |
-| copilotkit-antigravity-react (`antigravity/react`) | 3230 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
+| copilotkit-antigravity-react (`antigravity/react`) | 3230 | frontend (Next.js; Copilot Runtime at /api/copilotkit*) |
 |  | 8231 | quickstart agent (backend/main.py) |
-|  | 8232 | page agents group A: chat, look and feel, threads, frontend tools |
-|  | 8233 | page agents group B: generative UI |
-|  | 8234 | page agents group C: shared state, HITL, WebMCP, sub-agents |
+|  | 8232 | Shared State agent (backend/shared_state_main.py; also Render agent state) |
+|  | 8233 | Sub-agents supervisor (backend/subagents_main.py) |
+|  | 8234 | Tool Call Rendering agent (backend/tool_rendering_main.py) |
+|  | 8235 | A2UI / JSON Render / Hashbrown / Open Generative UI agents (backend/r5_main.py) |
+|  | 8236 | Components as Tools, Agent Read-Only Context, Reasoning agents (backend/r6_main.py) |
 | copilotkit-antigravity-vue (`antigravity/vue`) | 5170 | frontend (Vite) |
 |  | 8530 | runtime (my-copilot-app/server.openai.ts, one runtime per path prefix) |
 |  | 8531 | agent for the guide pages (backend/main.py) |
