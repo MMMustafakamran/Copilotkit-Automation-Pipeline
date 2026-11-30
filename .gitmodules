@@ -61,3 +61,9 @@
 [submodule "1-frameworks/antigravity/angular"]
 	path = 1-frameworks/antigravity/angular
 	url = https://github.com/MMMustafakamran/copilotkit-antigravity-angular.git
+[submodule "1-frameworks/claude-sdk-python/react-native"]
+	path = 1-frameworks/claude-sdk-python/react-native
+	url = https://github.com/MMMustafakamran/copilotkit-claude-sdk-python-react-native.git
+[submodule "1-frameworks/claude-sdk-typescript/react-native"]
+	path = 1-frameworks/claude-sdk-typescript/react-native
+	url = https://github.com/MMMustafakamran/copilotkit-claude-sdk-typescript-react-native.git
