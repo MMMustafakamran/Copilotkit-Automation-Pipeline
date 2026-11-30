@@ -433,6 +433,184 @@
     ],
     "envScript": "ci/write-env.sh"
    }
+  },
+  "agno/react": {
+   "repo": "copilotkit-agno-react",
+   "branch": "main",
+   "state": "building",
+   "framework": "Agno",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/agno",
+   "videoPrefix": "AGNO-react",
+   "ports": {
+    "3180": "frontend (Next.js; Copilot Runtime at /api/copilotkit)",
+    "8181": "quickstart agent (backend/main.py)",
+    "8182": "page agents group A: chat, look and feel, threads, frontend tools",
+    "8183": "page agents group B: generative UI",
+    "8184": "page agents group C: shared state, HITL, WebMCP, sub-agents"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Guide pages' agent names are registered in `frontend/harness/agents-{a,b,c}.ts` (no doc step registers them).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.local` (`AGENT_URL`).",
+    "`npm run dev` never type-checks: TS errors are build-only findings.",
+    "The doc's port 8000 is overridden with `--port` and its own `AGENT_URL`."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 6,
+    "syncNote": "runner Python 3.13; doc says 3.10+",
+    "health": [
+     "8181/agent/health",
+     "8182/docs",
+     "8183/docs",
+     "8184/docs",
+     "3180/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  },
+  "google-adk/react": {
+   "repo": "copilotkit-google-adk-react",
+   "branch": "main",
+   "state": "building",
+   "framework": "Google ADK",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/google-adk",
+   "videoPrefix": "ADK-react",
+   "ports": {
+    "3190": "frontend (Next.js; Copilot Runtime at /api/copilotkit)",
+    "8191": "quickstart agent (backend/main.py)",
+    "8192": "page agents group A: chat, look and feel, threads, frontend tools",
+    "8193": "page agents group B: generative UI",
+    "8194": "page agents group C: shared state, HITL, WebMCP, sub-agents"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Guide pages' agent names are registered in `frontend/harness/agents-{a,b,c}.ts` (no doc step registers them).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.local` (`AGENT_URL`).",
+    "`npm run dev` never type-checks: TS errors are build-only findings.",
+    "The doc's port 8000 is overridden with `--port` and its own `AGENT_URL`."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 6,
+    "syncNote": "runner Python 3.13; doc says 3.10+",
+    "health": [
+     "8191/agent/health",
+     "8192/docs",
+     "8193/docs",
+     "8194/docs",
+     "3190/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  },
+  "ag2/angular": {
+   "repo": "copilotkit-ag2-angular",
+   "branch": "main",
+   "state": "building",
+   "framework": "AG2",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/ag2",
+   "videoPrefix": "AG2-angular",
+   "ports": {
+    "4310": "frontend (ng serve)",
+    "4311": "ng serve for frontend-headless/ (Headless UI page only)",
+    "8410": "Copilot Runtime (frontend/server.ts), /threads mount",
+    "8411": "agent server (backend/agent_server.py), one AG-UI endpoint per agent"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8290); the browser posts to it across origins.",
+    "Each doc page is a route in `frontend/` with a chrome-free `<route>/demo`; doc snippets that don't compile are kept verbatim in `frontend/doc-verbatim/`.",
+    "The Headless UI page runs alone in `frontend-headless/` (4291): its verbatim code fails `ng serve` (FINDINGS.md #14).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).",
+    "`ng serve` type-checks: TypeScript errors in a page's code are dev blockers, not build-only findings."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "frontend-headless"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8411/health",
+     "8410/api/copilotkit/info",
+     "4310/"
+    ]
+   }
+  },
+  "agno/angular": {
+   "repo": "copilotkit-agno-angular",
+   "branch": "main",
+   "state": "building",
+   "framework": "Agno",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/agno",
+   "videoPrefix": "AGNO-angular",
+   "ports": {
+    "4320": "frontend (ng serve)",
+    "4321": "ng serve for frontend-headless/ (Headless UI page only)",
+    "8420": "Copilot Runtime (frontend/server.ts), /threads mount",
+    "8421": "agent server (backend/agent_server.py), one AG-UI endpoint per agent"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8290); the browser posts to it across origins.",
+    "Each doc page is a route in `frontend/` with a chrome-free `<route>/demo`; doc snippets that don't compile are kept verbatim in `frontend/doc-verbatim/`.",
+    "The Headless UI page runs alone in `frontend-headless/` (4291): its verbatim code fails `ng serve` (FINDINGS.md #14).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).",
+    "`ng serve` type-checks: TypeScript errors in a page's code are dev blockers, not build-only findings."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "frontend-headless"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8421/health",
+     "8420/api/copilotkit/info",
+     "4320/"
+    ]
+   }
   }
  }
 }

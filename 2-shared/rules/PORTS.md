@@ -52,3 +52,21 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8172 | page agents group A |
 |  | 8173 | page agents group B |
 |  | 8174 | page agents group C |
+| copilotkit-agno-react (`agno/react`) | 3180 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
+|  | 8181 | quickstart agent (backend/main.py) |
+|  | 8182 | page agents group A: chat, look and feel, threads, frontend tools |
+|  | 8183 | page agents group B: generative UI |
+|  | 8184 | page agents group C: shared state, HITL, WebMCP, sub-agents |
+| copilotkit-google-adk-react (`google-adk/react`) | 3190 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
+|  | 8191 | quickstart agent (backend/main.py) |
+|  | 8192 | page agents group A: chat, look and feel, threads, frontend tools |
+|  | 8193 | page agents group B: generative UI |
+|  | 8194 | page agents group C: shared state, HITL, WebMCP, sub-agents |
+| copilotkit-ag2-angular (`ag2/angular`) | 4310 | frontend (ng serve) |
+|  | 4311 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 8410 | Copilot Runtime (frontend/server.ts), /threads mount |
+|  | 8411 | agent server (backend/agent_server.py), one AG-UI endpoint per agent |
+| copilotkit-agno-angular (`agno/angular`) | 4320 | frontend (ng serve) |
+|  | 4321 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 8420 | Copilot Runtime (frontend/server.ts), /threads mount |
+|  | 8421 | agent server (backend/agent_server.py), one AG-UI endpoint per agent |
