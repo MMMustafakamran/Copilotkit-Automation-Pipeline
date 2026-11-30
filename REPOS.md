@@ -19,7 +19,7 @@ GitHub owner: `MMMustafakamran`. One repo per framework and frontend. Only worki
 | `1-frameworks/google-adk/react` | copilotkit-google-adk-react | main | [docs](https://docs.copilotkit.ai/google-adk) | 3190 · 8191-8194 | building |
 | `1-frameworks/ag2/angular` | copilotkit-ag2-angular | main | [docs](https://docs.copilotkit.ai/angular/ag2) | 4310-4311 · 8410-8411 | building |
 | `1-frameworks/agno/angular` | copilotkit-agno-angular | main | [docs](https://docs.copilotkit.ai/angular/agno) | 4320-4321 · 8420-8421 | building |
-| `1-frameworks/google-adk/vue` | copilotkit-google-adk-vue | main | [docs](https://docs.copilotkit.ai/vue/google-adk) | 5150 · 8500-8502 · 8504-8506 | building |
+| `1-frameworks/google-adk/vue` | copilotkit-google-adk-vue | main | [docs](https://docs.copilotkit.ai/vue/google-adk) | 5150 · 8500-8502 · 8504 · 8506 | building |
 | `1-frameworks/langgraph-typescript/vue` | copilotkit-langgraph-typescript-vue | main | [docs](https://docs.copilotkit.ai/vue/langgraph-typescript) | 5160 · 8510-8512 · 8514-8516 | building |
 | `1-frameworks/mastra/react` | copilotkit-mastra-react | main | [docs](https://docs.copilotkit.ai/mastra) | 3210 · 8211-8214 | building |
 | `1-frameworks/pydantic-ai/react` | copilotkit-pydantic-ai-react | main | [docs](https://docs.copilotkit.ai/pydantic-ai) | 3220 · 8221-8224 | building |

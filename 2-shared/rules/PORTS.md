@@ -71,12 +71,11 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8420 | Copilot Runtime (frontend/server.ts), /threads mount |
 |  | 8421 | agent server (backend/agent_server.py, Agno) |
 | copilotkit-google-adk-vue (`google-adk/vue`) | 5150 | frontend (Vite) |
-|  | 8500 | runtime (my-copilot-app/server.openai.ts, one runtime per path prefix) |
-|  | 8501 | agent for the guide pages (backend/main.py) |
-|  | 8502 | page agents: chat (backend/pages_chat.py) |
-|  | 8504 | page agents: generative UI (backend/genui/app.py) |
-|  | 8505 | the Vue quickstart's own server.ts (quickstart route only) |
-|  | 8506 | page agents: shared state, HITL, sub-agents (backend/interact/app.py) |
+|  | 8500 | runtime (my-copilot-app/server.runtime.ts, one runtime per path prefix) |
+|  | 8501 | ADK quickstart agent (backend/main.py) |
+|  | 8502 | page agents: frontend tools (backend/pages_tools.py) |
+|  | 8504 | page agents: generative UI (backend/pages_genui.py) |
+|  | 8506 | page agents: shared state, HITL, agent capabilities (backend/pages_interact.py) |
 | copilotkit-langgraph-typescript-vue (`langgraph-typescript/vue`) | 5160 | frontend (Vite) |
 |  | 8510 | runtime (my-copilot-app/server.openai.ts, one runtime per path prefix) |
 |  | 8511 | agent for the guide pages (backend/main.py) |
