@@ -105,8 +105,8 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8536 | page agents: shared state, HITL, sub-agents (backend/interact/app.py) |
 | copilotkit-antigravity-angular (`antigravity/angular`) | 4330 | frontend (ng serve) |
 |  | 4331 | ng serve for frontend-headless/ (Headless UI page only) |
-|  | 8430 | Copilot Runtime (frontend/server.ts), /threads mount |
-|  | 8431 | agent server (backend/agent_server.py), one AG-UI endpoint per agent |
+|  | 8430 | Copilot Runtime (frontend/server.ts): /api/copilotkit plus /threads, /mcp, /voice, /auth mounts |
+|  | 8431 | agent server (backend/agent_server.py, create_antigravity_app): /default, /interrupt, /subagents, /health |
 | copilotkit-antigravity-react-native (`antigravity/react-native`) | 8330 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8300 |
 |  | 8331 | quickstart Copilot Runtime (MyCopilotApp/server.ts, built-in agent) |
 |  | 8332 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent |
