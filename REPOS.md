@@ -12,5 +12,8 @@ GitHub owner: `MMMustafakamran`. One repo per framework and frontend. Only worki
 | `1-frameworks/openai-agents-python/react-native` | copilotkit-openai-agents-python-react-native | main | [docs](https://docs.copilotkit.ai/react-native/openai-agents-python) | 8300-8303 · 8309 | active |
 | `1-frameworks/langgraph-python/react-native` | copilotkit-langgraph-python-react-native | main | [docs](https://docs.copilotkit.ai/react-native/langgraph-python) | 8310-8313 · 8319 | building |
 | `1-frameworks/deepagents/react-native` | copilotkit-deepagents-react-native | main | [docs](https://docs.copilotkit.ai/react-native/deepagents) | 8320-8323 · 8329 | building |
+| `1-frameworks/langgraph-python/react` | copilotkit-langgraph-python-react | main | [docs](https://docs.copilotkit.ai/langgraph-python) | 3150 · 8151-8154 | building |
+| `1-frameworks/langgraph-typescript/react` | copilotkit-langgraph-typescript-react | main | [docs](https://docs.copilotkit.ai/langgraph-typescript) | 3160 · 8161-8164 | building |
+| `1-frameworks/ag2/react` | copilotkit-ag2-react | main | [docs](https://docs.copilotkit.ai/ag2) | 3170 · 8171-8174 | building |
 
 Template to copy for a new framework, by frontend: react → `openai-agents-python/react`, react-native → `openai-agents-python/react-native`, vue → `openai-agents-python/vue`, angular → `openai-agents-python/angular`.

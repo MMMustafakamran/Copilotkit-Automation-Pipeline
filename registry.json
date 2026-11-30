@@ -295,6 +295,144 @@
     ],
     "envScript": "ci/write-env.sh"
    }
+  },
+  "langgraph-python/react": {
+   "repo": "copilotkit-langgraph-python-react",
+   "branch": "main",
+   "state": "building",
+   "framework": "LangGraph (Python)",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/langgraph-python",
+   "videoPrefix": "LGP-react",
+   "ports": {
+    "3150": "frontend (Next.js; Copilot Runtime at /api/copilotkit)",
+    "8151": "quickstart agent",
+    "8152": "page agents group A",
+    "8153": "page agents group B",
+    "8154": "page agents group C"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Guide pages' agent names are registered in `frontend/harness/agents-{a,b,c}.ts` (no doc step registers them).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.local` (`AGENT_URL`).",
+    "`npm run dev` never type-checks: TS errors are build-only findings.",
+    "The doc's port 8000 is overridden with `--port` and its own `AGENT_URL`."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 6,
+    "syncNote": "runner Python 3.13; doc says 3.10+",
+    "health": [
+     "8151/agent/health",
+     "8152/docs",
+     "8153/docs",
+     "8154/docs",
+     "3150/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  },
+  "langgraph-typescript/react": {
+   "repo": "copilotkit-langgraph-typescript-react",
+   "branch": "main",
+   "state": "building",
+   "framework": "LangGraph (TypeScript)",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/langgraph-typescript",
+   "videoPrefix": "LGT-react",
+   "ports": {
+    "3160": "frontend (Next.js; Copilot Runtime at /api/copilotkit)",
+    "8161": "quickstart agent",
+    "8162": "page agents group A",
+    "8163": "page agents group B",
+    "8164": "page agents group C"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Guide pages' agent names are registered in `frontend/harness/agents-{a,b,c}.ts` (no doc step registers them).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.local` (`AGENT_URL`).",
+    "`npm run dev` never type-checks: TS errors are build-only findings.",
+    "The doc's port 8000 is overridden with `--port` and its own `AGENT_URL`."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 6,
+    "syncNote": "runner Python 3.13; doc says 3.10+",
+    "health": [
+     "8161/agent/health",
+     "8162/docs",
+     "8163/docs",
+     "8164/docs",
+     "3160/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  },
+  "ag2/react": {
+   "repo": "copilotkit-ag2-react",
+   "branch": "main",
+   "state": "building",
+   "framework": "AG2",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/ag2",
+   "videoPrefix": "AG2-react",
+   "ports": {
+    "3170": "frontend (Next.js; Copilot Runtime at /api/copilotkit)",
+    "8171": "quickstart agent",
+    "8172": "page agents group A",
+    "8173": "page agents group B",
+    "8174": "page agents group C"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Guide pages' agent names are registered in `frontend/harness/agents-{a,b,c}.ts` (no doc step registers them).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.local` (`AGENT_URL`).",
+    "`npm run dev` never type-checks: TS errors are build-only findings.",
+    "The doc's port 8000 is overridden with `--port` and its own `AGENT_URL`."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 6,
+    "syncNote": "runner Python 3.13; doc says 3.10+",
+    "health": [
+     "8171/agent/health",
+     "8172/docs",
+     "8173/docs",
+     "8174/docs",
+     "3170/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
   }
  }
 }

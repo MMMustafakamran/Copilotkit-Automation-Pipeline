@@ -37,3 +37,18 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8322 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent |
 |  | 8323 | Python agent server (backend/agent_server.py) |
 |  | 8329 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
+| copilotkit-langgraph-python-react (`langgraph-python/react`) | 3150 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
+|  | 8151 | quickstart agent |
+|  | 8152 | page agents group A |
+|  | 8153 | page agents group B |
+|  | 8154 | page agents group C |
+| copilotkit-langgraph-typescript-react (`langgraph-typescript/react`) | 3160 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
+|  | 8161 | quickstart agent |
+|  | 8162 | page agents group A |
+|  | 8163 | page agents group B |
+|  | 8164 | page agents group C |
+| copilotkit-ag2-react (`ag2/react`) | 3170 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
+|  | 8171 | quickstart agent |
+|  | 8172 | page agents group A |
+|  | 8173 | page agents group B |
+|  | 8174 | page agents group C |
