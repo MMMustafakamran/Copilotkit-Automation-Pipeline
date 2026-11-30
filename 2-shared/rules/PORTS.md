@@ -65,8 +65,8 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 | copilotkit-ag2-angular (`ag2/angular`) | 4310 | frontend (ng serve) |
 |  | 4311 | ng serve for frontend-headless/ (Headless UI page only) |
 |  | 8410 | Copilot Runtime (frontend/server.ts), /threads mount |
-|  | 8411 | agent server (backend/agent_server.py), one AG-UI endpoint per agent |
+|  | 8411 | agent server (backend/agent_server.py, AG2) |
 | copilotkit-agno-angular (`agno/angular`) | 4320 | frontend (ng serve) |
 |  | 4321 | ng serve for frontend-headless/ (Headless UI page only) |
 |  | 8420 | Copilot Runtime (frontend/server.ts), /threads mount |
-|  | 8421 | agent server (backend/agent_server.py), one AG-UI endpoint per agent |
+|  | 8421 | agent server (backend/agent_server.py, Agno) |
