@@ -27,3 +27,13 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8302 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent |
 |  | 8303 | Python agent server (backend/agent_server.py) |
 |  | 8309 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
+| copilotkit-langgraph-python-react-native (`langgraph-python/react-native`) | 8310 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8310 |
+|  | 8311 | quickstart Copilot Runtime (MyCopilotApp/server.ts) |
+|  | 8312 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent |
+|  | 8313 | Python agent server (backend/agent_server.py) |
+|  | 8319 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
+| copilotkit-deepagents-react-native (`deepagents/react-native`) | 8320 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8320 |
+|  | 8321 | quickstart Copilot Runtime (MyCopilotApp/server.ts) |
+|  | 8322 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent |
+|  | 8323 | Python agent server (backend/agent_server.py) |
+|  | 8329 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |

@@ -199,6 +199,102 @@
     ],
     "envScript": "ci/write-env.sh"
    }
+  },
+  "langgraph-python/react-native": {
+   "repo": "copilotkit-langgraph-python-react-native",
+   "branch": "main",
+   "state": "building",
+   "framework": "LangGraph (Python)",
+   "ui": "react-native",
+   "docs": "https://docs.copilotkit.ai/react-native/langgraph-python",
+   "videoPrefix": "LGP-rn",
+   "ports": {
+    "8310": "Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8310",
+    "8311": "quickstart Copilot Runtime (MyCopilotApp/server.ts)",
+    "8312": "page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent",
+    "8313": "Python agent server (backend/agent_server.py)",
+    "8319": "device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window"
+   },
+   "keys": [
+    "OPENAI_API_KEY"
+   ],
+   "notes": [
+    "The app is `MyCopilotApp/` (React Native CLI, Android). Each doc page is a screen in `MyCopilotApp/pages/<id>/`, opened with the deep link `copilotqa://page/<id>` (harness router `MyCopilotApp/App.tsx`).",
+    "The recorder films the doc and the code in Chromium and the demo on the Android emulator: `autorecorder/actions/android-mirror.ts` (started by `npm run record`) shows the screen in the demo window and `autorecorder/actions/android.actions.ts` drives the app over adb.",
+    "Probe on the emulator with `cd autorecorder && npm run probe -- <ids>` (tools/probe-android.mts; prompts and steps in tools/probe-prompts.json). One emulator runs one page at a time.",
+    "Build the debug APK with `bash tools/build-apk.sh` (on Windows it builds from a mirror in a short folder, `QA_BUILD_DIR`: the native build hits the 260-character path limit, and a `subst` drive breaks codegen).",
+    "Env files: `backend/.env` and `MyCopilotApp/.env` (`OPENAI_API_KEY`).",
+    "The doc's runtime port 8200 is overridden with its own `PORT`; guide pages' `localhost:8200` runtime URLs are `CHANGED:` to `10.0.2.2:<harness port>`."
+   ],
+   "ci": {
+    "template": "react-native",
+    "appDir": "MyCopilotApp",
+    "npm": [
+     "MyCopilotApp"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 4,
+    "probeShards": 4,
+    "probeTimeout": 120,
+    "syncNote": "runner Python 3.13; the doc gives no Python version",
+    "health": [
+     "8310/status",
+     "8311/api/copilotkit/info",
+     "8312/",
+     "8313/docs"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  },
+  "deepagents/react-native": {
+   "repo": "copilotkit-deepagents-react-native",
+   "branch": "main",
+   "state": "building",
+   "framework": "Deep Agents (Python)",
+   "ui": "react-native",
+   "docs": "https://docs.copilotkit.ai/react-native/deepagents",
+   "videoPrefix": "DPA-rn",
+   "ports": {
+    "8320": "Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8320",
+    "8321": "quickstart Copilot Runtime (MyCopilotApp/server.ts)",
+    "8322": "page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent",
+    "8323": "Python agent server (backend/agent_server.py)",
+    "8329": "device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window"
+   },
+   "keys": [
+    "OPENAI_API_KEY"
+   ],
+   "notes": [
+    "The app is `MyCopilotApp/` (React Native CLI, Android). Each doc page is a screen in `MyCopilotApp/pages/<id>/`, opened with the deep link `copilotqa://page/<id>` (harness router `MyCopilotApp/App.tsx`).",
+    "The recorder films the doc and the code in Chromium and the demo on the Android emulator: `autorecorder/actions/android-mirror.ts` (started by `npm run record`) shows the screen in the demo window and `autorecorder/actions/android.actions.ts` drives the app over adb.",
+    "Probe on the emulator with `cd autorecorder && npm run probe -- <ids>` (tools/probe-android.mts; prompts and steps in tools/probe-prompts.json). One emulator runs one page at a time.",
+    "Build the debug APK with `bash tools/build-apk.sh` (on Windows it builds from a mirror in a short folder, `QA_BUILD_DIR`: the native build hits the 260-character path limit, and a `subst` drive breaks codegen).",
+    "Env files: `backend/.env` and `MyCopilotApp/.env` (`OPENAI_API_KEY`).",
+    "The doc's runtime port 8200 is overridden with its own `PORT`; guide pages' `localhost:8200` runtime URLs are `CHANGED:` to `10.0.2.2:<harness port>`."
+   ],
+   "ci": {
+    "template": "react-native",
+    "appDir": "MyCopilotApp",
+    "npm": [
+     "MyCopilotApp"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 4,
+    "probeShards": 4,
+    "probeTimeout": 120,
+    "syncNote": "runner Python 3.13; the doc gives no Python version",
+    "health": [
+     "8320/status",
+     "8321/api/copilotkit/info",
+     "8322/",
+     "8323/docs"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
   }
  }
 }
