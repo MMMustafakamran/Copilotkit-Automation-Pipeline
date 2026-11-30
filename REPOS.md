@@ -21,7 +21,7 @@ GitHub owner: `MMMustafakamran`. One repo per framework and frontend. Only worki
 | `1-frameworks/agno/angular` | copilotkit-agno-angular | main | [docs](https://docs.copilotkit.ai/angular/agno) | 4320-4321 · 8420-8421 | building |
 | `1-frameworks/google-adk/vue` | copilotkit-google-adk-vue | main | [docs](https://docs.copilotkit.ai/vue/google-adk) | 5150 · 8500-8502 · 8504-8506 | building |
 | `1-frameworks/langgraph-typescript/vue` | copilotkit-langgraph-typescript-vue | main | [docs](https://docs.copilotkit.ai/vue/langgraph-typescript) | 5160 · 8510-8515 | building |
-| `1-frameworks/mastra/react` | copilotkit-mastra-react | main | [docs](https://docs.copilotkit.ai/mastra) | 3210 · 8211-8214 | building |
+| `1-frameworks/mastra/react` | copilotkit-mastra-react | main | [docs](https://docs.copilotkit.ai/mastra) | 3210 · 8211 | building |
 | `1-frameworks/pydantic-ai/react` | copilotkit-pydantic-ai-react | main | [docs](https://docs.copilotkit.ai/pydantic-ai) | 3220 · 8221-8224 | building |
 
 Template to copy for a new framework, by frontend: react → `openai-agents-python/react`, react-native → `openai-agents-python/react-native`, vue → `openai-agents-python/vue`, angular → `openai-agents-python/angular`.

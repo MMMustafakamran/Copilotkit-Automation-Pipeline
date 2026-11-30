@@ -721,38 +721,29 @@
    "docs": "https://docs.copilotkit.ai/mastra",
    "videoPrefix": "MASTRA-react",
    "ports": {
-    "3210": "frontend (Next.js; Copilot Runtime at /api/copilotkit)",
-    "8211": "quickstart agent (backend/main.py)",
-    "8212": "page agents group A: chat, look and feel, threads, frontend tools",
-    "8213": "page agents group B: generative UI",
-    "8214": "page agents group C: shared state, HITL, WebMCP, sub-agents"
+    "3210": "frontend (Next.js; guide pages' Mastra agents embedded via getLocalAgents; Copilot Runtimes at /api/copilotkit*, quickstart at /api/copilotkit-quickstart)",
+    "8211": "quickstart agent (backend/, the doc's Mastra project, `PORT=8211 npx mastra dev`)"
    },
    "keys": [
     "OPENAI_API_KEY",
     "CPK_INTELLIGENCE_API_KEY"
    ],
    "notes": [
-    "Guide pages' agent names are registered in `frontend/harness/agents-{a,b,c}.ts` (no doc step registers them).",
-    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.local` (`AGENT_URL`).",
-    "`npm run dev` never type-checks: TS errors are build-only findings.",
-    "The doc's port 8000 is overridden with `--port` and its own `AGENT_URL`."
+    "The quickstart's Mastra server runs on 8211 via mastra's own PORT variable; the frontend reaches it through the doc's MASTRA_BASE_URL.",
+    "Env files: backend/.env (OPENAI_API_KEY), frontend/.env (OPENAI_API_KEY, CPK_INTELLIGENCE_API_KEY, MASTRA_BASE_URL, MCP_SERVER_URL).",
+    "Showcase demo pages live at /demos/<id>; snippet-only pages' agents in frontend/src/mastra/harness-{a,b}.ts."
    ],
    "ci": {
     "template": "web",
     "appDir": "frontend",
     "npm": [
-     "frontend"
-    ],
-    "uv": [
+     "frontend",
      "backend"
     ],
+    "uv": [],
     "shards": 6,
-    "syncNote": "runner Python 3.13; doc says 3.10+",
     "health": [
-     "8211/agent/health",
-     "8212/docs",
-     "8213/docs",
-     "8214/docs",
+     "8211/api/agents",
      "3210/"
     ],
     "envScript": "ci/write-env.sh"
@@ -779,9 +770,10 @@
    ],
    "notes": [
     "Guide pages' agent names are registered in `frontend/harness/agents-{a,b,c}.ts` (no doc step registers them).",
-    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.local` (`AGENT_URL`).",
     "`npm run dev` never type-checks: TS errors are build-only findings.",
-    "The doc's port 8000 is overridden with `--port` and its own `AGENT_URL`."
+    "Env files: backend/.env (OPENAI_API_KEY), frontend/.env.local (CPK_INTELLIGENCE_API_KEY, OPENAI_TRANSCRIPTION_API_KEY, MCP_SERVER_URL).",
+    "Quickstart runtime uses CopilotKitIntelligence, so every page on /api/copilotkit needs CPK_INTELLIGENCE_API_KEY.",
+    "Doc port 8000 is changed in backend/main.py's uvicorn.run line and the route's HttpAgent literal (CHANGED)."
    ],
    "ci": {
     "template": "web",
@@ -793,12 +785,12 @@
      "backend"
     ],
     "shards": 6,
-    "syncNote": "runner Python 3.13; doc says 3.10+",
+    "syncNote": "runner Python 3.13; doc says 3.12+",
     "health": [
-     "8221/agent/health",
-     "8222/docs",
-     "8223/docs",
-     "8224/docs",
+     "8221/",
+     "8222/health",
+     "8223/health",
+     "8224/health",
      "3220/"
     ],
     "envScript": "ci/write-env.sh"

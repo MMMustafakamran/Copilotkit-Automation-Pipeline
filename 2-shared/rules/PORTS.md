@@ -84,11 +84,8 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8513 | page agents group B (agent/group-b, LangGraph CLI: generative UI, shared state) |
 |  | 8514 | page agents group C (agent/group-c, LangGraph CLI: HITL, WebMCP, sub-agents, LangGraph pages) |
 |  | 8515 | the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only) |
-| copilotkit-mastra-react (`mastra/react`) | 3210 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
-|  | 8211 | quickstart agent (backend/main.py) |
-|  | 8212 | page agents group A: chat, look and feel, threads, frontend tools |
-|  | 8213 | page agents group B: generative UI |
-|  | 8214 | page agents group C: shared state, HITL, WebMCP, sub-agents |
+| copilotkit-mastra-react (`mastra/react`) | 3210 | frontend (Next.js; guide pages' Mastra agents embedded via getLocalAgents; Copilot Runtimes at /api/copilotkit*, quickstart at /api/copilotkit-quickstart) |
+|  | 8211 | quickstart agent (backend/, the doc's Mastra project, `PORT=8211 npx mastra dev`) |
 | copilotkit-pydantic-ai-react (`pydantic-ai/react`) | 3220 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
 |  | 8221 | quickstart agent (backend/main.py) |
 |  | 8222 | page agents group A: chat, look and feel, threads, frontend tools |
