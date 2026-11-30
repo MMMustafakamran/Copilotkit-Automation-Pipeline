@@ -67,6 +67,3 @@
 [submodule "1-frameworks/claude-sdk-typescript/react-native"]
 	path = 1-frameworks/claude-sdk-typescript/react-native
 	url = https://github.com/MMMustafakamran/copilotkit-claude-sdk-typescript-react-native.git
-[submodule "1-frameworks/vue-quickstarts/vue"]
-	path = 1-frameworks/vue-quickstarts/vue
-	url = https://github.com/MMMustafakamran/copilotkit-vue-quickstarts.git
