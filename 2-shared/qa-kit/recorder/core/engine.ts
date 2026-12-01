@@ -66,7 +66,7 @@ async function humanScrollCodeViewport(
     const distance = targetY - startY;
     if (Math.abs(distance) < 15) return;
 
-    const steps = 16; // ~0.3 s ease (was 32 steps, ~0.65 s)
+    const steps = 16; // ~0.3 s ease
     for (let i = 1; i <= steps; i++) {
       const t = i / steps;
       // Smooth cubic ease-in-out
@@ -168,7 +168,7 @@ async function dragSelectDocCode(
   await sleep(between(60, 140));
   await page.evaluate(`(function(){var c=document.getElementById('playwright-virtual-mouse');if(c)c.style.transform='translate(-4px, -2px) scale(0.9)';})()`).catch(() => {});
 
-  // Doc-snippet highlight drag: ~0.45 s (was ~0.95 s).
+  // Doc-snippet highlight drag: ~0.45 s.
   const steps = 16;
   const stepMs = Math.min(35, Math.max(15, 450 / steps));
   let selecting = true;
@@ -705,7 +705,7 @@ export class RecordingEngine {
     await paint(from);
 
     // Drag down: one visual step per line, faster on long ranges, a little
-    // uneven like a hand on a mouse. Whole selection bounded at ~0.6s (was ~1.2s).
+    // uneven like a hand on a mouse. Whole selection bounded at ~0.6s.
     const lines = Math.max(1, to - from);
     const stepMs = Math.min(22, Math.max(7, 550 / lines));
     const bottom = lastVisible ? lastVisible.y + lastVisible.height / 2 : first.y + lines * first.height;
@@ -802,7 +802,7 @@ export class RecordingEngine {
       // Skim the whole page to the bottom in wheel bursts, so the clip shows
       // all of the doc, then come back up to its first code block.
       console.log(`   Skimming the doc page to the bottom...`);
-      // Speed: wheel notches x SCROLL_SPEED (cursor.ts), and 1.8 s of reading pauses across the skim (was 4.5 s).
+      // Speed: wheel notches x SCROLL_SPEED (cursor.ts), and 1.8 s of reading pauses across the skim.
       await humanScrollDown(page, 20000, 1800, { toBottom: true });
       // A late hydration remount resets the scroller to the top. If that
       // happened under the skim, do it once more now that the page is settled.
@@ -954,7 +954,7 @@ export class RecordingEngine {
       // The drag is time spent looking at the code, so it comes out of the
       // dwell rather than on top of it; the take stays the same length.
       await pause(
-        // Shorter dwell per tab (was 3200 / 1800 / 600 ms minimums).
+        // Minimum dwell per tab: 1500 ms scroll-only, 1100 ms plain, 400 ms after a drag.
         tabs[idx].scrollOnly ? Math.max(1500, opts.dwellMs) : plain ? Math.max(1100, opts.dwellMs) : Math.max(400, opts.dwellMs - dragMs),
       );
     }

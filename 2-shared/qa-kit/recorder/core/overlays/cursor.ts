@@ -354,7 +354,7 @@ export async function smoothWheelBurst(total: number, send: (delta: number) => P
  * bottoms out into the footer or an overscroll bounce.
  *
  * Wheel speed: `AUTORECORD_SCROLL_SPEED` (default 3, clamped 1-4) multiplies the
- * wheel notch size. At 1 a long doc page took 15-25 s to skim; at 3 the same page
+ * wheel notch size. At 1 a long doc page takes 15-25 s to skim; at 3 the same page
  * goes by about three times faster with the same bursty rhythm.
  */
 export const SCROLL_SPEED: number = (() => {
