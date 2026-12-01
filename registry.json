@@ -805,21 +805,25 @@
    "docs": "https://docs.copilotkit.ai/google-antigravity",
    "videoPrefix": "NTG-react",
    "ports": {
-    "3230": "frontend (Next.js; Copilot Runtime at /api/copilotkit)",
+    "3230": "frontend (Next.js; Copilot Runtime at /api/copilotkit*)",
     "8231": "quickstart agent (backend/main.py)",
-    "8232": "page agents group A: chat, look and feel, threads, frontend tools",
-    "8233": "page agents group B: generative UI",
-    "8234": "page agents group C: shared state, HITL, WebMCP, sub-agents"
+    "8232": "Shared State agent (backend/shared_state_main.py; also Render agent state)",
+    "8233": "Sub-agents supervisor (backend/subagents_main.py)",
+    "8234": "Tool Call Rendering agent (backend/tool_rendering_main.py)",
+    "8235": "A2UI / JSON Render / Hashbrown / Open Generative UI agents (backend/r5_main.py)",
+    "8236": "Components as Tools, Agent Read-Only Context, Reasoning agents (backend/r6_main.py)"
    },
    "keys": [
+    "GEMINI_API_KEY",
     "OPENAI_API_KEY",
     "CPK_INTELLIGENCE_API_KEY"
    ],
    "notes": [
     "No Gemini key yet: Antigravity runs only on Gemini, so agent pages fail until a GOOGLE_API_KEY / GEMINI_API_KEY secret is added; not filmed until then.",
-    "Guide pages' agent names are registered in `frontend/harness/agents-{a,b,c}.ts` (no doc step registers them).",
     "`npm run dev` never type-checks: TS errors are build-only findings.",
-    "The doc's port 8000 is overridden with `--port` and its own `AGENT_URL`."
+    "The doc's port 8000 is overridden with `--port` and its own `AGENT_URL`.",
+    "Guide pages' agents are registered in `frontend/app/api/copilotkit*/route.ts`.",
+    "Env files: backend/.env (GEMINI_API_KEY, ANTIGRAVITY_WORKSPACE, ANTIGRAVITY_SAVE_DIR), frontend env (CPK_INTELLIGENCE_API_KEY, OPENAI_API_KEY for Voice transcription)."
    ],
    "ci": {
     "template": "web",
@@ -833,10 +837,12 @@
     "shards": 6,
     "syncNote": "runner Python 3.13; doc says 3.10+",
     "health": [
-     "8231/agent/health",
+     "8231/health",
      "8232/docs",
      "8233/docs",
      "8234/docs",
+     "8235/docs",
+     "8236/docs",
      "3230/"
     ],
     "envScript": "ci/write-env.sh"
@@ -852,21 +858,25 @@
    "videoPrefix": "NTG-vue",
    "ports": {
     "5170": "frontend (Vite)",
-    "8530": "runtime (my-copilot-app/server.openai.ts, one runtime per path prefix)",
-    "8531": "agent for the guide pages (backend/main.py)",
-    "8532": "page agents: chat (backend/pages_chat.py)",
-    "8534": "page agents: generative UI (backend/genui/app.py)",
-    "8535": "the Vue quickstart's own server.ts (quickstart route only)",
-    "8536": "page agents: shared state, HITL, sub-agents (backend/interact/app.py)"
+    "8530": "runtime my-copilot-app/server.antigravity.ts (quickstart, frontend tools, governed actions, webmcp)",
+    "8531": "quickstart Antigravity agent (backend/main.py), also the chat pages",
+    "8532": "genui pages agent (backend/genui_main.py: /tool-rendering, /default)",
+    "8533": "shared-state pages agent (backend/shared_state_main.py)",
+    "8534": "interact pages agent (backend/interact_main.py: /hitl, /interrupt, /subagents)",
+    "8535": "chat runtime (my-copilot-app/server.chat.ts)",
+    "8536": "genui runtime (my-copilot-app/server.genui.ts: /api, /tools, /mcp)",
+    "8537": "shared-state runtime (my-copilot-app/server.state.ts)",
+    "8538": "interact runtime (my-copilot-app/server.interact.ts, /<page>/api/copilotkit)",
+    "8539": "threads runtime with CopilotKit Intelligence (my-copilot-app/server.threads.ts)"
    },
    "keys": [
-    "OPENAI_API_KEY",
+    "GEMINI_API_KEY",
     "CPK_INTELLIGENCE_API_KEY"
    ],
    "notes": [
-    "No Gemini key yet: Antigravity runs only on Gemini, so agent pages fail until a GOOGLE_API_KEY / GEMINI_API_KEY secret is added; not filmed until then.",
-    "The doc's ports 5173 / 8200 / 8000 are overridden. Page agents take 8132–8139; the runtime is one CopilotRuntime per path prefix (`/<page>/api/copilotkit`).",
-    "The Vue quickstart has no Vue steps or Python agent (FINDINGS #1): the runtime's `HttpAgent`s (`default`, `openai_agent`) and the agents behind them are harness wiring; the finding stands.",
+    "No Gemini key in CI yet: the doc's agents read os.environ[\"GEMINI_API_KEY\"] at import, so the four backends exit with KeyError and every agent page fails until a GEMINI_API_KEY secret is added; not filmed until then.",
+    "The doc's ports 5173 / 8200 / 8000 are overridden. Backends 8531-8534, runtimes 8530 and 8535-8539.",
+    "The Vue quickstart only registers a BuiltInAgent and never an Antigravity agent: every runtime's HttpAgent to the Antigravity backends is harness wiring; the finding stands.",
     "`vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings."
    ],
    "ci": {
@@ -880,12 +890,16 @@
     ],
     "shards": 5,
     "health": [
-     "8531/agent/health",
+     "8531/health",
      "8532/",
-     "8534/",
-     "8535/",
-     "8536/",
+     "8533/",
+     "8534/health",
      "8530/api/copilotkit/info",
+     "8535/api/copilotkit/info",
+     "8536/api/copilotkit/info",
+     "8537/api/copilotkit/info",
+     "8538/hitl/api/copilotkit/info",
+     "8539/",
      "5170/"
     ],
     "probeShards": 3,
@@ -904,19 +918,21 @@
    "ports": {
     "4330": "frontend (ng serve)",
     "4331": "ng serve for frontend-headless/ (Headless UI page only)",
-    "8430": "Copilot Runtime (frontend/server.ts), /threads mount",
-    "8431": "agent server (backend/agent_server.py), one AG-UI endpoint per agent"
+    "8430": "Copilot Runtime (frontend/server.ts): /api/copilotkit plus /threads, /mcp, /voice, /auth mounts",
+    "8431": "agent server (backend/agent_server.py, create_antigravity_app): /default, /interrupt, /subagents, /health"
    },
    "keys": [
+    "GEMINI_API_KEY",
     "OPENAI_API_KEY",
     "CPK_INTELLIGENCE_API_KEY"
    ],
    "notes": [
-    "No Gemini key yet: Antigravity runs only on Gemini, so agent pages fail until a GOOGLE_API_KEY / GEMINI_API_KEY secret is added; not filmed until then.",
-    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8290); the browser posts to it across origins.",
+    "Antigravity runs only on Gemini (cheapest Flash-Lite while building, ANTIGRAVITY_MODEL overrides). Without a GEMINI_API_KEY secret the servers start but agent replies fail; not filmed until the key exists.",
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8430); the browser posts to it across origins.",
     "Each doc page is a route in `frontend/` with a chrome-free `<route>/demo`; doc snippets that don't compile are kept verbatim in `frontend/doc-verbatim/`.",
-    "The Headless UI page runs alone in `frontend-headless/` (4291): its verbatim code fails `ng serve` (FINDINGS.md #14).",
-    "`ng serve` type-checks: TypeScript errors in a page's code are dev blockers, not build-only findings."
+    "The Headless UI page runs alone in `frontend-headless/` (4331): its verbatim code fails `ng serve` (FINDINGS.md #14).",
+    "`ng serve` type-checks: TypeScript errors in a page's code are dev blockers, not build-only findings.",
+    "Env files: backend/.env (GEMINI_API_KEY, OPENAI_API_KEY for Voice), frontend/.env.intelligence (CPK_INTELLIGENCE_API_KEY)."
    ],
    "ci": {
     "template": "web",
@@ -952,10 +968,12 @@
     "8339": "device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window"
    },
    "keys": [
+    "GEMINI_API_KEY",
     "OPENAI_API_KEY"
    ],
    "notes": [
-    "No Gemini key yet: Antigravity runs only on Gemini, so agent pages fail until a GOOGLE_API_KEY / GEMINI_API_KEY secret is added; not filmed until then.",
+    "Antigravity runs only on Gemini: GEMINI_API_KEY (backend/.env) for the guide agents; OPENAI_API_KEY (MyCopilotApp/.env) for the quickstart's built-in agent. Without a GEMINI_API_KEY secret the agent pages fail on their first model call; not filmed until it is added.",
+    "Env files: backend/.env (GEMINI_API_KEY, ANTIGRAVITY_WORKSPACE, ANTIGRAVITY_SAVE_DIR) and MyCopilotApp/.env (OPENAI_API_KEY).",
     "The app is `MyCopilotApp/` (React Native CLI, Android). Each doc page is a screen in `MyCopilotApp/pages/<id>/`, opened with the deep link `copilotqa://page/<id>` (harness router `MyCopilotApp/App.tsx`).",
     "The recorder films the doc and the code in Chromium and the demo on the Android emulator: `autorecorder/actions/android-mirror.ts` (started by `npm run record`) shows the screen in the demo window and `autorecorder/actions/android.actions.ts` drives the app over adb.",
     "Probe on the emulator with `cd autorecorder && npm run probe -- <ids>` (tools/probe-android.mts; prompts and steps in tools/probe-prompts.json). One emulator runs one page at a time.",
@@ -980,6 +998,152 @@
      "8331/api/copilotkit/info",
      "8332/",
      "8333/docs"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  },
+  "deepagents/react": {
+   "repo": "copilotkit-deepagents-react",
+   "branch": "main",
+   "state": "building",
+   "framework": "Deep Agents (Python)",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/deepagents",
+   "videoPrefix": "DPA-react",
+   "ports": {
+    "3240": "frontend (Next.js; Copilot Runtime at /api/copilotkit)",
+    "8241": "quickstart agent (backend/main.py, FastAPI tab)",
+    "8242": "page agents group A (backend/a, langgraph dev; also the quickstart Deep Agent tab's sample_agent)",
+    "8243": "page agents group B (backend/b, langgraph dev): generative UI",
+    "8244": "page agents group C (backend/c, langgraph dev): shared state, human-in-the-loop"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Guide pages' agent names are registered in `frontend/harness/agents-{a,b,c}.ts` (no doc step registers them).",
+    "`npm run dev` never type-checks: TS errors are build-only findings.",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`, copied to backend/a, b, c), `frontend/.env.local` (`LANGGRAPH_DEPLOYMENT_URL`, `CPK_INTELLIGENCE_API_KEY`).",
+    "The doc's ports 8000 / 8123 are overridden with `--port` and its own `LANGGRAPH_DEPLOYMENT_URL`."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 6,
+    "syncNote": "runner Python 3.13; doc says 3.10+",
+    "health": [
+     "8241/health",
+     "8242/ok",
+     "8243/ok",
+     "8244/ok",
+     "3240/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  },
+  "claude-sdk-python/react-native": {
+   "repo": "copilotkit-claude-sdk-python-react-native",
+   "branch": "main",
+   "state": "building",
+   "framework": "Claude Agent SDK (Python)",
+   "ui": "react-native",
+   "docs": "https://docs.copilotkit.ai/react-native/claude-sdk-python",
+   "videoPrefix": "CLS-rn",
+   "ports": {
+    "8340": "Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8340",
+    "8341": "quickstart Copilot Runtime (MyCopilotApp/server.ts, built-in agent)",
+    "8342": "page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page, each with its Claude agent",
+    "8343": "Python agent server (backend/agent_server.py), every guide page's Claude Agent SDK agent",
+    "8349": "device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window"
+   },
+   "keys": [
+    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY"
+   ],
+   "notes": [
+    "No Anthropic key in CI: the Claude Agent SDK runs only on Anthropic models, so agent pages fail until an ANTHROPIC_API_KEY secret is added; not filmed until then.",
+    "The app is `MyCopilotApp/` (React Native CLI, Android). Each doc page is a screen in `MyCopilotApp/pages/<id>/`, opened with the deep link `copilotqa://page/<id>` (harness router `MyCopilotApp/App.tsx`).",
+    "The recorder films the doc and the code in Chromium and the demo on the Android emulator: `autorecorder/actions/android-mirror.ts` (started by `npm run record`) shows the screen in the demo window and `autorecorder/actions/android.actions.ts` drives the app over adb.",
+    "Probe on the emulator with `cd autorecorder && npm run probe -- <ids>` (tools/probe-android.mts; prompts and steps in tools/probe-prompts.json). One emulator runs one page at a time.",
+    "Build the debug APK with `bash tools/build-apk.sh` (on Windows it builds from a mirror in a short folder, `QA_BUILD_DIR`: the native build hits the 260-character path limit, and a `subst` drive breaks codegen).",
+    "The doc's runtime port 8200 is overridden with its own `PORT`; guide pages' `localhost:8200` runtime URLs are `CHANGED:` to `10.0.2.2:<harness port>`.",
+    "Env files: backend/.env (ANTHROPIC_API_KEY, the guide pages' Claude agents) and MyCopilotApp/.env (OPENAI_API_KEY, the quickstart's built-in agent).",
+    "Every model is claude-haiku-5-5 while building (CHANGED: tags); the doc uses claude-opus-4-8."
+   ],
+   "ci": {
+    "template": "react-native",
+    "appDir": "MyCopilotApp",
+    "npm": [
+     "MyCopilotApp"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 4,
+    "probeShards": 4,
+    "probeTimeout": 120,
+    "syncNote": "runner Python 3.13; the doc gives no Python version",
+    "health": [
+     "8340/status",
+     "8341/api/copilotkit/info",
+     "8342/",
+     "8343/docs"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  },
+  "claude-sdk-typescript/react-native": {
+   "repo": "copilotkit-claude-sdk-typescript-react-native",
+   "branch": "main",
+   "state": "building",
+   "framework": "Claude Agent SDK (TypeScript)",
+   "ui": "react-native",
+   "docs": "https://docs.copilotkit.ai/react-native/claude-sdk-typescript",
+   "videoPrefix": "CLT-rn",
+   "ports": {
+    "8350": "Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8350",
+    "8351": "quickstart Copilot Runtime (MyCopilotApp/server.ts, built-in agent)",
+    "8352": "page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Claude agent",
+    "8353": "Claude Agent SDK agent server (agent/src/rn-server.ts, Node)",
+    "8359": "device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window"
+   },
+   "keys": [
+    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY"
+   ],
+   "notes": [
+    "No Anthropic key in CI: the Claude Agent SDK runs only on Anthropic models, so agent pages fail until an ANTHROPIC_API_KEY secret is added; not filmed until then.",
+    "The app is `MyCopilotApp/` (React Native CLI, Android). Each doc page is a screen in `MyCopilotApp/pages/<id>/`, opened with the deep link `copilotqa://page/<id>` (harness router `MyCopilotApp/App.tsx`).",
+    "The recorder films the doc and the code in Chromium and the demo on the Android emulator: `autorecorder/actions/android-mirror.ts` (started by `npm run record`) shows the screen in the demo window and `autorecorder/actions/android.actions.ts` drives the app over adb.",
+    "Probe on the emulator with `cd autorecorder && npm run probe -- <ids>` (tools/probe-android.mts; prompts and steps in tools/probe-prompts.json). One emulator runs one page at a time.",
+    "Build the debug APK with `bash tools/build-apk.sh` (on Windows it builds from a mirror in a short folder, `QA_BUILD_DIR`: the native build hits the 260-character path limit, and a `subst` drive breaks codegen).",
+    "The doc's runtime port 8200 is overridden with its own `PORT`; guide pages' `localhost:8200` runtime URLs are `CHANGED:` to `10.0.2.2:<harness port>`.",
+    "Env files: `agent/.env` (`ANTHROPIC_API_KEY`, `CLAUDE_MODEL`) and `MyCopilotApp/.env` (`OPENAI_API_KEY`)."
+   ],
+   "ci": {
+    "template": "react-native",
+    "appDir": "MyCopilotApp",
+    "npm": [
+     "MyCopilotApp",
+     "agent"
+    ],
+    "uv": [],
+    "shards": 4,
+    "probeShards": 4,
+    "probeTimeout": 120,
+    "syncNote": "",
+    "health": [
+     "8350/status",
+     "8351/api/copilotkit/info",
+     "8352/",
+     "8353/health"
     ],
     "envScript": "ci/write-env.sh"
    }
@@ -1124,11 +1288,11 @@
    "docs": "https://docs.copilotkit.ai/react-native/strands-typescript",
    "videoPrefix": "STS-rn",
    "ports": {
-    "8340": "Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8340",
-    "8341": "quickstart Copilot Runtime (MyCopilotApp/server.ts)",
-    "8342": "page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Strands agent",
-    "8343": "Strands agent server (backend/, Node)",
-    "8349": "device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window"
+    "8390": "Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8390",
+    "8391": "quickstart Copilot Runtime (MyCopilotApp/server.ts)",
+    "8392": "page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Strands agent",
+    "8393": "Strands agent server (backend/, Node)",
+    "8399": "device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window"
    },
    "keys": [
     "OPENAI_API_KEY",
@@ -1151,10 +1315,10 @@
     "probeShards": 4,
     "probeTimeout": 120,
     "health": [
-     "8340/status",
-     "8341/api/copilotkit/info",
-     "8342/",
-     "8343/"
+     "8390/status",
+     "8391/api/copilotkit/info",
+     "8392/",
+     "8393/"
     ],
     "envScript": "ci/write-env.sh"
    }

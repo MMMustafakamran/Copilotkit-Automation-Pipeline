@@ -123,6 +123,10 @@
        "python-only"
       ]
      },
+     "sidebarRoot": {
+      "type": "string",
+      "description": "docs path whose sidebar lists this page, when it is not the repo's own docs root (e.g. vue/<framework> for a quickstart)"
+     },
      "probed": {
       "type": "boolean",
       "description": "false = status not yet confirmed by a CI run (set from reading the docs); removed once a recording or probe run confirms it"
