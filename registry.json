@@ -249,7 +249,7 @@
    }
   },
   "deepagents/react-native": {
-   "repo": "copilotkit-deepagents-react-native",
+   "repo": "copilotkit-deepagents-python-react-native",
    "branch": "main",
    "state": "building",
    "framework": "Deep Agents (Python)",
@@ -1003,7 +1003,7 @@
    }
   },
   "deepagents/react": {
-   "repo": "copilotkit-deepagents-react",
+   "repo": "copilotkit-deepagents-python-react",
    "branch": "main",
    "state": "building",
    "framework": "Deep Agents (Python)",
@@ -1196,6 +1196,135 @@
      "8363/docs"
     ],
     "envScript": "ci/write-env.sh"
+   }
+  },
+  "built-in-agent/angular": {
+   "repo": "copilotkit-built-in-agent-angular",
+   "owner": "Ammar9290",
+   "branch": "main",
+   "state": "building",
+   "framework": "Built-in Agent",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular",
+   "videoPrefix": "BIA-angular",
+   "ports": {
+    "4350": "frontend (ng serve)",
+    "4351": "ng serve for frontend-headless/ (Headless UI page only)",
+    "8450": "Copilot Runtime (frontend/server.ts): /api/copilotkit (Intelligence) and /api/copilotkit-builtin",
+    "8451": "Express single-route sample runtime",
+    "8452": "snippet runtime: Copilot Runtime — Setting up the runtime",
+    "8453": "snippet runtime: Copilot Runtime — The default agent",
+    "8454": "snippet runtime: Write your own AG-UI agent — Register it in the runtime",
+    "8455": "snippet runtime: AgentRunner — Choosing a runner",
+    "8456": "snippet runtime: AgentRunner — Bounding in-memory history",
+    "8457": "snippet runtime: AgentRunner — SqliteAgentRunner",
+    "8458": "snippet runtime: AgentRunner — onConcurrentRun: supersede",
+    "8459": "snippet runtime: AgentRunner — MyRunner",
+    "8460": "MCP server (mcp-server/server.ts), stand-in for the MCP Servers page's hosts"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8450); the browser posts to it across origins.",
+    "No agent process: BuiltInAgent runs inside the runtime and calls the model (openai:gpt-6-luna, as the docs write it).",
+    "Each doc page is a route in `frontend/` with a chrome-free `/<route>/demo`.",
+    "The Headless UI page runs alone in `frontend-headless/` (4351): its verbatim code fails `ng serve` (FINDINGS.md #5).",
+    "Page statuses are taken from the team QA doc, not probed."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "frontend-headless",
+     "mcp-server"
+    ],
+    "uv": [],
+    "shards": 5,
+    "health": [
+     "8450/api/copilotkit/info",
+     "4350/"
+    ]
+   }
+  },
+  "built-in-agent/react": {
+   "repo": "copilotkit-built-in-agent-react",
+   "owner": "Ammar9290",
+   "branch": "main",
+   "state": "building",
+   "framework": "Built-in Agent",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/quickstart",
+   "videoPrefix": "BIA-react",
+   "ports": {
+    "3360": "frontend (Next.js dev; every Copilot Runtime route at /api/copilotkit*)",
+    "8471": "MCP reference server, Streamable HTTP (server-everything; doc/source 3001), stand-in for the MCP Servers page's hosts",
+    "8472": "MCP reference server, SSE (server-everything; doc/source 3002)",
+    "8473": "MCP Apps reference server (npm run mcp:apps; not used by the current doc, not started)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "No agent process: BuiltInAgent runs inside the Next.js Copilot Runtime and calls openai:gpt-6-luna.",
+    "Each doc page is a route in `frontend/src/app/` with a chrome-free `/<route>/demo-chat`.",
+    "Env file: `frontend/.env.local` (OPENAI_API_KEY, CPK_INTELLIGENCE_API_KEY for the Threads pages).",
+    "Page statuses are taken from the team QA doc, not probed."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [],
+    "shards": 5,
+    "health": [
+     "3360/api/copilotkit/info",
+     "3360/"
+    ]
+   }
+  },
+  "built-in-agent/vue": {
+   "repo": "copilotkit-built-in-agent-vue",
+   "owner": "Ammar9290",
+   "branch": "main",
+   "state": "building",
+   "framework": "Built-in Agent",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue/built-in-agent",
+   "videoPrefix": "BIA-vue",
+   "ports": {
+    "5180": "frontend (Vite; doc: 5173, via --port)",
+    "8480": "Copilot Runtime (backend/server.ts; doc: 8200, via PORT): /api/copilotkit, -single, -supersede, -sqlite, local MCP stand-ins",
+    "8481": "stand-in remote AG-UI agent (backend/harness/remote-agui-server.ts; doc: 8000), HttpAgent target"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "The Copilot Runtime is its own Node process (`backend/server.ts`, 8480); the Vite app posts to it across origins.",
+    "No agent process: BuiltInAgent runs inside the runtime and calls the model (openai:gpt-6-luna, as the docs write it).",
+    "Each doc page is a route in `frontend/` with a chrome-free `/<route>/demo-chat`.",
+    "Page statuses are taken from the team QA doc, not probed."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "backend",
+     "frontend"
+    ],
+    "uv": [],
+    "shards": 5,
+    "health": [
+     "8480/api/copilotkit/info",
+     "5180/"
+    ]
    }
   }
  }

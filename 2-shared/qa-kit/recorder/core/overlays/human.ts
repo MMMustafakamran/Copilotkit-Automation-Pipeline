@@ -87,7 +87,7 @@ export const sleep = (ms: number): Promise<void> =>
  */
 export const PACE: number = (() => {
   const raw = Number(process.env.AUTORECORD_PACE);
-  if (!Number.isFinite(raw) || raw <= 0) return 1;
+  if (!Number.isFinite(raw) || raw <= 0) return 0.75; // default: pauses 25% shorter (was 1)
   return Math.min(1.5, Math.max(0.5, raw));
 })();
 
@@ -176,7 +176,7 @@ export interface TypeRhythm {
  */
 export function keystrokeDelay(ch: string, opts: TypeRhythm = {}): number {
   if (isFast()) return 0;
-  const { charDelayMs = 62, jitter: spread = 0.55, thinkChance = 0.07 } = opts;
+  const { charDelayMs = 45, jitter: spread = 0.55, thinkChance = 0.05 } = opts; // faster typist (was 62 ms/char, 7% thinking pauses)
   let delay = charDelayMs * (1 + (next() * 2 - 1) * spread);
   if (ch === ' ' && next() < thinkChance) delay += 240 + next() * 420;
   if ('.,:—-?!'.includes(ch)) delay += 120 + next() * 170;

@@ -22,7 +22,7 @@ import {
   writeFailureLog,
   type LogSource,
 } from './failure-evidence';
-import { trimClipHead } from './trim-head';
+import { encodeClipH264, h264Enabled, trimClipHead } from './trim-head';
 import { generateIdeHtml, type IdeTabConfig } from './ide/generator';
 import { setFast } from './fast';
 import { pageStatuses } from './working';
@@ -48,7 +48,7 @@ async function humanScrollCodeViewport(
   viewIdx: number,
 ): Promise<void> {
   if (startLine <= 14) {
-    await sleep(300);
+    await sleep(150);
     return;
   }
 
@@ -66,7 +66,7 @@ async function humanScrollCodeViewport(
     const distance = targetY - startY;
     if (Math.abs(distance) < 15) return;
 
-    const steps = 32;
+    const steps = 16; // ~0.3 s ease (was 32 steps, ~0.65 s)
     for (let i = 1; i <= steps; i++) {
       const t = i / steps;
       // Smooth cubic ease-in-out
@@ -77,7 +77,7 @@ async function humanScrollCodeViewport(
     }
   }, { targetY: targetScrollTop, idx: viewIdx });
 
-  await sleep(350);
+  await sleep(200);
 }
 
 /** Current scroll offset of the doc page's scroller (or the window). */
@@ -168,8 +168,9 @@ async function dragSelectDocCode(
   await sleep(between(60, 140));
   await page.evaluate(`(function(){var c=document.getElementById('playwright-virtual-mouse');if(c)c.style.transform='translate(-4px, -2px) scale(0.9)';})()`).catch(() => {});
 
+  // Doc-snippet highlight drag: ~0.45 s (was ~0.95 s).
   const steps = 16;
-  const stepMs = Math.min(70, Math.max(30, 950 / steps));
+  const stepMs = Math.min(35, Math.max(15, 450 / steps));
   let selecting = true;
   for (let i = 1; i <= steps; i++) {
     const t = i / steps;
@@ -643,10 +644,16 @@ export class RecordingEngine {
         await video.saveAs(finalWebm);
         resetTimeline();
         // Cut the still doc page at the head (starts ~1 s before the first cursor move).
-        trimClipHead(finalWebm, firstCursorMoveS());
+        let finalClip = finalWebm;
+        if (h264Enabled()) {
+          finalClip = encodeClipH264(finalWebm, firstCursorMoveS());
+          savedFilename = basename(finalClip);
+        } else {
+          trimClipHead(finalWebm, firstCursorMoveS());
+        }
         await video.delete().catch(() => {});
         if (announceSuccess) {
-          console.log(`\n🎥 [RECORDING SUCCESSFUL]: ${finalWebm}\n`);
+          console.log(`\n🎥 [RECORDING SUCCESSFUL]: ${finalClip}\n`);
         }
       } catch (err) {
         console.warn(`Video save note: ${err}`);
@@ -698,9 +705,9 @@ export class RecordingEngine {
     await paint(from);
 
     // Drag down: one visual step per line, faster on long ranges, a little
-    // uneven like a hand on a mouse. Whole selection bounded at ~1.2s.
+    // uneven like a hand on a mouse. Whole selection bounded at ~0.6s (was ~1.2s).
     const lines = Math.max(1, to - from);
-    const stepMs = Math.min(45, Math.max(14, 1100 / lines));
+    const stepMs = Math.min(22, Math.max(7, 550 / lines));
     const bottom = lastVisible ? lastVisible.y + lastVisible.height / 2 : first.y + lines * first.height;
     for (let n = from + 1; n <= to; n++) {
       const t = (n - from) / lines;
@@ -795,15 +802,16 @@ export class RecordingEngine {
       // Skim the whole page to the bottom in wheel bursts, so the clip shows
       // all of the doc, then come back up to its first code block.
       console.log(`   Skimming the doc page to the bottom...`);
-      await humanScrollDown(page, 20000, 4500, { toBottom: true });
+      // Speed: wheel notches x SCROLL_SPEED (cursor.ts), and 1.8 s of reading pauses across the skim (was 4.5 s).
+      await humanScrollDown(page, 20000, 1800, { toBottom: true });
       // A late hydration remount resets the scroller to the top. If that
       // happened under the skim, do it once more now that the page is settled.
       if ((await docScrollTop(page)) < 200) {
         console.log(`   Page snapped back to the top (late hydration); skimming again...`);
         await pause(400);
-        await humanScrollDown(page, 20000, 4500, { toBottom: true });
+        await humanScrollDown(page, 20000, 1800, { toBottom: true });
       }
-      await pause(500);
+      await pause(300);
       // Error clips: the evidence highlight is the doc selection; a generic snippet drag first
       // reads as a stray selection of the wrong block.
       const codeBox = await scrollDocCodeBlockIntoView(page);
@@ -817,7 +825,7 @@ export class RecordingEngine {
         await humanGlide(page, rx, ry);
       }
       // A beat on the selected snippet before switching apps.
-      await pause(900);
+      await pause(500);
 
       console.log(`   🖱️ Switching to ${nextApp} via Windows 11 Taskbar...`);
       await clickTaskbarApp(page, nextApp, navigateNext);
@@ -946,7 +954,8 @@ export class RecordingEngine {
       // The drag is time spent looking at the code, so it comes out of the
       // dwell rather than on top of it; the take stays the same length.
       await pause(
-        tabs[idx].scrollOnly ? Math.max(3200, opts.dwellMs) : plain ? Math.max(1800, opts.dwellMs) : Math.max(600, opts.dwellMs - dragMs),
+        // Shorter dwell per tab (was 3200 / 1800 / 600 ms minimums).
+        tabs[idx].scrollOnly ? Math.max(1500, opts.dwellMs) : plain ? Math.max(1100, opts.dwellMs) : Math.max(400, opts.dwellMs - dragMs),
       );
     }
 
@@ -1427,7 +1436,7 @@ export class RecordingEngine {
       );
       try {
         await this.showIde(page, ideTabs, config.demoUrl, {
-          dwellMs: hasExtraTabs ? 1500 : 1800,
+          dwellMs: hasExtraTabs ? 900 : 1100,
           clickTabs: true,
           preparedUrl: ideUrl,
           alreadyOpen: ideOpened,

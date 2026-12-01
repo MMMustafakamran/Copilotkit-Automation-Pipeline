@@ -316,12 +316,14 @@ export function firstCursorMoveS(): number | null {
  * events (~18 px, +-30%, ~14 ms apart, +-30%) with a bell-shaped speed --
  * slow start, fast middle, slow end (smaller steps and longer gaps at the
  * ends). The pieces add up to `total` exactly. `send` delivers one piece.
+ * `stepPx` is the mean piece: a larger one covers the same distance in fewer
+ * events, so the burst is faster with the same rhythm.
  */
-export async function smoothWheelBurst(total: number, send: (delta: number) => Promise<void>): Promise<void> {
+export async function smoothWheelBurst(total: number, send: (delta: number) => Promise<void>, stepPx = 18): Promise<void> {
   const sign = Math.sign(total);
   const abs = Math.abs(total);
   if (abs < 1) return;
-  const n = Math.max(3, Math.round(abs / 18));
+  const n = Math.max(3, Math.round(abs / stepPx));
   const w: number[] = [];
   for (let k = 0; k < n; k++) {
     const bell = Math.sin((Math.PI * (k + 0.5)) / n); // 0 at the ends, 1 mid-burst
@@ -350,7 +352,17 @@ export async function smoothWheelBurst(total: number, send: (delta: number) => P
  * `scrollTop` (as this used to) makes the page travel roughly twice the
  * requested distance. Travel is clamped to 75% of the page so the glide never
  * bottoms out into the footer or an overscroll bounce.
+ *
+ * Wheel speed: `AUTORECORD_SCROLL_SPEED` (default 3, clamped 1-4) multiplies the
+ * wheel notch size. At 1 a long doc page took 15-25 s to skim; at 3 the same page
+ * goes by about three times faster with the same bursty rhythm.
  */
+export const SCROLL_SPEED: number = (() => {
+  const raw = Number(process.env.AUTORECORD_SCROLL_SPEED);
+  if (!Number.isFinite(raw) || raw <= 0) return 3;
+  return Math.min(4, Math.max(1, raw));
+})();
+
 export async function humanScrollDown(
   page: Page,
   totalPixels: number = 1600,
@@ -509,7 +521,7 @@ export async function humanScrollDown(
     const remaining = actualTarget - travelled;
     const share = b === bursts - 1 ? remaining : Math.round((remaining / (bursts - b)) * between(0.75, 1.25));
     if (share > 0) {
-      await smoothWheelBurst(share, tick);
+      await smoothWheelBurst(share, tick, 18 * SCROLL_SPEED);
       travelled += share;
     }
     await pause(readPauseMs, 0.4);
@@ -517,7 +529,7 @@ export async function humanScrollDown(
     // Occasionally lose the line and go back for it.
     if (b > 0 && b < bursts - 1 && chance(0.25)) {
       const back = Math.round(between(60, 140));
-      await smoothWheelBurst(-back, tick);
+      await smoothWheelBurst(-back, tick, 18 * SCROLL_SPEED);
       travelled -= back;
       await pause(500, 0.4);
     }
