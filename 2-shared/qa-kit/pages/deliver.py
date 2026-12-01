@@ -7,7 +7,7 @@ Clips are reviewed by a person, never by a script or an agent. This tool does no
 the ones the reviewer names (clip ids on the command line, or one per line in a file) and refuses any
 that cannot be delivered:
   - its page is not reachable, is excluded, or is not ✅ in assignment.json (default: every 1-frameworks/*/*/assignment.json);
-  - `<clip>.webm` is not in one of the --from dirs (not searched recursively; the first dir wins);
+  - `<clip>.webm` (or `.mp4`) is not in one of the --from dirs (not searched recursively; the first dir wins);
   - the take is listed as failed in that dir's RECORD_RESULTS.json.
 
 Dry run by default (prints the plan). --apply copies the files and writes deliver/manifest.json.
@@ -61,7 +61,7 @@ def main():
             clip = l.get('clip')
             if not clip:
                 continue
-            src = next((os.path.join(d, clip + '.webm') for d in args.dirs if os.path.exists(os.path.join(d, clip + '.webm'))), None)
+            src = next((os.path.join(d, clip + x) for d in args.dirs for x in ('.webm', '.mp4') if os.path.exists(os.path.join(d, clip + x))), None)
             if clip not in approved:
                 continue
             why = None

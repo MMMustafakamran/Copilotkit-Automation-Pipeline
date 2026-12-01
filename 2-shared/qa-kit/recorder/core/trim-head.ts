@@ -49,3 +49,25 @@ export function trimClipHead(webm: string, firstMoveS: number | null): number {
     return 0;
   }
 }
+
+/** AUTORECORD_CODEC=h264: encode the clip once (head cut included) to .mp4 and drop the .webm. */
+export function h264Enabled(): boolean {
+  return (process.env.AUTORECORD_CODEC || '').toLowerCase() === 'h264';
+}
+
+export function encodeClipH264(webm: string, firstMoveS: number | null): string {
+  const cut = headCutS(firstMoveS);
+  const mp4 = webm.replace(/\.webm$/, '.mp4');
+  const args = ['-y', '-v', 'error', ...(cut ? ['-ss', cut.toFixed(2)] : []), '-i', webm, '-an', '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', mp4];
+  try {
+    execFileSync('ffmpeg', args, { stdio: 'ignore', timeout: 1_200_000 });
+    if (!existsSync(mp4)) throw new Error('ffmpeg wrote nothing');
+    rmSync(webm, { force: true });
+    if (cut) console.log(`   ✂️  Trimmed ${cut.toFixed(1)}s of still head (H.264).`);
+    return mp4;
+  } catch (e) {
+    rmSync(mp4, { force: true });
+    console.warn(`   H.264 note: clip kept as .webm (${e instanceof Error ? e.message : e})`);
+    return webm;
+  }
+}
