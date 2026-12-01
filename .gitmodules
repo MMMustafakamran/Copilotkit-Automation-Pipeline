@@ -82,3 +82,15 @@
 [submodule "1-frameworks/built-in-agent/vue"]
 	path = 1-frameworks/built-in-agent/vue
 	url = https://github.com/Ammar9290/copilotkit-built-in-agent-vue.git
+[submodule "1-frameworks/strands-typescript/react"]
+	path = 1-frameworks/strands-typescript/react
+	url = https://github.com/AhmedSaeed5000/Strands-Typscript-React.git
+[submodule "1-frameworks/strands-typescript/vue"]
+	path = 1-frameworks/strands-typescript/vue
+	url = https://github.com/AhmedSaeed5000/Strands-Typescript-Vue.git
+[submodule "1-frameworks/strands-typescript/angular"]
+	path = 1-frameworks/strands-typescript/angular
+	url = https://github.com/AhmedSaeed5000/Strands-Typescript-Angular.git
+[submodule "1-frameworks/strands-typescript/react-native"]
+	path = 1-frameworks/strands-typescript/react-native
+	url = https://github.com/AhmedSaeed5000/Strands-Typescript-React-Native.git

@@ -158,3 +158,22 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 | copilotkit-built-in-agent-vue (`built-in-agent/vue`) | 5180 | frontend (Vite; doc: 5173, via --port) |
 |  | 8480 | Copilot Runtime (backend/server.ts; doc: 8200, via PORT): /api/copilotkit, -single, -supersede, -sqlite, local MCP stand-ins |
 |  | 8481 | stand-in remote AG-UI agent (backend/harness/remote-agui-server.ts; doc: 8000), HttpAgent target |
+| Strands-Typescript-Angular (`strands-typescript/angular`) | 4250 | frontend (ng serve) |
+|  | 4251 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 8250 | Copilot Runtime (frontend/server.ts), /threads mount |
+|  | 8251 | Strands agent server (backend/main.ts, Node): / quickstart agent, /subagents |
+| Strands-Typescript-Vue (`strands-typescript/vue`) | 5140 | frontend (Vite) |
+|  | 8140 | runtime (my-copilot-app, one runtime per path prefix) |
+|  | 8141 | agent for the quickstart and guide pages incl. chat pages (backend/main.ts, Node) |
+|  | 8144 | page agents: generative UI |
+|  | 8145 | the Vue quickstart's own server.ts (quickstart route only) |
+|  | 8146 | page agents: shared state, HITL, sub-agents |
+| Strands-Typscript-React (`strands-typescript/react`) | 3110 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
+|  | 8111 | quickstart agent (backend/main.ts, Node) |
+|  | 8112 | showcase agent server (backend/showcase: Code-tab agents; frontend AGENT_URL) |
+|  | 8113 | page agents from the guide pages' own snippets (backend/pages) |
+| Strands-Typescript-React-Native (`strands-typescript/react-native`) | 8390 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8390 |
+|  | 8391 | quickstart Copilot Runtime (MyCopilotApp/server.ts) |
+|  | 8392 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Strands agent |
+|  | 8393 | Strands agent server (backend/, Node) |
+|  | 8399 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
