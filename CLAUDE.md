@@ -14,6 +14,7 @@ REPOS.md                       generated from the registry (never edited)
 1-frameworks/<framework>/<ui>/ one harness per framework and frontend, each its own GitHub repo (gitignored here)
 2-shared/rules/                CORE.md (always loaded) · flows/ · packs/ · INDEX.md · PORTS.md (generated)
 2-shared/qa-kit/               shared tooling, master copy: sync.sh, registry.py, doctor.py, recorder/, ci/, pages/, tools/
+2-shared/team-doc/             the team's QA status document (team-testing-doc.docx): page statuses for a new harness come from it, not from probes
 3-output/<YYYY-MM-DD>/         runs/ deliver/ for one daily cycle (media never committed)
 4-private/                     never committed: .env (keys)
 ```
