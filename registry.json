@@ -1147,6 +1147,56 @@
     ],
     "envScript": "ci/write-env.sh"
    }
+  },
+  "agent-spec/react-native": {
+   "repo": "copilotkit-agent-spec-react-native",
+   "branch": "main",
+   "state": "building",
+   "framework": "Agent Spec",
+   "ui": "react-native",
+   "docs": "https://docs.copilotkit.ai/react-native/agent-spec",
+   "videoPrefix": "AGENTSPEC-rn",
+   "ports": {
+    "8360": "Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8360",
+    "8361": "quickstart Copilot Runtime (MyCopilotApp/server.ts, built-in agent)",
+    "8362": "page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page, each pointing at its Agent Spec agent",
+    "8363": "Agent Spec agent server (backend/main.py): the LangGraph and WayFlow pages' backend/app.py and the page agents, one path per page",
+    "8369": "device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window"
+   },
+   "keys": [
+    "OPENAI_API_KEY"
+   ],
+   "notes": [
+    "Every page is `probed: false` until its first probe run; FINDINGS.md entries come from the doc and the published adapter source.",
+    "The app is `MyCopilotApp/` (React Native CLI, Android). Each doc page is a screen in `MyCopilotApp/pages/<id>/`, opened with the deep link `copilotqa://page/<id>` (harness router `MyCopilotApp/App.tsx`).",
+    "The recorder films the doc and the code in Chromium and the demo on the Android emulator: `autorecorder/actions/android-mirror.ts` (started by `npm run record`) shows the screen in the demo window and `autorecorder/actions/android.actions.ts` drives the app over adb.",
+    "Probe on the emulator with `cd autorecorder && npm run probe -- <ids>` (tools/probe-android.mts; prompts and steps in tools/probe-prompts.json). One emulator runs one page at a time.",
+    "Build the debug APK with `bash tools/build-apk.sh` (on Windows it builds from a mirror in a short folder, `QA_BUILD_DIR`: the native build hits the 260-character path limit, and a `subst` drive breaks codegen).",
+    "The pages' `backend/app.py` reads an `agent.json` no page gives; `backend/make_agent_json.py` (ADDED:) writes it and start-all.sh runs it first.",
+    "The doc's runtime port 8200 and agent port 8000 are overridden (`PORT`, `HARNESS:` lines); page runtime URLs point at `10.0.2.2:<harness port>`.",
+    "Env files: backend/.env (the Agent Spec agents) and MyCopilotApp/.env (the runtimes), both OPENAI_API_KEY."
+   ],
+   "ci": {
+    "template": "react-native",
+    "appDir": "MyCopilotApp",
+    "npm": [
+     "MyCopilotApp"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 4,
+    "probeShards": 4,
+    "probeTimeout": 120,
+    "syncNote": "runner Python 3.13; the doc gives no Python version",
+    "health": [
+     "8360/status",
+     "8361/api/copilotkit/info",
+     "8362/",
+     "8363/docs"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
   }
  }
 }

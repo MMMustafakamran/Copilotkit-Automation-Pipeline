@@ -30,5 +30,6 @@ GitHub owner: `MMMustafakamran`. One repo per framework and frontend. Only worki
 | `1-frameworks/deepagents/react` | copilotkit-deepagents-react | main | [docs](https://docs.copilotkit.ai/deepagents) | 3240 · 8241-8244 | building |
 | `1-frameworks/claude-sdk-python/react-native` | copilotkit-claude-sdk-python-react-native | main | [docs](https://docs.copilotkit.ai/react-native/claude-sdk-python) | 8340-8343 · 8349 | building |
 | `1-frameworks/claude-sdk-typescript/react-native` | copilotkit-claude-sdk-typescript-react-native | main | [docs](https://docs.copilotkit.ai/react-native/claude-sdk-typescript) | 8350-8353 · 8359 | building |
+| `1-frameworks/agent-spec/react-native` | copilotkit-agent-spec-react-native | main | [docs](https://docs.copilotkit.ai/react-native/agent-spec) | 8360-8363 · 8369 | building |
 
 Template to copy for a new framework, by frontend: react → `openai-agents-python/react`, react-native → `openai-agents-python/react-native`, vue → `openai-agents-python/vue`, angular → `openai-agents-python/angular`.
