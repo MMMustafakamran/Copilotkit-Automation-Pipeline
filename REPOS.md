@@ -30,6 +30,7 @@ GitHub owner: `MMMustafakamran` unless the row names another. One repo per frame
 | `1-frameworks/deepagents/react` | copilotkit-deepagents-react | main | [docs](https://docs.copilotkit.ai/deepagents) | 3240 · 8241-8244 | building |
 | `1-frameworks/claude-sdk-python/react-native` | copilotkit-claude-sdk-python-react-native | main | [docs](https://docs.copilotkit.ai/react-native/claude-sdk-python) | 8340-8343 · 8349 | building |
 | `1-frameworks/claude-sdk-typescript/react-native` | copilotkit-claude-sdk-typescript-react-native | main | [docs](https://docs.copilotkit.ai/react-native/claude-sdk-typescript) | 8350-8353 · 8359 | building |
+| `1-frameworks/agent-spec/react-native` | copilotkit-agent-spec-react-native | main | [docs](https://docs.copilotkit.ai/react-native/agent-spec) | 8360-8363 · 8369 | building |
 | `1-frameworks/strands-typescript/angular` | AhmedSaeed5000/Strands-Typescript-Angular | main | [docs](https://docs.copilotkit.ai/angular/strands-typescript) | 4250-4251 · 8250-8251 | building |
 | `1-frameworks/strands-typescript/vue` | AhmedSaeed5000/Strands-Typescript-Vue | main | [docs](https://docs.copilotkit.ai/vue/strands-typescript) | 5140 · 8140-8141 · 8144-8146 | building |
 | `1-frameworks/strands-typescript/react` | AhmedSaeed5000/Strands-Typscript-React | main | [docs](https://docs.copilotkit.ai/strands-typescript) | 3110 · 8111-8113 | building |

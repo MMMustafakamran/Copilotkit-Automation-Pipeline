@@ -133,6 +133,11 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8352 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Claude agent |
 |  | 8353 | Claude Agent SDK agent server (agent/src/rn-server.ts, Node) |
 |  | 8359 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
+| copilotkit-agent-spec-react-native (`agent-spec/react-native`) | 8360 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8360 |
+|  | 8361 | quickstart Copilot Runtime (MyCopilotApp/server.ts, built-in agent) |
+|  | 8362 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page, each pointing at its Agent Spec agent |
+|  | 8363 | Agent Spec agent server (backend/main.py): the LangGraph and WayFlow pages' backend/app.py and the page agents, one path per page |
+|  | 8369 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
 | Strands-Typescript-Angular (`strands-typescript/angular`) | 4250 | frontend (ng serve) |
 |  | 4251 | ng serve for frontend-headless/ (Headless UI page only) |
 |  | 8250 | Copilot Runtime (frontend/server.ts), /threads mount |
