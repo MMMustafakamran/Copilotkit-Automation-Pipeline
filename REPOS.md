@@ -38,5 +38,11 @@ GitHub owner: `MMMustafakamran` unless the row names another. One repo per frame
 | `1-frameworks/strands-typescript/vue` | AhmedSaeed5000/Strands-Typescript-Vue | main | [docs](https://docs.copilotkit.ai/vue/strands-typescript) | 5140 · 8140-8141 · 8144-8146 | building |
 | `1-frameworks/strands-typescript/react` | AhmedSaeed5000/Strands-Typscript-React | main | [docs](https://docs.copilotkit.ai/strands-typescript) | 3110 · 8111-8113 | building |
 | `1-frameworks/strands-typescript/react-native` | AhmedSaeed5000/Strands-Typescript-React-Native | main | [docs](https://docs.copilotkit.ai/react-native/strands-typescript) | 8390-8393 · 8399 | building |
+| `1-frameworks/claude-sdk-typescript/react` | Ammar9290/copilotkit-claude-sdk-typescript-react | main | [docs](https://docs.copilotkit.ai/claude-sdk-typescript) | 3370 · 8490 | building |
+| `1-frameworks/claude-sdk-typescript/angular` | Ammar9290/copilotkit-claude-sdk-typescript-angular | main | [docs](https://docs.copilotkit.ai/angular/claude-sdk-typescript) | 4360 · 8540-8541 | building |
+| `1-frameworks/claude-sdk-typescript/vue` | Ammar9290/copilotkit-claude-sdk-typescript-vue | main | [docs](https://docs.copilotkit.ai/vue/claude-sdk-typescript) | 5190 · 8550-8551 | building |
+| `1-frameworks/claude-sdk-python/react` | Ammar9290/copilotkit-claude-sdk-python-react | main | [docs](https://docs.copilotkit.ai/claude-sdk-python) | 3380 · 8560-8561 | building |
+| `1-frameworks/claude-sdk-python/angular` | Ammar9290/copilotkit-claude-sdk-python-angular | main | [docs](https://docs.copilotkit.ai/angular/claude-sdk-python) | 4370 · 8570-8572 | building |
+| `1-frameworks/claude-sdk-python/vue` | Ammar9290/copilotkit-claude-sdk-python-vue | main | [docs](https://docs.copilotkit.ai/vue/claude-sdk-python) | 5200 · 8580-8581 | building |
 
 Template to copy for a new framework, by frontend: react → `openai-agents-python/react`, react-native → `openai-agents-python/react-native`, vue → `openai-agents-python/vue`, angular → `openai-agents-python/angular`.

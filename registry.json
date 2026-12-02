@@ -1501,6 +1501,261 @@
     ],
     "envScript": "ci/write-env.sh"
    }
+  },
+  "claude-sdk-typescript/react": {
+   "repo": "copilotkit-claude-sdk-typescript-react",
+   "owner": "Ammar9290",
+   "branch": "main",
+   "state": "building",
+   "framework": "Claude Agent SDK (TypeScript)",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/claude-sdk-typescript",
+   "videoPrefix": "CLT-react",
+   "ports": {
+    "3370": "frontend (Next.js dev; every Copilot Runtime route at /api/copilotkit*)",
+    "8490": "Claude Agent SDK agent server (backend/src/agent-server.ts, Express; doc 8000, AGENT_PORT)"
+   },
+   "keys": [
+    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "The Claude agent runs on the doc's own model (claude-opus-4-8); OPENAI_API_KEY only for Whisper on /voice and gpt-6-luna examples.",
+    "Each doc page is a route in `frontend/src/app/` with a chrome-free `/<route>/demo-chat`; the agent server mounts one agent per route at `POST /<id>`.",
+    "Env files: `backend/.env` (ANTHROPIC_API_KEY) and `frontend/.env.local` (OPENAI_API_KEY, CPK_INTELLIGENCE_API_KEY, ANTHROPIC_API_KEY).",
+    "Page statuses are taken from the team QA doc, not probed."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "backend"
+    ],
+    "uv": [],
+    "shards": 5,
+    "health": [
+     "8490/health",
+     "3370/api/copilotkit/info",
+     "3370/"
+    ]
+   }
+  },
+  "claude-sdk-typescript/angular": {
+   "repo": "copilotkit-claude-sdk-typescript-angular",
+   "owner": "Ammar9290",
+   "branch": "main",
+   "state": "building",
+   "framework": "Claude Agent SDK (TypeScript)",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/claude-sdk-typescript",
+   "videoPrefix": "CLT-angular",
+   "ports": {
+    "4360": "frontend (ng serve)",
+    "8540": "Copilot Runtime (frontend/server.ts): /api/copilotkit (Claude agent, Intelligence) and /api/copilotkit-builtin (Built-in Agent pages)",
+    "8541": "Claude Agent SDK agent (backend/main.ts, Express, AG-UI over SSE)"
+   },
+   "keys": [
+    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8540); it binds the Claude Agent SDK backend (8541) with `HttpAgent`.",
+    "Doc ports 8200/8000 are overridden with their own `PORT` / `AGENT_PORT` + `CLAUDE_AGENT_URL`; the app's hardcoded `runtimeUrl` is `CHANGED:` to 8540.",
+    "Each doc page is a route in `frontend/` with a chrome-free `/<route>/demo`.",
+    "Model Selection / Advanced Configuration (BuiltInAgent pages linked from the sidebar) run on a second runtime path, ported from built-in-agent/angular.",
+    "Env files: `backend/.env` (`ANTHROPIC_API_KEY`) and `frontend/.env` (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `CPK_INTELLIGENCE_API_KEY`).",
+    "Page statuses are taken from the team QA doc, not probed."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "backend"
+    ],
+    "uv": [],
+    "shards": 5,
+    "health": [
+     "8540/api/copilotkit/info",
+     "8541/health",
+     "4360/"
+    ]
+   }
+  },
+  "claude-sdk-typescript/vue": {
+   "repo": "copilotkit-claude-sdk-typescript-vue",
+   "owner": "Ammar9290",
+   "branch": "main",
+   "state": "building",
+   "framework": "Claude Agent SDK (TypeScript)",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue/claude-sdk-typescript",
+   "videoPrefix": "CLT-vue",
+   "ports": {
+    "5190": "frontend (Vite; doc: 5173, via --port / VITE_PORT); proxies /api and /harness to 8550, /agent to 8551",
+    "8550": "Copilot Runtime (backend/src/runtime-server.ts; doc: 8200, via PORT): /api/copilotkit and the per-page runtimes",
+    "8551": "Claude Agent SDK agent server (backend/src/agent-server.ts; doc: 8000, via AGENT_PORT / AGENT_URL), one ClaudeAgentAdapter per agent id"
+   },
+   "keys": [
+    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Two backend Node processes (backend/src/runtime-server.ts and backend/src/agent-server.ts); the Vite app reaches the runtime through its dev proxy.",
+    "The Claude agents run on the doc's Claude model (CLAUDE_MODEL, default claude-sonnet-4-6); the model-router page's BuiltInAgent runs on gpt-6-luna.",
+    "Each doc page is a route in `frontend/` with a chrome-free `/<route>/demo-chat`.",
+    "Page statuses are taken from the team QA doc, not probed."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "backend",
+     "frontend"
+    ],
+    "uv": [],
+    "shards": 5,
+    "health": [
+     "8550/api/copilotkit/info",
+     "8551/health",
+     "5190/"
+    ]
+   }
+  },
+  "claude-sdk-python/react": {
+   "repo": "copilotkit-claude-sdk-python-react",
+   "owner": "Ammar9290",
+   "branch": "main",
+   "state": "building",
+   "framework": "Claude Agent SDK (Python)",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/claude-sdk-python",
+   "videoPrefix": "CLS-react",
+   "ports": {
+    "3380": "frontend (Next.js dev; doc: 3000; every Copilot Runtime route at /api/copilotkit*)",
+    "8560": "Claude Agent SDK agent server (backend/src/agent_server.py, FastAPI; doc: 8000, via AGENT_PORT / AGENT_URL)",
+    "8561": "reserved: the doc's MCP server example (doc: 3101); no page runs it"
+   },
+   "keys": [
+    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "The Claude agents run on the doc's own model (ANTHROPIC_MODEL default claude-opus-4-8); OPENAI_API_KEY only for Whisper on /voice.",
+    "Each doc page is a route in `frontend/src/app/` with a chrome-free `/<route>/demo-chat`; the Python agent server mounts one ClaudeAgentAdapter per agent id at `POST /<id>`.",
+    "Env files: `backend/.env` (ANTHROPIC_API_KEY) and `frontend/.env.local` (OPENAI_API_KEY, INTELLIGENCE_API_KEY from the CPK_INTELLIGENCE_API_KEY secret).",
+    "Page statuses are taken from the team QA doc, not probed."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "syncNote": "runner Python 3.13; doc says 3.11+",
+    "health": [
+     "8560/health",
+     "3380/api/copilotkit/info",
+     "3380/"
+    ]
+   }
+  },
+  "claude-sdk-python/angular": {
+   "repo": "copilotkit-claude-sdk-python-angular",
+   "owner": "Ammar9290",
+   "branch": "main",
+   "state": "building",
+   "framework": "Claude Agent SDK (Python)",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/claude-sdk-python",
+   "videoPrefix": "CLS-angular",
+   "ports": {
+    "4370": "frontend (ng serve)",
+    "8570": "Copilot Runtime (frontend/server.ts): /api/copilotkit, default Claude agent plus every section's agents (frontend/runtime/agents/*.ts)",
+    "8571": "Claude Agent SDK Python agent (backend/main.py, FastAPI/uvicorn, AG-UI over SSE; backend/agents/*.py auto-mounted)",
+    "8572": "SQLite AgentRunner runtime (frontend/runtime/agents/backend.ts, BACKEND_SQLITE_PORT; Backend pages only)"
+   },
+   "keys": [
+    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8570); it binds the Python agent (8571) with `HttpAgent`.",
+    "Doc ports 8000/8200/8201/4200 are overridden with `--port`, `PORT`, `CLAUDE_AGENT_URL`, `CLAUDE_SUBAGENTS_URL`, `BACKEND_SQLITE_PORT`; hardcoded URLs in the app are `CHANGED:` to 8570/8571/8572.",
+    "Each doc page is a route in `frontend/` with a chrome-free `/<route>/demo` (quickstart: `/demo`).",
+    "Env files: `backend/.env` (`ANTHROPIC_API_KEY`) and `frontend/.env` (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `CPK_INTELLIGENCE_API_KEY`, read by the runtime via --env-file-if-exists).",
+    "Page statuses are taken from the team QA doc, not probed."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "syncNote": "runner Python 3.13 (backend/.python-version)",
+    "health": [
+     "8571/health",
+     "8570/api/copilotkit/info",
+     "4370/"
+    ]
+   }
+  },
+  "claude-sdk-python/vue": {
+   "repo": "copilotkit-claude-sdk-python-vue",
+   "owner": "Ammar9290",
+   "branch": "main",
+   "state": "building",
+   "framework": "Claude Agent SDK (Python)",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue/claude-sdk-python",
+   "videoPrefix": "CLS-vue",
+   "ports": {
+    "5200": "frontend (Vite; source: 5273, via VITE_PORT / --port); proxies /api and /harness to 8580, /agent to 8581",
+    "8580": "Copilot Runtime (frontend/server.ts; source: 8300, via PORT): /api/copilotkit and the per-page runtimes",
+    "8581": "Claude Agent SDK (Python) agent server (backend/src/agent_server.py; source: 8100, via AGENT_PORT / AGENT_URL), one ClaudeAgentAdapter per agent id"
+   },
+   "keys": [
+    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Three processes: Python agent server (uv), standalone Node Copilot Runtime (frontend/server.ts) and Vite; the Vue app reaches the runtime through its dev proxy.",
+    "The Claude agents run on the doc's Claude model (ANTHROPIC_MODEL, default claude-sonnet-4-6); the model-router page's OpenAI agents use gpt-6-luna.",
+    "Env files: backend/.env (ANTHROPIC_API_KEY), frontend/.env (OPENAI_API_KEY, ANTHROPIC_API_KEY, CPK_INTELLIGENCE_API_KEY).",
+    "Each doc page is a route in `frontend/` with a chrome-free `/<route>/demo-chat`.",
+    "Page statuses are taken from the team QA doc, not probed."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8581/health",
+     "8580/health",
+     "5200/"
+    ]
+   }
   }
  }
 }
