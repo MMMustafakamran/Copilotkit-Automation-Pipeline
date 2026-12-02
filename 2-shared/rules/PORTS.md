@@ -177,3 +177,12 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8392 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Strands agent |
 |  | 8393 | Strands agent server (backend/, Node) |
 |  | 8399 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
+| Google-ADK-Angular (`google-adk/angular`) | 4760 | frontend (ng serve) |
+|  | 4761 | ng serve for frontend-headless/ (Headless UI page only, if needed) |
+|  | 8760 | Copilot Runtime (frontend/server.ts), /threads mount |
+|  | 8761 | ADK agent server (backend/, Python), one AG-UI endpoint per agent |
+| Google-ADK-React-Native (`google-adk/react-native`) | 8770 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8770 |
+|  | 8771 | quickstart Copilot Runtime (MyCopilotApp/server.ts) |
+|  | 8772 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with an ADK agent |
+|  | 8773 | ADK agent server (backend/, Python) |
+|  | 8779 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |

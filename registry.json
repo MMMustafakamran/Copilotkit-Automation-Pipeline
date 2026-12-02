@@ -1501,6 +1501,98 @@
     ],
     "envScript": "ci/write-env.sh"
    }
+  },
+  "google-adk/angular": {
+   "repo": "Google-ADK-Angular",
+   "owner": "AhmedSaeed5000",
+   "branch": "main",
+   "state": "building",
+   "framework": "Google ADK",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/google-adk",
+   "videoPrefix": "ADK-angular",
+   "ports": {
+    "4760": "frontend (ng serve)",
+    "4761": "ng serve for frontend-headless/ (Headless UI page only, if needed)",
+    "8760": "Copilot Runtime (frontend/server.ts), /threads mount",
+    "8761": "ADK agent server (backend/, Python), one AG-UI endpoint per agent"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Built from the openai-agents-python/angular reference. Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8760).",
+    "The repo held an older ADK Angular harness; it is kept in git history under the tag `pre-harness`.",
+    "Statuses come from the team's status document (`2-shared/team-doc/`, Flow A2); no probing.",
+    "No Google key: the ADK agents run on OpenAI via LiteLlm. Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).",
+    "`ng serve` type-checks: TypeScript errors in a page's code are dev blockers, not build-only findings."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "frontend-headless"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8761/health",
+     "8760/api/copilotkit/info",
+     "4760/"
+    ]
+   }
+  },
+  "google-adk/react-native": {
+   "repo": "Google-ADK-React-Native",
+   "owner": "AhmedSaeed5000",
+   "branch": "main",
+   "state": "building",
+   "framework": "Google ADK",
+   "ui": "react-native",
+   "docs": "https://docs.copilotkit.ai/react-native/google-adk",
+   "videoPrefix": "ADK-rn",
+   "ports": {
+    "8770": "Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8770",
+    "8771": "quickstart Copilot Runtime (MyCopilotApp/server.ts)",
+    "8772": "page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with an ADK agent",
+    "8773": "ADK agent server (backend/, Python)",
+    "8779": "device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window"
+   },
+   "keys": [
+    "OPENAI_API_KEY"
+   ],
+   "notes": [
+    "Built from the openai-agents-python/react-native reference. The app is `MyCopilotApp/` (React Native CLI, Android). Each doc page is a screen in `MyCopilotApp/pages/<id>/`, opened with the deep link `copilotqa://page/<id>` (harness router `MyCopilotApp/App.tsx`).",
+    "The recorder films the doc and the code in Chromium and the demo on the Android emulator: `autorecorder/actions/android-mirror.ts` shows the screen in the demo window and `autorecorder/actions/android.actions.ts` drives the app over adb.",
+    "Build the debug APK with `bash tools/build-apk.sh` (on Windows it builds from a mirror in a short folder, `QA_BUILD_DIR`).",
+    "Statuses come from the team's status document (`2-shared/team-doc/`, Flow A2); no probing.",
+    "The doc's runtime port 8200 is overridden with its own `PORT`; guide pages' `localhost:8200` runtime URLs are `CHANGED:` to `10.0.2.2:<harness port>`.",
+    "No Google key: the ADK agents run on OpenAI via LiteLlm, like google-adk/react and google-adk/vue. Env files: `backend/.env` and `MyCopilotApp/.env` (`OPENAI_API_KEY`)."
+   ],
+   "ci": {
+    "template": "react-native",
+    "appDir": "MyCopilotApp",
+    "npm": [
+     "MyCopilotApp"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 4,
+    "probeShards": 4,
+    "probeTimeout": 120,
+    "health": [
+     "8770/status",
+     "8771/api/copilotkit/info",
+     "8772/",
+     "8773/docs"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
   }
  }
 }

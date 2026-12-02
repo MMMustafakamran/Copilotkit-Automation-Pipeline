@@ -38,5 +38,7 @@ GitHub owner: `MMMustafakamran` unless the row names another. One repo per frame
 | `1-frameworks/strands-typescript/vue` | AhmedSaeed5000/Strands-Typescript-Vue | main | [docs](https://docs.copilotkit.ai/vue/strands-typescript) | 5140 · 8140-8141 · 8144-8146 | building |
 | `1-frameworks/strands-typescript/react` | AhmedSaeed5000/Strands-Typscript-React | main | [docs](https://docs.copilotkit.ai/strands-typescript) | 3110 · 8111-8113 | building |
 | `1-frameworks/strands-typescript/react-native` | AhmedSaeed5000/Strands-Typescript-React-Native | main | [docs](https://docs.copilotkit.ai/react-native/strands-typescript) | 8390-8393 · 8399 | building |
+| `1-frameworks/google-adk/angular` | AhmedSaeed5000/Google-ADK-Angular | main | [docs](https://docs.copilotkit.ai/angular/google-adk) | 4760-4761 · 8760-8761 | building |
+| `1-frameworks/google-adk/react-native` | AhmedSaeed5000/Google-ADK-React-Native | main | [docs](https://docs.copilotkit.ai/react-native/google-adk) | 8770-8773 · 8779 | building |
 
 Template to copy for a new framework, by frontend: react → `openai-agents-python/react`, react-native → `openai-agents-python/react-native`, vue → `openai-agents-python/vue`, angular → `openai-agents-python/angular`.
