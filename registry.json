@@ -1756,6 +1756,75 @@
      "5200/"
     ]
    }
+  },
+  "agent-spec/react": {
+   "repo": "copilotkit-agent-spec-react",
+   "branch": "main",
+   "state": "building",
+   "framework": "Agent Spec",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/agent-spec",
+   "videoPrefix": "AGENTSPEC-react",
+   "ports": {
+    "3390": "frontend (Next.js; Copilot Runtime at /api/copilotkit*)",
+    "8590": "Agent Spec agent server (backend/main.py), one AG-UI path per page agent"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Statuses come from the team testing doc; every page is `probed: false` until its first probe run.",
+    "`npm run dev` never type-checks: TS errors are build-only findings.",
+    "The pages' `backend/app.py` reads an `agent.json` no page gives; `backend/make_agent_json.py` (ADDED:) writes it and start-all.sh runs it first.",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env` (`CPK_INTELLIGENCE_API_KEY`), `frontend/.env.local` (`OPENAI_TRANSCRIPTION_API_KEY`, Voice page)."
+   ]
+  },
+  "agent-spec/vue": {
+   "repo": "copilotkit-agent-spec-vue",
+   "branch": "main",
+   "state": "building",
+   "framework": "Agent Spec",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue/agent-spec",
+   "videoPrefix": "AGENTSPEC-vue",
+   "ports": {
+    "5210": "frontend (Vite; doc: 5173)",
+    "8600": "the Vue quickstart's own server.ts (BuiltInAgent, quickstart route; doc: 8200, via PORT)",
+    "8601": "Agent Spec agent server (backend/main.py), one AG-UI path per page agent",
+    "8602": "per-page Copilot Runtimes (my-copilot-app/server.pages.ts, /<page>/api/copilotkit)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Statuses come from the team testing doc; every page is `probed: false` until its first probe run.",
+    "`vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings.",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`)."
+   ]
+  },
+  "agent-spec/angular": {
+   "repo": "copilotkit-agent-spec-angular",
+   "branch": "main",
+   "state": "building",
+   "framework": "Agent Spec",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/agent-spec",
+   "videoPrefix": "AGENTSPEC-angular",
+   "ports": {
+    "4380": "frontend (ng serve; doc: 4200)",
+    "8610": "Copilot Runtime (frontend/server.ts; doc: 8200), with the MCP Apps / Threads / Voice page runtimes under their own path",
+    "8611": "Agent Spec agent server (backend/main.py), one AG-UI path per page agent"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Statuses come from the team testing doc; every page is `probed: false` until its first probe run.",
+    "`ng serve` type-checks: Angular TS errors are dev blockers."
+   ]
   }
  }
 }

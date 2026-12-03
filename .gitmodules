@@ -112,3 +112,12 @@
 [submodule "1-frameworks/claude-sdk-python/vue"]
 	path = 1-frameworks/claude-sdk-python/vue
 	url = https://github.com/Ammar9290/copilotkit-claude-sdk-python-vue.git
+[submodule "1-frameworks/agent-spec/react"]
+	path = 1-frameworks/agent-spec/react
+	url = https://github.com/MMMustafakamran/copilotkit-agent-spec-react.git
+[submodule "1-frameworks/agent-spec/vue"]
+	path = 1-frameworks/agent-spec/vue
+	url = https://github.com/MMMustafakamran/copilotkit-agent-spec-vue.git
+[submodule "1-frameworks/agent-spec/angular"]
+	path = 1-frameworks/agent-spec/angular
+	url = https://github.com/MMMustafakamran/copilotkit-agent-spec-angular.git

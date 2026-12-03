@@ -195,3 +195,12 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 | copilotkit-claude-sdk-python-vue (`claude-sdk-python/vue`) | 5200 | frontend (Vite; source: 5273, via VITE_PORT / --port); proxies /api and /harness to 8580, /agent to 8581 |
 |  | 8580 | Copilot Runtime (frontend/server.ts; source: 8300, via PORT): /api/copilotkit and the per-page runtimes |
 |  | 8581 | Claude Agent SDK (Python) agent server (backend/src/agent_server.py; source: 8100, via AGENT_PORT / AGENT_URL), one ClaudeAgentAdapter per agent id |
+| copilotkit-agent-spec-react (`agent-spec/react`) | 3390 | frontend (Next.js; Copilot Runtime at /api/copilotkit*) |
+|  | 8590 | Agent Spec agent server (backend/main.py), one AG-UI path per page agent |
+| copilotkit-agent-spec-vue (`agent-spec/vue`) | 5210 | frontend (Vite; doc: 5173) |
+|  | 8600 | the Vue quickstart's own server.ts (BuiltInAgent, quickstart route; doc: 8200, via PORT) |
+|  | 8601 | Agent Spec agent server (backend/main.py), one AG-UI path per page agent |
+|  | 8602 | per-page Copilot Runtimes (my-copilot-app/server.pages.ts, /<page>/api/copilotkit) |
+| copilotkit-agent-spec-angular (`agent-spec/angular`) | 4380 | frontend (ng serve; doc: 4200) |
+|  | 8610 | Copilot Runtime (frontend/server.ts; doc: 8200), with the MCP Apps / Threads / Voice page runtimes under their own path |
+|  | 8611 | Agent Spec agent server (backend/main.py), one AG-UI path per page agent |
