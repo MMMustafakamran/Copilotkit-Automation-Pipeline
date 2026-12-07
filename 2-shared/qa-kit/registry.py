@@ -144,7 +144,9 @@ def job_env(r, ci):
 
 
 def render_ci(reg, name):
-    r = reg["repos"][name]; ci = r["ci"]
+    r = reg["repos"][name]; ci = r.get("ci")
+    if not ci:  # no CI settings: the repo gets no daily.yml
+        return None
     tmpl = KIT / "ci" / f"daily.{ci['template']}.yml.tmpl"
     if not tmpl.exists():
         return None

@@ -16,10 +16,12 @@ GitHub owner: `MMMustafakamran` unless the row names another. One repo per frame
 | `1-frameworks/langgraph-typescript/react` | copilotkit-langgraph-typescript-react | main | [docs](https://docs.copilotkit.ai/langgraph-typescript) | 3160 · 8161-8164 | building |
 | `1-frameworks/ag2/react` | copilotkit-ag2-react | main | [docs](https://docs.copilotkit.ai/ag2) | 3170 · 8171-8174 | building |
 | `1-frameworks/agno/react` | copilotkit-agno-react | main | [docs](https://docs.copilotkit.ai/agno) | 3180 · 8181-8184 | building |
-| `1-frameworks/google-adk/react` | copilotkit-google-adk-react | main | [docs](https://docs.copilotkit.ai/google-adk) | 3190 · 8191-8194 | building |
+| `1-frameworks/google-adk/react` | AhmedSaeed5000/Google-ADK-React | main | [docs](https://docs.copilotkit.ai/google-adk) | 3190 · 8191-8194 | building |
 | `1-frameworks/ag2/angular` | copilotkit-ag2-angular | main | [docs](https://docs.copilotkit.ai/angular/ag2) | 4310-4311 · 8410-8411 | building |
 | `1-frameworks/agno/angular` | copilotkit-agno-angular | main | [docs](https://docs.copilotkit.ai/angular/agno) | 4320-4321 · 8420-8421 | building |
-| `1-frameworks/google-adk/vue` | copilotkit-google-adk-vue | main | [docs](https://docs.copilotkit.ai/vue/google-adk) | 5150 · 8500-8502 · 8504-8506 | building |
+| `1-frameworks/google-adk/vue` | AhmedSaeed5000/Google-ADK-Vue | main | [docs](https://docs.copilotkit.ai/vue/google-adk) | 5150 · 8500-8502 · 8504-8506 | building |
+| `1-frameworks/google-adk/angular` | AhmedSaeed5000/Google-ADK-Angular | main | [docs](https://docs.copilotkit.ai/angular/google-adk) | 4760-4761 · 8760-8761 | building |
+| `1-frameworks/google-adk/react-native` | AhmedSaeed5000/Google-ADK-React-Native | main | [docs](https://docs.copilotkit.ai/react-native/google-adk) | 8770-8773 · 8779 | building |
 | `1-frameworks/langgraph-typescript/vue` | copilotkit-langgraph-typescript-vue | main | [docs](https://docs.copilotkit.ai/vue/langgraph-typescript) | 5160 · 8510-8515 | building |
 | `1-frameworks/mastra/react` | copilotkit-mastra-react | main | [docs](https://docs.copilotkit.ai/mastra) | 3210 · 8211 | building |
 | `1-frameworks/pydantic-ai/react` | copilotkit-pydantic-ai-react | main | [docs](https://docs.copilotkit.ai/pydantic-ai) | 3220 · 8221-8224 | building |
@@ -38,7 +40,14 @@ GitHub owner: `MMMustafakamran` unless the row names another. One repo per frame
 | `1-frameworks/strands-typescript/vue` | AhmedSaeed5000/Strands-Typescript-Vue | main | [docs](https://docs.copilotkit.ai/vue/strands-typescript) | 5140 · 8140-8141 · 8144-8146 | building |
 | `1-frameworks/strands-typescript/react` | AhmedSaeed5000/Strands-Typscript-React | main | [docs](https://docs.copilotkit.ai/strands-typescript) | 3110 · 8111-8113 | building |
 | `1-frameworks/strands-typescript/react-native` | AhmedSaeed5000/Strands-Typescript-React-Native | main | [docs](https://docs.copilotkit.ai/react-native/strands-typescript) | 8390-8393 · 8399 | building |
-| `1-frameworks/google-adk/angular` | AhmedSaeed5000/Google-ADK-Angular | main | [docs](https://docs.copilotkit.ai/angular/google-adk) | 4760-4761 · 8760-8761 | building |
-| `1-frameworks/google-adk/react-native` | AhmedSaeed5000/Google-ADK-React-Native | main | [docs](https://docs.copilotkit.ai/react-native/google-adk) | 8770-8773 · 8779 | building |
+| `1-frameworks/claude-sdk-typescript/react` | Ammar9290/copilotkit-claude-sdk-typescript-react | main | [docs](https://docs.copilotkit.ai/claude-sdk-typescript) | 3370 · 8490 | building |
+| `1-frameworks/claude-sdk-typescript/angular` | Ammar9290/copilotkit-claude-sdk-typescript-angular | main | [docs](https://docs.copilotkit.ai/angular/claude-sdk-typescript) | 4360 · 8540-8541 | building |
+| `1-frameworks/claude-sdk-typescript/vue` | Ammar9290/copilotkit-claude-sdk-typescript-vue | main | [docs](https://docs.copilotkit.ai/vue/claude-sdk-typescript) | 5190 · 8550-8551 | building |
+| `1-frameworks/claude-sdk-python/react` | Ammar9290/copilotkit-claude-sdk-python-react | main | [docs](https://docs.copilotkit.ai/claude-sdk-python) | 3380 · 8560-8561 | building |
+| `1-frameworks/claude-sdk-python/angular` | Ammar9290/copilotkit-claude-sdk-python-angular | main | [docs](https://docs.copilotkit.ai/angular/claude-sdk-python) | 4370 · 8570-8572 | building |
+| `1-frameworks/claude-sdk-python/vue` | Ammar9290/copilotkit-claude-sdk-python-vue | main | [docs](https://docs.copilotkit.ai/vue/claude-sdk-python) | 5200 · 8580-8581 | building |
+| `1-frameworks/agent-spec/react` | copilotkit-agent-spec-react | main | [docs](https://docs.copilotkit.ai/agent-spec) | 3390 · 8590 | building |
+| `1-frameworks/agent-spec/vue` | copilotkit-agent-spec-vue | main | [docs](https://docs.copilotkit.ai/vue/agent-spec) | 5210 · 8600-8602 | building |
+| `1-frameworks/agent-spec/angular` | copilotkit-agent-spec-angular | main | [docs](https://docs.copilotkit.ai/angular/agent-spec) | 4380 · 8610-8611 | building |
 
 Template to copy for a new framework, by frontend: react → `openai-agents-python/react`, react-native → `openai-agents-python/react-native`, vue → `openai-agents-python/vue`, angular → `openai-agents-python/angular`.

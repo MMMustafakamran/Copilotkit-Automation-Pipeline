@@ -30,7 +30,7 @@
 	url = https://github.com/MMMustafakamran/copilotkit-agno-react.git
 [submodule "1-frameworks/google-adk/react"]
 	path = 1-frameworks/google-adk/react
-	url = https://github.com/MMMustafakamran/copilotkit-google-adk-react.git
+	url = https://github.com/AhmedSaeed5000/Google-ADK-React.git
 [submodule "1-frameworks/ag2/angular"]
 	path = 1-frameworks/ag2/angular
 	url = https://github.com/MMMustafakamran/copilotkit-ag2-angular.git
@@ -39,7 +39,7 @@
 	url = https://github.com/MMMustafakamran/copilotkit-agno-angular.git
 [submodule "1-frameworks/google-adk/vue"]
 	path = 1-frameworks/google-adk/vue
-	url = https://github.com/MMMustafakamran/copilotkit-google-adk-vue.git
+	url = https://github.com/AhmedSaeed5000/Google-ADK-Vue.git
 [submodule "1-frameworks/langgraph-typescript/vue"]
 	path = 1-frameworks/langgraph-typescript/vue
 	url = https://github.com/MMMustafakamran/copilotkit-langgraph-typescript-vue.git
@@ -94,3 +94,36 @@
 [submodule "1-frameworks/strands-typescript/react-native"]
 	path = 1-frameworks/strands-typescript/react-native
 	url = https://github.com/AhmedSaeed5000/Strands-Typescript-React-Native.git
+[submodule "1-frameworks/claude-sdk-typescript/react"]
+	path = 1-frameworks/claude-sdk-typescript/react
+	url = https://github.com/Ammar9290/copilotkit-claude-sdk-typescript-react.git
+[submodule "1-frameworks/claude-sdk-typescript/angular"]
+	path = 1-frameworks/claude-sdk-typescript/angular
+	url = https://github.com/Ammar9290/copilotkit-claude-sdk-typescript-angular.git
+[submodule "1-frameworks/claude-sdk-typescript/vue"]
+	path = 1-frameworks/claude-sdk-typescript/vue
+	url = https://github.com/Ammar9290/copilotkit-claude-sdk-typescript-vue.git
+[submodule "1-frameworks/claude-sdk-python/react"]
+	path = 1-frameworks/claude-sdk-python/react
+	url = https://github.com/Ammar9290/copilotkit-claude-sdk-python-react.git
+[submodule "1-frameworks/claude-sdk-python/angular"]
+	path = 1-frameworks/claude-sdk-python/angular
+	url = https://github.com/Ammar9290/copilotkit-claude-sdk-python-angular.git
+[submodule "1-frameworks/claude-sdk-python/vue"]
+	path = 1-frameworks/claude-sdk-python/vue
+	url = https://github.com/Ammar9290/copilotkit-claude-sdk-python-vue.git
+[submodule "1-frameworks/agent-spec/react"]
+	path = 1-frameworks/agent-spec/react
+	url = https://github.com/MMMustafakamran/copilotkit-agent-spec-react.git
+[submodule "1-frameworks/agent-spec/vue"]
+	path = 1-frameworks/agent-spec/vue
+	url = https://github.com/MMMustafakamran/copilotkit-agent-spec-vue.git
+[submodule "1-frameworks/agent-spec/angular"]
+	path = 1-frameworks/agent-spec/angular
+	url = https://github.com/MMMustafakamran/copilotkit-agent-spec-angular.git
+[submodule "1-frameworks/google-adk/angular"]
+	path = 1-frameworks/google-adk/angular
+	url = https://github.com/AhmedSaeed5000/Google-ADK-Angular.git
+[submodule "1-frameworks/google-adk/react-native"]
+	path = 1-frameworks/google-adk/react-native
+	url = https://github.com/AhmedSaeed5000/Google-ADK-React-Native.git

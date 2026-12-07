@@ -480,7 +480,8 @@
    }
   },
   "google-adk/react": {
-   "repo": "copilotkit-google-adk-react",
+   "repo": "Google-ADK-React",
+   "owner": "AhmedSaeed5000",
    "branch": "main",
    "state": "building",
    "framework": "Google ADK",
@@ -612,7 +613,8 @@
    }
   },
   "google-adk/vue": {
-   "repo": "copilotkit-google-adk-vue",
+   "repo": "Google-ADK-Vue",
+   "owner": "AhmedSaeed5000",
    "branch": "main",
    "state": "building",
    "framework": "Google ADK",
@@ -660,6 +662,98 @@
     "probeShards": 3,
     "syncNote": "runner Python 3.13; doc says pip install ag-ui-adk (no version)",
     "filmBlockedInput": true
+   }
+  },
+  "google-adk/angular": {
+   "repo": "Google-ADK-Angular",
+   "owner": "AhmedSaeed5000",
+   "branch": "main",
+   "state": "building",
+   "framework": "Google ADK",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/google-adk",
+   "videoPrefix": "ADK-angular",
+   "ports": {
+    "4760": "frontend (ng serve)",
+    "4761": "ng serve for frontend-headless/ (Headless UI page only, if needed)",
+    "8760": "Copilot Runtime (frontend/server.ts), /threads mount",
+    "8761": "ADK agent server (backend/, Python), one AG-UI endpoint per agent"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Built from the openai-agents-python/angular reference. Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8760).",
+    "The repo held an older ADK Angular harness; it is kept in git history under the tag `pre-harness`.",
+    "Statuses come from the team's status document (`2-shared/team-doc/`, Flow A2); no probing.",
+    "No Google key: the ADK agents run on OpenAI via LiteLlm. Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).",
+    "`ng serve` type-checks: TypeScript errors in a page's code are dev blockers, not build-only findings."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "frontend-headless"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8761/health",
+     "8760/api/copilotkit/info",
+     "4760/"
+    ]
+   }
+  },
+  "google-adk/react-native": {
+   "repo": "Google-ADK-React-Native",
+   "owner": "AhmedSaeed5000",
+   "branch": "main",
+   "state": "building",
+   "framework": "Google ADK",
+   "ui": "react-native",
+   "docs": "https://docs.copilotkit.ai/react-native/google-adk",
+   "videoPrefix": "ADK-rn",
+   "ports": {
+    "8770": "Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8770",
+    "8771": "quickstart Copilot Runtime (MyCopilotApp/server.ts)",
+    "8772": "page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with an ADK agent",
+    "8773": "ADK agent server (backend/, Python)",
+    "8779": "device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window"
+   },
+   "keys": [
+    "OPENAI_API_KEY"
+   ],
+   "notes": [
+    "Built from the openai-agents-python/react-native reference. The app is `MyCopilotApp/` (React Native CLI, Android). Each doc page is a screen in `MyCopilotApp/pages/<id>/`, opened with the deep link `copilotqa://page/<id>` (harness router `MyCopilotApp/App.tsx`).",
+    "The recorder films the doc and the code in Chromium and the demo on the Android emulator: `autorecorder/actions/android-mirror.ts` shows the screen in the demo window and `autorecorder/actions/android.actions.ts` drives the app over adb.",
+    "Build the debug APK with `bash tools/build-apk.sh` (on Windows it builds from a mirror in a short folder, `QA_BUILD_DIR`).",
+    "Statuses come from the team's status document (`2-shared/team-doc/`, Flow A2); no probing.",
+    "The doc's runtime port 8200 is overridden with its own `PORT`; guide pages' `localhost:8200` runtime URLs are `CHANGED:` to `10.0.2.2:<harness port>`.",
+    "No Google key: the ADK agents run on OpenAI via LiteLlm, like google-adk/react and google-adk/vue. Env files: `backend/.env` and `MyCopilotApp/.env` (`OPENAI_API_KEY`)."
+   ],
+   "ci": {
+    "template": "react-native",
+    "appDir": "MyCopilotApp",
+    "npm": [
+     "MyCopilotApp"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 4,
+    "probeShards": 4,
+    "probeTimeout": 120,
+    "health": [
+     "8770/status",
+     "8771/api/copilotkit/info",
+     "8772/",
+     "8773/docs"
+    ],
+    "envScript": "ci/write-env.sh"
    }
   },
   "langgraph-typescript/vue": {
@@ -1502,97 +1596,329 @@
     "envScript": "ci/write-env.sh"
    }
   },
-  "google-adk/angular": {
-   "repo": "Google-ADK-Angular",
-   "owner": "AhmedSaeed5000",
+  "claude-sdk-typescript/react": {
+   "repo": "copilotkit-claude-sdk-typescript-react",
+   "owner": "Ammar9290",
    "branch": "main",
    "state": "building",
-   "framework": "Google ADK",
-   "ui": "angular",
-   "docs": "https://docs.copilotkit.ai/angular/google-adk",
-   "videoPrefix": "ADK-angular",
+   "framework": "Claude Agent SDK (TypeScript)",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/claude-sdk-typescript",
+   "videoPrefix": "CLT-react",
    "ports": {
-    "4760": "frontend (ng serve)",
-    "4761": "ng serve for frontend-headless/ (Headless UI page only, if needed)",
-    "8760": "Copilot Runtime (frontend/server.ts), /threads mount",
-    "8761": "ADK agent server (backend/, Python), one AG-UI endpoint per agent"
+    "3370": "frontend (Next.js dev; every Copilot Runtime route at /api/copilotkit*)",
+    "8490": "Claude Agent SDK agent server (backend/src/agent-server.ts, Express; doc 8000, AGENT_PORT)"
    },
    "keys": [
+    "ANTHROPIC_API_KEY",
     "OPENAI_API_KEY",
     "CPK_INTELLIGENCE_API_KEY"
    ],
    "notes": [
-    "Built from the openai-agents-python/angular reference. Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8760).",
-    "The repo held an older ADK Angular harness; it is kept in git history under the tag `pre-harness`.",
-    "Statuses come from the team's status document (`2-shared/team-doc/`, Flow A2); no probing.",
-    "No Google key: the ADK agents run on OpenAI via LiteLlm. Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).",
-    "`ng serve` type-checks: TypeScript errors in a page's code are dev blockers, not build-only findings."
+    "The Claude agent runs on the doc's own model (claude-opus-4-8); OPENAI_API_KEY only for Whisper on /voice and gpt-6-luna examples.",
+    "Each doc page is a route in `frontend/src/app/` with a chrome-free `/<route>/demo-chat`; the agent server mounts one agent per route at `POST /<id>`.",
+    "Env files: `backend/.env` (ANTHROPIC_API_KEY) and `frontend/.env.local` (OPENAI_API_KEY, CPK_INTELLIGENCE_API_KEY, ANTHROPIC_API_KEY).",
+    "Page statuses are taken from the team QA doc, not probed."
    ],
    "ci": {
     "template": "web",
     "appDir": "frontend",
     "npm": [
      "frontend",
-     "frontend-headless"
+     "backend"
+    ],
+    "uv": [],
+    "shards": 5,
+    "health": [
+     "8490/health",
+     "3370/api/copilotkit/info",
+     "3370/"
+    ]
+   }
+  },
+  "claude-sdk-typescript/angular": {
+   "repo": "copilotkit-claude-sdk-typescript-angular",
+   "owner": "Ammar9290",
+   "branch": "main",
+   "state": "building",
+   "framework": "Claude Agent SDK (TypeScript)",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/claude-sdk-typescript",
+   "videoPrefix": "CLT-angular",
+   "ports": {
+    "4360": "frontend (ng serve)",
+    "8540": "Copilot Runtime (frontend/server.ts): /api/copilotkit (Claude agent, Intelligence) and /api/copilotkit-builtin (Built-in Agent pages)",
+    "8541": "Claude Agent SDK agent (backend/main.ts, Express, AG-UI over SSE)"
+   },
+   "keys": [
+    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8540); it binds the Claude Agent SDK backend (8541) with `HttpAgent`.",
+    "Doc ports 8200/8000 are overridden with their own `PORT` / `AGENT_PORT` + `CLAUDE_AGENT_URL`; the app's hardcoded `runtimeUrl` is `CHANGED:` to 8540.",
+    "Each doc page is a route in `frontend/` with a chrome-free `/<route>/demo`.",
+    "Model Selection / Advanced Configuration (BuiltInAgent pages linked from the sidebar) run on a second runtime path, ported from built-in-agent/angular.",
+    "Env files: `backend/.env` (`ANTHROPIC_API_KEY`) and `frontend/.env` (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `CPK_INTELLIGENCE_API_KEY`).",
+    "Page statuses are taken from the team QA doc, not probed."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "backend"
+    ],
+    "uv": [],
+    "shards": 5,
+    "health": [
+     "8540/api/copilotkit/info",
+     "8541/health",
+     "4360/"
+    ]
+   }
+  },
+  "claude-sdk-typescript/vue": {
+   "repo": "copilotkit-claude-sdk-typescript-vue",
+   "owner": "Ammar9290",
+   "branch": "main",
+   "state": "building",
+   "framework": "Claude Agent SDK (TypeScript)",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue/claude-sdk-typescript",
+   "videoPrefix": "CLT-vue",
+   "ports": {
+    "5190": "frontend (Vite; doc: 5173, via --port / VITE_PORT); proxies /api and /harness to 8550, /agent to 8551",
+    "8550": "Copilot Runtime (backend/src/runtime-server.ts; doc: 8200, via PORT): /api/copilotkit and the per-page runtimes",
+    "8551": "Claude Agent SDK agent server (backend/src/agent-server.ts; doc: 8000, via AGENT_PORT / AGENT_URL), one ClaudeAgentAdapter per agent id"
+   },
+   "keys": [
+    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Two backend Node processes (backend/src/runtime-server.ts and backend/src/agent-server.ts); the Vite app reaches the runtime through its dev proxy.",
+    "The Claude agents run on the doc's Claude model (CLAUDE_MODEL, default claude-sonnet-4-6); the model-router page's BuiltInAgent runs on gpt-6-luna.",
+    "Each doc page is a route in `frontend/` with a chrome-free `/<route>/demo-chat`.",
+    "Page statuses are taken from the team QA doc, not probed."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "backend",
+     "frontend"
+    ],
+    "uv": [],
+    "shards": 5,
+    "health": [
+     "8550/api/copilotkit/info",
+     "8551/health",
+     "5190/"
+    ]
+   }
+  },
+  "claude-sdk-python/react": {
+   "repo": "copilotkit-claude-sdk-python-react",
+   "owner": "Ammar9290",
+   "branch": "main",
+   "state": "building",
+   "framework": "Claude Agent SDK (Python)",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/claude-sdk-python",
+   "videoPrefix": "CLS-react",
+   "ports": {
+    "3380": "frontend (Next.js dev; doc: 3000; every Copilot Runtime route at /api/copilotkit*)",
+    "8560": "Claude Agent SDK agent server (backend/src/agent_server.py, FastAPI; doc: 8000, via AGENT_PORT / AGENT_URL)",
+    "8561": "reserved: the doc's MCP server example (doc: 3101); no page runs it"
+   },
+   "keys": [
+    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "The Claude agents run on the doc's own model (ANTHROPIC_MODEL default claude-opus-4-8); OPENAI_API_KEY only for Whisper on /voice.",
+    "Each doc page is a route in `frontend/src/app/` with a chrome-free `/<route>/demo-chat`; the Python agent server mounts one ClaudeAgentAdapter per agent id at `POST /<id>`.",
+    "Env files: `backend/.env` (ANTHROPIC_API_KEY) and `frontend/.env.local` (OPENAI_API_KEY, INTELLIGENCE_API_KEY from the CPK_INTELLIGENCE_API_KEY secret).",
+    "Page statuses are taken from the team QA doc, not probed."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "syncNote": "runner Python 3.13; doc says 3.11+",
+    "health": [
+     "8560/health",
+     "3380/api/copilotkit/info",
+     "3380/"
+    ]
+   }
+  },
+  "claude-sdk-python/angular": {
+   "repo": "copilotkit-claude-sdk-python-angular",
+   "owner": "Ammar9290",
+   "branch": "main",
+   "state": "building",
+   "framework": "Claude Agent SDK (Python)",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/claude-sdk-python",
+   "videoPrefix": "CLS-angular",
+   "ports": {
+    "4370": "frontend (ng serve)",
+    "8570": "Copilot Runtime (frontend/server.ts): /api/copilotkit, default Claude agent plus every section's agents (frontend/runtime/agents/*.ts)",
+    "8571": "Claude Agent SDK Python agent (backend/main.py, FastAPI/uvicorn, AG-UI over SSE; backend/agents/*.py auto-mounted)",
+    "8572": "SQLite AgentRunner runtime (frontend/runtime/agents/backend.ts, BACKEND_SQLITE_PORT; Backend pages only)"
+   },
+   "keys": [
+    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8570); it binds the Python agent (8571) with `HttpAgent`.",
+    "Doc ports 8000/8200/8201/4200 are overridden with `--port`, `PORT`, `CLAUDE_AGENT_URL`, `CLAUDE_SUBAGENTS_URL`, `BACKEND_SQLITE_PORT`; hardcoded URLs in the app are `CHANGED:` to 8570/8571/8572.",
+    "Each doc page is a route in `frontend/` with a chrome-free `/<route>/demo` (quickstart: `/demo`).",
+    "Env files: `backend/.env` (`ANTHROPIC_API_KEY`) and `frontend/.env` (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `CPK_INTELLIGENCE_API_KEY`, read by the runtime via --env-file-if-exists).",
+    "Page statuses are taken from the team QA doc, not probed."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "syncNote": "runner Python 3.13 (backend/.python-version)",
+    "health": [
+     "8571/health",
+     "8570/api/copilotkit/info",
+     "4370/"
+    ]
+   }
+  },
+  "claude-sdk-python/vue": {
+   "repo": "copilotkit-claude-sdk-python-vue",
+   "owner": "Ammar9290",
+   "branch": "main",
+   "state": "building",
+   "framework": "Claude Agent SDK (Python)",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue/claude-sdk-python",
+   "videoPrefix": "CLS-vue",
+   "ports": {
+    "5200": "frontend (Vite; source: 5273, via VITE_PORT / --port); proxies /api and /harness to 8580, /agent to 8581",
+    "8580": "Copilot Runtime (frontend/server.ts; source: 8300, via PORT): /api/copilotkit and the per-page runtimes",
+    "8581": "Claude Agent SDK (Python) agent server (backend/src/agent_server.py; source: 8100, via AGENT_PORT / AGENT_URL), one ClaudeAgentAdapter per agent id"
+   },
+   "keys": [
+    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Three processes: Python agent server (uv), standalone Node Copilot Runtime (frontend/server.ts) and Vite; the Vue app reaches the runtime through its dev proxy.",
+    "The Claude agents run on the doc's Claude model (ANTHROPIC_MODEL, default claude-sonnet-4-6); the model-router page's OpenAI agents use gpt-6-luna.",
+    "Env files: backend/.env (ANTHROPIC_API_KEY), frontend/.env (OPENAI_API_KEY, ANTHROPIC_API_KEY, CPK_INTELLIGENCE_API_KEY).",
+    "Each doc page is a route in `frontend/` with a chrome-free `/<route>/demo-chat`.",
+    "Page statuses are taken from the team QA doc, not probed."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
     ],
     "uv": [
      "backend"
     ],
     "shards": 5,
     "health": [
-     "8761/health",
-     "8760/api/copilotkit/info",
-     "4760/"
+     "8581/health",
+     "8580/health",
+     "5200/"
     ]
    }
   },
-  "google-adk/react-native": {
-   "repo": "Google-ADK-React-Native",
-   "owner": "AhmedSaeed5000",
+  "agent-spec/react": {
+   "repo": "copilotkit-agent-spec-react",
    "branch": "main",
    "state": "building",
-   "framework": "Google ADK",
-   "ui": "react-native",
-   "docs": "https://docs.copilotkit.ai/react-native/google-adk",
-   "videoPrefix": "ADK-rn",
+   "framework": "Agent Spec",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/agent-spec",
+   "videoPrefix": "AGENTSPEC-react",
    "ports": {
-    "8770": "Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8770",
-    "8771": "quickstart Copilot Runtime (MyCopilotApp/server.ts)",
-    "8772": "page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with an ADK agent",
-    "8773": "ADK agent server (backend/, Python)",
-    "8779": "device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window"
+    "3390": "frontend (Next.js; Copilot Runtime at /api/copilotkit*)",
+    "8590": "Agent Spec agent server (backend/main.py), one AG-UI path per page agent"
    },
    "keys": [
-    "OPENAI_API_KEY"
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
    ],
    "notes": [
-    "Built from the openai-agents-python/react-native reference. The app is `MyCopilotApp/` (React Native CLI, Android). Each doc page is a screen in `MyCopilotApp/pages/<id>/`, opened with the deep link `copilotqa://page/<id>` (harness router `MyCopilotApp/App.tsx`).",
-    "The recorder films the doc and the code in Chromium and the demo on the Android emulator: `autorecorder/actions/android-mirror.ts` shows the screen in the demo window and `autorecorder/actions/android.actions.ts` drives the app over adb.",
-    "Build the debug APK with `bash tools/build-apk.sh` (on Windows it builds from a mirror in a short folder, `QA_BUILD_DIR`).",
-    "Statuses come from the team's status document (`2-shared/team-doc/`, Flow A2); no probing.",
-    "The doc's runtime port 8200 is overridden with its own `PORT`; guide pages' `localhost:8200` runtime URLs are `CHANGED:` to `10.0.2.2:<harness port>`.",
-    "No Google key: the ADK agents run on OpenAI via LiteLlm, like google-adk/react and google-adk/vue. Env files: `backend/.env` and `MyCopilotApp/.env` (`OPENAI_API_KEY`)."
+    "Statuses come from the team testing doc; every page is `probed: false` until its first probe run.",
+    "`npm run dev` never type-checks: TS errors are build-only findings.",
+    "The pages' `backend/app.py` reads an `agent.json` no page gives; `backend/make_agent_json.py` (ADDED:) writes it and start-all.sh runs it first.",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env` (`CPK_INTELLIGENCE_API_KEY`), `frontend/.env.local` (`OPENAI_TRANSCRIPTION_API_KEY`, Voice page)."
+   ]
+  },
+  "agent-spec/vue": {
+   "repo": "copilotkit-agent-spec-vue",
+   "branch": "main",
+   "state": "building",
+   "framework": "Agent Spec",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue/agent-spec",
+   "videoPrefix": "AGENTSPEC-vue",
+   "ports": {
+    "5210": "frontend (Vite; doc: 5173)",
+    "8600": "the Vue quickstart's own server.ts (BuiltInAgent, quickstart route; doc: 8200, via PORT)",
+    "8601": "Agent Spec agent server (backend/main.py), one AG-UI path per page agent",
+    "8602": "per-page Copilot Runtimes (my-copilot-app/server.pages.ts, /<page>/api/copilotkit)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
    ],
-   "ci": {
-    "template": "react-native",
-    "appDir": "MyCopilotApp",
-    "npm": [
-     "MyCopilotApp"
-    ],
-    "uv": [
-     "backend"
-    ],
-    "shards": 4,
-    "probeShards": 4,
-    "probeTimeout": 120,
-    "health": [
-     "8770/status",
-     "8771/api/copilotkit/info",
-     "8772/",
-     "8773/docs"
-    ],
-    "envScript": "ci/write-env.sh"
-   }
+   "notes": [
+    "Statuses come from the team testing doc; every page is `probed: false` until its first probe run.",
+    "`vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings.",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`)."
+   ]
+  },
+  "agent-spec/angular": {
+   "repo": "copilotkit-agent-spec-angular",
+   "branch": "main",
+   "state": "building",
+   "framework": "Agent Spec",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/agent-spec",
+   "videoPrefix": "AGENTSPEC-angular",
+   "ports": {
+    "4380": "frontend (ng serve; doc: 4200)",
+    "8610": "Copilot Runtime (frontend/server.ts; doc: 8200), with the MCP Apps / Threads / Voice page runtimes under their own path",
+    "8611": "Agent Spec agent server (backend/main.py), one AG-UI path per page agent"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Statuses come from the team testing doc; every page is `probed: false` until its first probe run.",
+    "`ng serve` type-checks: Angular TS errors are dev blockers."
+   ]
   }
  }
 }
