@@ -49,5 +49,6 @@ GitHub owner: `MMMustafakamran` unless the row names another. One repo per frame
 | `1-frameworks/agent-spec/react` | copilotkit-agent-spec-react | main | [docs](https://docs.copilotkit.ai/agent-spec) | 3390 · 8590 | building |
 | `1-frameworks/agent-spec/vue` | copilotkit-agent-spec-vue | main | [docs](https://docs.copilotkit.ai/vue/agent-spec) | 5210 · 8600-8602 | building |
 | `1-frameworks/agent-spec/angular` | copilotkit-agent-spec-angular | main | [docs](https://docs.copilotkit.ai/angular/agent-spec) | 4380 · 8610-8611 | building |
+| `1-frameworks/ms-agent-dotnet/react` | yasirkhn11/CopilotKit-MS-Agent-Dotnet-React | main | [docs](https://docs.copilotkit.ai/ms-agent-dotnet) | 3270 · 8271 | building |
 
 Template to copy for a new framework, by frontend: react → `openai-agents-python/react`, react-native → `openai-agents-python/react-native`, vue → `openai-agents-python/vue`, angular → `openai-agents-python/angular`.

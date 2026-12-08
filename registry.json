@@ -1919,6 +1919,27 @@
     "Statuses come from the team testing doc; every page is `probed: false` until its first probe run.",
     "`ng serve` type-checks: Angular TS errors are dev blockers."
    ]
+  },
+  "ms-agent-dotnet/react": {
+   "repo": "CopilotKit-MS-Agent-Dotnet-React",
+   "owner": "yasirkhn11",
+   "branch": "main",
+   "state": "building",
+   "framework": "Microsoft Agent Framework (.NET)",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/ms-agent-dotnet",
+   "videoPrefix": "MSD-react",
+   "ports": {
+    "3270": "frontend (Next.js; Copilot Runtime at /api/copilotkit)",
+    "8271": ".NET agent (backend/, ASP.NET Core AG-UI endpoint)"
+   },
+   "keys": [
+    "OPENAI_API_KEY"
+   ],
+   "notes": [
+    "Started from MalaikaAbb/CPK-MS-Agent-Dotnet (history kept). Not yet in the harness layout: no assignment.json, ci/ or (for React) autorecorder/ until Flow A is run; the code still uses its own ports.",
+    "Next.js serves the Copilot Runtime at `/api/copilotkit`; the .NET agent is bound with an `HttpAgent`."
+   ]
   }
  }
 }

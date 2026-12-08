@@ -213,3 +213,5 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 | copilotkit-agent-spec-angular (`agent-spec/angular`) | 4380 | frontend (ng serve; doc: 4200) |
 |  | 8610 | Copilot Runtime (frontend/server.ts; doc: 8200), with the MCP Apps / Threads / Voice page runtimes under their own path |
 |  | 8611 | Agent Spec agent server (backend/main.py), one AG-UI path per page agent |
+| CopilotKit-MS-Agent-Dotnet-React (`ms-agent-dotnet/react`) | 3270 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
+|  | 8271 | .NET agent (backend/, ASP.NET Core AG-UI endpoint) |
