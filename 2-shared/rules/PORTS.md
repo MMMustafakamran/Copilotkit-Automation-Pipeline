@@ -42,6 +42,9 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8152 | page agents group A (backend/a, langgraph dev; also the quickstart LangSmith-tab sample_agent) |
 |  | 8153 | page agents group B (backend/b, langgraph dev) |
 |  | 8154 | page agents group C (backend/c, langgraph dev) |
+| CopilotKit-LangGraph-Python-Angular (`langgraph-python/angular`) | 4150 | frontend (ng serve; doc: 4200) |
+|  | 8155 | Copilot Runtime (frontend/server.ts; doc: 8200) |
+|  | 8156 | LangGraph agent (backend/main.py, FastAPI + ag-ui-langgraph; doc: 8123) |
 | copilotkit-langgraph-typescript-react (`langgraph-typescript/react`) | 3160 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
 |  | 8161 | quickstart agent (agent/, LangGraph CLI) |
 |  | 8162 | page agents group A (agent/group-a, LangGraph CLI) |

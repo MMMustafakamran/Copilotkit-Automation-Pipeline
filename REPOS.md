@@ -13,6 +13,7 @@ GitHub owner: `MMMustafakamran` unless the row names another. One repo per frame
 | `1-frameworks/langgraph-python/react-native` | copilotkit-langgraph-python-react-native | main | [docs](https://docs.copilotkit.ai/react-native/langgraph-python) | 8310-8313 · 8319 | building |
 | `1-frameworks/deepagents/react-native` | copilotkit-deepagents-python-react-native | main | [docs](https://docs.copilotkit.ai/react-native/deepagents) | 8320-8323 · 8329 | building |
 | `1-frameworks/langgraph-python/react` | copilotkit-langgraph-python-react | main | [docs](https://docs.copilotkit.ai/langgraph-python) | 3150 · 8151-8154 | building |
+| `1-frameworks/langgraph-python/angular` | yasirkhn11/CopilotKit-LangGraph-Python-Angular | main | [docs](https://docs.copilotkit.ai/angular/langgraph-python) | 4150 · 8155-8156 | building |
 | `1-frameworks/langgraph-typescript/react` | copilotkit-langgraph-typescript-react | main | [docs](https://docs.copilotkit.ai/langgraph-typescript) | 3160 · 8161-8164 | building |
 | `1-frameworks/ag2/react` | copilotkit-ag2-react | main | [docs](https://docs.copilotkit.ai/ag2) | 3170 · 8171-8174 | building |
 | `1-frameworks/agno/react` | copilotkit-agno-react | main | [docs](https://docs.copilotkit.ai/agno) | 3180 · 8181-8184 | building |
