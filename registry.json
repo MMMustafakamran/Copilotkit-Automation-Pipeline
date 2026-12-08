@@ -1919,6 +1919,28 @@
     "Statuses come from the team testing doc; every page is `probed: false` until its first probe run.",
     "`ng serve` type-checks: Angular TS errors are dev blockers."
    ]
+  },
+  "ms-agent-dotnet/angular": {
+   "repo": "CopilotKit-MS-Agent-Dotnet-Angular",
+   "owner": "yasirkhn11",
+   "branch": "main",
+   "state": "building",
+   "framework": "Microsoft Agent Framework (.NET)",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/ms-agent-dotnet",
+   "videoPrefix": "MSD-angular",
+   "ports": {
+    "4270": "frontend (ng serve; doc: 4200)",
+    "8275": "Copilot Runtime (frontend/server.ts; doc: 8200)",
+    "8276": ".NET agent (backend/, ASP.NET Core AG-UI endpoint)"
+   },
+   "keys": [
+    "OPENAI_API_KEY"
+   ],
+   "notes": [
+    "Started from MalaikaAbb/CPK-Angular-MS-Agent-Dotnet (history kept). Not yet in the harness layout: no assignment.json, ci/ or (for React) autorecorder/ until Flow A is run; the code still uses its own ports.",
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`). `ng serve` type-checks: Angular TS errors are dev blockers."
+   ]
   }
  }
 }
