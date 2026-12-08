@@ -343,6 +343,29 @@
     "envScript": "ci/write-env.sh"
    }
   },
+  "langgraph-python/angular": {
+   "repo": "CopilotKit-LangGraph-Python-Angular",
+   "owner": "yasirkhn11",
+   "branch": "main",
+   "state": "building",
+   "framework": "LangGraph (Python)",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/langgraph-python",
+   "videoPrefix": "LGP-angular",
+   "ports": {
+    "4150": "frontend (ng serve; doc: 4200)",
+    "8155": "Copilot Runtime (frontend/server.ts; doc: 8200)",
+    "8156": "LangGraph agent (backend/main.py, FastAPI + ag-ui-langgraph; doc: 8123)"
+   },
+   "keys": [
+    "OPENAI_API_KEY"
+   ],
+   "notes": [
+    "Started from MalaikaAbb/CPK-Angular-Langgraph-Py (history kept). Not yet in the harness layout: no assignment.json, autorecorder/, FINDINGS.md or ci/ until Flow A is run; the code still uses the doc's ports 4200 / 8200 / 8123.",
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`).",
+    "`ng serve` type-checks: Angular TS errors are dev blockers."
+   ]
+  },
   "langgraph-typescript/react": {
    "repo": "copilotkit-langgraph-typescript-react",
    "branch": "main",
