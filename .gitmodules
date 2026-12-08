@@ -127,3 +127,6 @@
 [submodule "1-frameworks/google-adk/react-native"]
 	path = 1-frameworks/google-adk/react-native
 	url = https://github.com/AhmedSaeed5000/Google-ADK-React-Native.git
+[submodule "1-frameworks/ms-agent-dotnet/react"]
+	path = 1-frameworks/ms-agent-dotnet/react
+	url = https://github.com/yasirkhn11/CopilotKit-MS-Agent-Dotnet-React.git
