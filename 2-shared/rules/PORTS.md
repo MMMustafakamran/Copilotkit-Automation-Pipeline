@@ -93,6 +93,9 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8513 | page agents group B (agent/group-b, LangGraph CLI: generative UI, shared state) |
 |  | 8514 | page agents group C (agent/group-c, LangGraph CLI: HITL, WebMCP, sub-agents, LangGraph pages) |
 |  | 8515 | the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only) |
+| CopilotKit-LangGraph-Typescript-Angular (`langgraph-typescript/angular`) | 4160 | frontend (ng serve; doc: 4200) |
+|  | 8165 | Copilot Runtime (frontend/server.ts; doc: 8200) |
+|  | 8166 | LangGraph.js agent (backend/, LangGraph dev server; doc: 8123) |
 | copilotkit-mastra-react (`mastra/react`) | 3210 | frontend (Next.js; guide pages' Mastra agents embedded via getLocalAgents; Copilot Runtimes at /api/copilotkit*, quickstart at /api/copilotkit-quickstart) |
 |  | 8211 | quickstart agent (backend/, the doc's Mastra project, `PORT=8211 npx mastra dev`) |
 | copilotkit-pydantic-ai-react (`pydantic-ai/react`) | 3220 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |

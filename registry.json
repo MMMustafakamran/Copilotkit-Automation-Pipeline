@@ -806,6 +806,29 @@
     "filmBlockedInput": true
    }
   },
+  "langgraph-typescript/angular": {
+   "repo": "CopilotKit-LangGraph-Typescript-Angular",
+   "owner": "yasirkhn11",
+   "branch": "main",
+   "state": "building",
+   "framework": "LangGraph (TypeScript)",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/langgraph-typescript",
+   "videoPrefix": "LGT-angular",
+   "ports": {
+    "4160": "frontend (ng serve; doc: 4200)",
+    "8165": "Copilot Runtime (frontend/server.ts; doc: 8200)",
+    "8166": "LangGraph.js agent (backend/, LangGraph dev server; doc: 8123)"
+   },
+   "keys": [
+    "OPENAI_API_KEY"
+   ],
+   "notes": [
+    "Started from MalaikaAbb/CPK-Angular-Langgraph-Ts (history kept). Not yet in the harness layout: no assignment.json, autorecorder/, FINDINGS.md or ci/ until Flow A is run; the code still uses the doc's ports 4200 / 8200 / 8123.",
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`).",
+    "`ng serve` type-checks: Angular TS errors are dev blockers."
+   ]
+  },
   "mastra/react": {
    "repo": "copilotkit-mastra-react",
    "branch": "main",
