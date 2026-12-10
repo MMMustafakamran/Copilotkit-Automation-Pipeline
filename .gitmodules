@@ -133,3 +133,7 @@
 [submodule "1-frameworks/ms-agent-python/react"]
 	path = 1-frameworks/ms-agent-python/react
 	url = https://github.com/Tayyab765/copilotkit-ms-agent-python-react.git
+[submodule "1-frameworks/ms-agent-python/angular"]
+	path = 1-frameworks/ms-agent-python/angular
+	url = https://github.com/Tayyab765/copilotkit-microsoft-agent-python-angular.git
+	branch = main

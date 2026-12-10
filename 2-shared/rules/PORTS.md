@@ -223,3 +223,9 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8262 | page agents group A: chat, look and feel, threads, frontend tools, readables |
 |  | 8263 | page agents group B: generative UI |
 |  | 8264 | page agents group C: shared state, HITL, interrupts, sub-agents |
+| copilotkit-microsoft-agent-python-angular (`ms-agent-python/angular`) | 4800 | frontend (ng serve) |
+|  | 4801 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 4802 | ng serve for frontend-genui/ (Components and surfaces pages) |
+|  | 8800 | Copilot Runtime (frontend/server.ts): /api/copilotkit plus /threads, /voice, /auth mounts |
+|  | 8801 | agent server (backend/agent_server.py, Microsoft Agent Framework): /default, /subagents, /readables, /health |
+|  | 8802 | Copilot Runtime for frontend-genui/ (frontend-genui/server.ts, runtime 1.91) |

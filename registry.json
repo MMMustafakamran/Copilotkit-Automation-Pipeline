@@ -2017,6 +2017,59 @@
     ],
     "envScript": "ci/write-env.sh"
    }
+  },
+  "ms-agent-python/angular": {
+   "repo": "copilotkit-microsoft-agent-python-angular",
+   "owner": "Tayyab765",
+   "branch": "main",
+   "state": "active",
+   "framework": "Microsoft Agent Framework (Python)",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/ms-agent-python",
+   "videoPrefix": "MAF-angular",
+   "ports": {
+    "4800": "frontend (ng serve)",
+    "4801": "ng serve for frontend-headless/ (Headless UI page only)",
+    "4802": "ng serve for frontend-genui/ (Components and surfaces pages)",
+    "8800": "Copilot Runtime (frontend/server.ts): /api/copilotkit plus /threads, /voice, /auth mounts",
+    "8801": "agent server (backend/agent_server.py, Microsoft Agent Framework): /default, /subagents, /readables, /health",
+    "8802": "Copilot Runtime for frontend-genui/ (frontend-genui/server.ts, runtime 1.91)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Copied from openai-agents-python/angular: the guide pages' Angular code is the same on both doc trees; only the quickstart's backend step, Sub-agents and Readables (agent-app-context) differ.",
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8800); it binds the Python agent server (8801) with `HttpAgent`.",
+    "The Angular quickstart shows no Microsoft Agent Framework code: backend/agent_server.py is the MS Agent Framework quickstart's Python main.py (HARNESS), one endpoint per agent.",
+    "The Headless UI page runs alone in `frontend-headless/` (4801).",
+    "The Components and surfaces pages (main MS Agent Framework sidebar, Generative UI > Declarative, Angular tabs) run in `frontend-genui/` (4802, runtime 8802): `provideGenerativeUI` must be in the root providers and each page has its own catalog, so `src/main.ts` bootstraps the page's own `app.config.ts` by URL. `/genui` on the agent server is evidence only (FINDINGS.md #4); the demos use `/default`.",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).",
+    "Page statuses are taken from the team QA doc, not probed."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "frontend-headless",
+     "frontend-genui"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8801/health",
+     "8800/api/copilotkit/info",
+     "8802/api/copilotkit/info",
+     "4800/",
+     "4802/"
+    ],
+    "envScript": "ci/write-env.sh",
+    "syncNote": "runner Python 3.13 (backend/.python-version)"
+   }
   }
  }
 }
