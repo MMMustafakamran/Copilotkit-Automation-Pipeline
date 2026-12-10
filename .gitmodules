@@ -140,3 +140,6 @@
 [submodule "1-frameworks/deepagents/angular"]
 	path = 1-frameworks/deepagents/angular
 	url = https://github.com/Tayyab765/copilotkit-deepagents-angular.git
+[submodule "1-frameworks/deepagents/vue"]
+	path = 1-frameworks/deepagents/vue
+	url = https://github.com/Tayyab765/copilotkit-deepagents-vue.git

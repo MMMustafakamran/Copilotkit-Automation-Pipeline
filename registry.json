@@ -2139,6 +2139,52 @@
     ],
     "envScript": "ci/write-env.sh"
    }
+  },
+  "deepagents/vue": {
+   "repo": "copilotkit-deepagents-vue",
+   "branch": "main",
+   "state": "building",
+   "owner": "Tayyab765",
+   "framework": "Deep Agents (Python)",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue/deepagents",
+   "videoPrefix": "DPA-vue",
+   "ports": {
+    "5230": "frontend (Vite)",
+    "8640": "Copilot Runtime (my-copilot-app/server.deepagents.ts, one runtime per path prefix)",
+    "8641": "Deep Agents server (`langgraph dev`, backend/langgraph.json), one graph per agent",
+    "8645": "the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "The doc's ports 5173 / 8200 / 8000 are overridden. The runtime is one CopilotRuntime per path prefix (`/<page>/api/copilotkit`), each a `LangGraphAgent` to a graph on 8641.",
+    "Each Deep Agents page's agent is the doc's Python tab verbatim in `backend/agents/*.py`; pages with no agent code run on `sample_agent` (the Deep Agents quickstart's Python agent: the Vue quickstart only sets up `BuiltInAgent`).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`).",
+    "`vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings.",
+    "The Declarative generative UI pages (Components and surfaces and its sub-pages) are in the Deep Agents sidebar (`/deepagents/generative-ui/components/...`) with a Vue tab, not under /vue/deepagents: full-URL `docPath`, `sidebarRoot: deepagents`, routes in `my-copilot-app/src/pages/declarative/`, all on `sample_agent` (the page's own path for an existing setup: add `CopilotKitMiddleware`)."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "my-copilot-app",
+    "npm": [
+     "my-copilot-app"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 4,
+    "syncNote": "runner Python 3.13; the doc gives no Python version",
+    "health": [
+     "8641/ok",
+     "8645/api/copilotkit/info",
+     "8640/api/copilotkit/info",
+     "5230/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
   }
  }
 }

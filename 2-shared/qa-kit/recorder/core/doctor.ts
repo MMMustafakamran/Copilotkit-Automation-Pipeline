@@ -178,8 +178,8 @@ function checkPages(rootDir: string, problems: Problem[]): void {
     filenames.add(page.filename);
 
     // A full URL outside docBaseUrl is allowed when it is the same framework's frontend-neutral page (e.g.
-    // /agno/generative-ui/components with an Angular tab, for docBaseUrl /angular/agno); another framework is not.
-    const sameFramework = page.docUrl.startsWith(PROJECT.docBaseUrl) || new URL(page.docUrl).pathname.split('/').includes(PROJECT.framework);
+    // /agno/generative-ui/components with an Angular tab, for docBaseUrl /angular/agno; the slug's last segment, so vue/deepagents matches /deepagents/...); another framework is not.
+    const sameFramework = page.docUrl.startsWith(PROJECT.docBaseUrl) || new URL(page.docUrl).pathname.split('/').includes(PROJECT.framework.split('/').pop()!);
     if (!sameFramework) {
       problems.push({
         scope,

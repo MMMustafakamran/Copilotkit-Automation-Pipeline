@@ -240,3 +240,7 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8631 | Deep Agents server (`langgraph dev`, backend/langgraph.json), one graph per agent |
 |  | 8632 | frontend-genui/server.ts, step 2 of the Components page (BuiltInAgent, verbatim; evidence for FINDINGS.md #5) |
 |  | 8633 | frontend-genui/deepagents-server.ts (LangGraphAgent) for every Components and surfaces page (GENUI_GAP_FIX=1 turns on the recommended fix for FINDINGS.md #6) |
+| copilotkit-deepagents-vue (`deepagents/vue`) | 5230 | frontend (Vite) |
+|  | 8640 | Copilot Runtime (my-copilot-app/server.deepagents.ts, one runtime per path prefix) |
+|  | 8641 | Deep Agents server (`langgraph dev`, backend/langgraph.json), one graph per agent |
+|  | 8645 | the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only) |
