@@ -36,7 +36,7 @@
 	url = https://github.com/Tayyab765/copilotkit-ag2-angular.git
 [submodule "1-frameworks/agno/angular"]
 	path = 1-frameworks/agno/angular
-	url = https://github.com/MMMustafakamran/copilotkit-agno-angular.git
+	url = https://github.com/Tayyab765/copilotkit-agno-angular.git
 [submodule "1-frameworks/google-adk/vue"]
 	path = 1-frameworks/google-adk/vue
 	url = https://github.com/AhmedSaeed5000/Google-ADK-Vue.git

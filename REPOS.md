@@ -18,7 +18,7 @@ GitHub owner: `MMMustafakamran` unless the row names another. One repo per frame
 | `1-frameworks/agno/react` | copilotkit-agno-react | main | [docs](https://docs.copilotkit.ai/agno) | 3180 · 8181-8184 | building |
 | `1-frameworks/google-adk/react` | AhmedSaeed5000/Google-ADK-React | main | [docs](https://docs.copilotkit.ai/google-adk) | 3190 · 8191-8194 | building |
 | `1-frameworks/ag2/angular` | Tayyab765/copilotkit-ag2-angular | main | [docs](https://docs.copilotkit.ai/angular/ag2) | 4310-4312 · 8410-8412 | building |
-| `1-frameworks/agno/angular` | copilotkit-agno-angular | main | [docs](https://docs.copilotkit.ai/angular/agno) | 4320-4321 · 8420-8421 | building |
+| `1-frameworks/agno/angular` | Tayyab765/copilotkit-agno-angular | main | [docs](https://docs.copilotkit.ai/angular/agno) | 4320-4322 · 8420-8422 | building |
 | `1-frameworks/google-adk/vue` | AhmedSaeed5000/Google-ADK-Vue | main | [docs](https://docs.copilotkit.ai/vue/google-adk) | 5150 · 8500-8502 · 8504-8506 | building |
 | `1-frameworks/google-adk/angular` | AhmedSaeed5000/Google-ADK-Angular | main | [docs](https://docs.copilotkit.ai/angular/google-adk) | 4760-4761 · 8760-8761 | building |
 | `1-frameworks/google-adk/react-native` | AhmedSaeed5000/Google-ADK-React-Native | main | [docs](https://docs.copilotkit.ai/react-native/google-adk) | 8770-8773 · 8779 | building |
