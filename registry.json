@@ -1968,6 +1968,55 @@
     "syncNote": "runner Python 3.13",
     "filmBlockedInput": true
    }
+  },
+  "ms-agent-python/react": {
+   "repo": "copilotkit-ms-agent-python-react",
+   "owner": "Tayyab765",
+   "branch": "main",
+   "state": "active",
+   "framework": "Microsoft Agent Framework (Python)",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/ms-agent-python",
+   "videoPrefix": "MSP-react",
+   "ports": {
+    "3260": "frontend (Next.js; Copilot Runtime at /api/copilotkit and /api/copilotkit-pages)",
+    "8261": "quickstart agent (backend/main.py)",
+    "8262": "page agents group A: chat, look and feel, threads, frontend tools, readables",
+    "8263": "page agents group B: generative UI",
+    "8264": "page agents group C: shared state, HITL, interrupts, sub-agents"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Status of every page comes from the team doc (2-shared/team-doc/team-testing-doc.docx, Microsoft-agent-framework (Python) React); pages it does not cover were set ✅ by the owner.",
+    "Every add_agent_framework_fastapi_endpoint call needs single_user=True (CHANGED; the published call raises at startup).",
+    "/api/copilotkit is the quickstart's Intelligence runtime (my_agent); guide-page agents are on /api/copilotkit-pages (frontend/harness/agents-{a,b,c}.ts).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`, `OPENAI_CHAT_MODEL_ID`), `frontend/.env.local` (`CPK_INTELLIGENCE_API_KEY`).",
+    "`npm run dev` never type-checks: TS errors are build-only findings.",
+    "The doc's port 8000 is overridden with uvicorn --port and CHANGED runtime URLs."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 6,
+    "syncNote": "runner Python 3.13; doc says Python 3.12 or later",
+    "health": [
+     "8261/docs",
+     "8262/docs",
+     "8263/docs",
+     "8264/docs",
+     "3260/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
   }
  }
 }
