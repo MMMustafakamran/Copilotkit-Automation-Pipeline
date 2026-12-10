@@ -64,8 +64,10 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8194 | page agents group C: shared state, HITL, WebMCP, sub-agents |
 | copilotkit-ag2-angular (`ag2/angular`) | 4310 | frontend (ng serve) |
 |  | 4311 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 4312 | ng serve for frontend-genui/ (Components and surfaces pages) |
 |  | 8410 | Copilot Runtime (frontend/server.ts), /threads mount |
 |  | 8411 | agent server (backend/agent_server.py, AG2) |
+|  | 8412 | frontend-genui/ag2-server.ts (HttpAgent on the AG2 agent) for the Components and surfaces pages |
 | copilotkit-agno-angular (`agno/angular`) | 4320 | frontend (ng serve) |
 |  | 4321 | ng serve for frontend-headless/ (Headless UI page only) |
 |  | 8420 | Copilot Runtime (frontend/server.ts), /threads mount |
