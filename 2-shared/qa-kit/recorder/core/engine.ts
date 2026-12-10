@@ -148,6 +148,54 @@ async function scrollDocCodeBlockIntoView(
 }
 
 /**
+ * Puts the doc page's code tabs on `label` (e.g. "Angular") the way a reader does: scroll to the
+ * first tab group that has that tab, glide to it and click it. Nothing when it is already selected
+ * or the page has no such tab. Returns what happened, for the log.
+ */
+async function selectDocTab(page: Page, label: string): Promise<'selected' | 'already' | 'missing' | 'failed'> {
+  const found = await page
+    .evaluate((want) => {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]')) as HTMLElement[];
+      const tab = tabs.find((t) => (t.textContent ?? '').trim() === want && t.getBoundingClientRect().width > 0);
+      if (!tab) return 'missing';
+      if (tab.getAttribute('aria-selected') === 'true') return 'already';
+      const scroller = ((window as any).__autorecordScroller as HTMLElement | null) ?? null;
+      const r = tab.getBoundingClientRect();
+      const wanted = 320; // where the tab row should land
+      if (r.top < 120 || r.bottom > window.innerHeight - 120) {
+        if (scroller) scroller.scrollTo({ top: scroller.scrollTop + r.top - wanted, behavior: 'smooth' });
+        else window.scrollTo({ top: window.scrollY + r.top - wanted, behavior: 'smooth' });
+      }
+      (window as any).__autorecordDocTab = tab;
+      return 'scroll';
+    }, label)
+    .catch(() => 'failed' as const);
+  if (found !== 'scroll') return found as 'already' | 'missing' | 'failed';
+  await sleep(900);
+  const box = await page
+    .evaluate(() => {
+      const tab = (window as any).__autorecordDocTab as HTMLElement | null;
+      if (!tab) return null;
+      const r = tab.getBoundingClientRect();
+      return { x: r.left, y: r.top, width: r.width, height: r.height };
+    })
+    .catch(() => null);
+  if (!box) return 'failed';
+  await humanGlide(page, box.x + box.width / 2 + between(-4, 4), box.y + box.height / 2, 20);
+  await humanClick(page);
+  const on = await page
+    .waitForFunction(
+      () => ((window as any).__autorecordDocTab as HTMLElement | null)?.getAttribute('aria-selected') === 'true',
+      undefined,
+      { timeout: 3000 },
+    )
+    .then(() => true)
+    .catch(() => false);
+  await pause(500);
+  return on ? 'selected' : 'failed';
+}
+
+/**
  * Selects a doc-page code block the way a reader does: press at its first
  * line, drag to its last. The selection is the browser's own -- extended with
  * `caretRangeFromPoint` under the cursor on every step -- so it paints exactly
@@ -759,6 +807,7 @@ export class RecordingEngine {
     nextApp: 'vscode' | 'chrome' | 'terminal',
     timeouts: RecorderTimeouts,
     navigateNext?: () => Promise<unknown>,
+    docTab?: string,
   ): Promise<string | null> {
     // A spot near (cx, cy), never the same pixel twice: +-60-120 px on each axis.
     const near = (cx: number, cy: number): [number, number] => [
@@ -797,6 +846,12 @@ export class RecordingEngine {
 
       if (!(await hydration)) {
         console.warn(`   ⚠️ Doc page height still changing after 6s; scrolling anyway.`);
+      }
+
+      // The page's code tabs on the framework under test (`docTab`), clicked as a reader would.
+      if (docTab) {
+        const tab = await selectDocTab(page, docTab);
+        console.log(`   Doc tab "${docTab}": ${tab}`);
       }
 
       // Skim the whole page to the bottom in wheel bursts, so the clip shows
@@ -1390,7 +1445,7 @@ export class RecordingEngine {
       // there is no VS Code segment to click into.
       if (config.docOnly) {
         mark('doc');
-        const docNote = await this.showDocPage(page, config.docUrl, 'chrome', timeouts);
+        const docNote = await this.showDocPage(page, config.docUrl, 'chrome', timeouts, undefined, config.docTab);
         if (docNote) warnings.push(docNote);
         console.log(`   📄 Page is doc-only (empty section). Pausing for viewing...`);
         await pause(config.docViewDurationMs ?? 6000);
@@ -1423,6 +1478,7 @@ export class RecordingEngine {
               ideOpened = true;
             }
           : undefined,
+        config.docTab,
       );
       if (docNote) warnings.push(docNote);
 
