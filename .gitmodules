@@ -33,10 +33,10 @@
 	url = https://github.com/AhmedSaeed5000/Google-ADK-React.git
 [submodule "1-frameworks/ag2/angular"]
 	path = 1-frameworks/ag2/angular
-	url = https://github.com/MMMustafakamran/copilotkit-ag2-angular.git
+	url = https://github.com/Tayyab765/copilotkit-ag2-angular.git
 [submodule "1-frameworks/agno/angular"]
 	path = 1-frameworks/agno/angular
-	url = https://github.com/MMMustafakamran/copilotkit-agno-angular.git
+	url = https://github.com/Tayyab765/copilotkit-agno-angular.git
 [submodule "1-frameworks/google-adk/vue"]
 	path = 1-frameworks/google-adk/vue
 	url = https://github.com/AhmedSaeed5000/Google-ADK-Vue.git
@@ -121,9 +121,22 @@
 [submodule "1-frameworks/agent-spec/angular"]
 	path = 1-frameworks/agent-spec/angular
 	url = https://github.com/MMMustafakamran/copilotkit-agent-spec-angular.git
+[submodule "1-frameworks/agno/vue"]
+	path = 1-frameworks/agno/vue
+	url = https://github.com/Tayyab765/copilotkit-agno-vue.git
 [submodule "1-frameworks/google-adk/angular"]
 	path = 1-frameworks/google-adk/angular
 	url = https://github.com/AhmedSaeed5000/Google-ADK-Angular.git
 [submodule "1-frameworks/google-adk/react-native"]
 	path = 1-frameworks/google-adk/react-native
 	url = https://github.com/AhmedSaeed5000/Google-ADK-React-Native.git
+[submodule "1-frameworks/ms-agent-python/react"]
+	path = 1-frameworks/ms-agent-python/react
+	url = https://github.com/Tayyab765/copilotkit-ms-agent-python-react.git
+[submodule "1-frameworks/ms-agent-python/angular"]
+	path = 1-frameworks/ms-agent-python/angular
+	url = https://github.com/Tayyab765/copilotkit-microsoft-agent-python-angular.git
+	branch = main
+[submodule "1-frameworks/deepagents/angular"]
+	path = 1-frameworks/deepagents/angular
+	url = https://github.com/Tayyab765/copilotkit-deepagents-angular.git

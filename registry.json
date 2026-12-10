@@ -528,6 +528,7 @@
   },
   "ag2/angular": {
    "repo": "copilotkit-ag2-angular",
+   "owner": "Tayyab765",
    "branch": "main",
    "state": "building",
    "framework": "AG2",
@@ -538,7 +539,9 @@
     "4310": "frontend (ng serve)",
     "4311": "ng serve for frontend-headless/ (Headless UI page only)",
     "8410": "Copilot Runtime (frontend/server.ts), /threads mount",
-    "8411": "agent server (backend/agent_server.py, AG2)"
+    "8411": "agent server (backend/agent_server.py, AG2)",
+    "4312": "ng serve for frontend-genui/ (Components and surfaces pages)",
+    "8412": "frontend-genui/ag2-server.ts (HttpAgent on the AG2 agent) for the Components and surfaces pages"
    },
    "keys": [
     "OPENAI_API_KEY",
@@ -548,6 +551,7 @@
     "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8410); the browser posts to it across origins.",
     "Each doc page is a route in `frontend/` with a chrome-free `<route>/demo`; doc snippets that don't compile are kept verbatim in `frontend/doc-verbatim/`.",
     "The Headless UI page runs alone in `frontend-headless/` (4311), so a compile error in its verbatim code can't break the other pages.",
+    "The Declarative > Components and surfaces pages (AG2 sidebar, Angular tab, docs.copilotkit.ai/ag2/generative-ui/components*) run in `frontend-genui/` (4312): each page needs its own root `provideGenerativeUI`, so `src/main.ts` bootstraps the page named by the URL with that page's own app.config.ts. All of them use the quickstart AG2 agent through `ag2-server.ts` (8412), not the Try it's built-in agent (owner's instruction).",
     "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).",
     "`ng serve` type-checks: TypeScript errors in a page's code are dev blockers, not build-only findings."
    ],
@@ -556,7 +560,8 @@
     "appDir": "frontend",
     "npm": [
      "frontend",
-     "frontend-headless"
+     "frontend-headless",
+     "frontend-genui"
     ],
     "uv": [
      "backend"
@@ -565,12 +570,15 @@
     "health": [
      "8411/health",
      "8410/api/copilotkit/info",
-     "4310/"
+     "8412/api/copilotkit/info",
+     "4310/",
+     "4312/"
     ]
    }
   },
   "agno/angular": {
    "repo": "copilotkit-agno-angular",
+   "owner": "Tayyab765",
    "branch": "main",
    "state": "building",
    "framework": "Agno",
@@ -581,7 +589,9 @@
     "4320": "frontend (ng serve)",
     "4321": "ng serve for frontend-headless/ (Headless UI page only)",
     "8420": "Copilot Runtime (frontend/server.ts), /threads mount",
-    "8421": "agent server (backend/agent_server.py, Agno)"
+    "8421": "agent server (backend/agent_server.py, Agno)",
+    "4322": "ng serve for frontend-genui/ (Components and surfaces pages)",
+    "8422": "frontend-genui/agno-server.ts (HttpAgent on the Agno agent) for the Components and surfaces pages"
    },
    "keys": [
     "OPENAI_API_KEY",
@@ -591,6 +601,7 @@
     "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8420); the browser posts to it across origins.",
     "Each doc page is a route in `frontend/` with a chrome-free `<route>/demo`; doc snippets that don't compile are kept verbatim in `frontend/doc-verbatim/`.",
     "The Headless UI page runs alone in `frontend-headless/` (4321), so a compile error in its verbatim code can't break the other pages.",
+    "The Declarative > Components and surfaces pages (Agno sidebar, Angular tab, docs.copilotkit.ai/agno/generative-ui/components*) run in `frontend-genui/` (4322): each page needs its own root `provideGenerativeUI`, so `src/main.ts` bootstraps the page named by the URL with that page's own app.config.ts. All of them use the quickstart Agno agent through `agno-server.ts` (8422), not the Try it's built-in agent (owner's instruction).",
     "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).",
     "`ng serve` type-checks: TypeScript errors in a page's code are dev blockers, not build-only findings."
    ],
@@ -599,7 +610,8 @@
     "appDir": "frontend",
     "npm": [
      "frontend",
-     "frontend-headless"
+     "frontend-headless",
+     "frontend-genui"
     ],
     "uv": [
      "backend"
@@ -608,7 +620,9 @@
     "health": [
      "8421/health",
      "8420/api/copilotkit/info",
-     "4320/"
+     "8422/api/copilotkit/info",
+     "4320/",
+     "4322/"
     ]
    }
   },
@@ -1919,6 +1933,212 @@
     "Statuses come from the team testing doc; every page is `probed: false` until its first probe run.",
     "`ng serve` type-checks: Angular TS errors are dev blockers."
    ]
+  },
+  "agno/vue": {
+   "repo": "copilotkit-agno-vue",
+   "owner": "Tayyab765",
+   "branch": "main",
+   "state": "building",
+   "framework": "Agno",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue/agno",
+   "videoPrefix": "AGNO-vue",
+   "ports": {
+    "5220": "frontend (Vite; doc: 5173)",
+    "8620": "runtime (my-copilot-app/server.agno.ts, one CopilotRuntime per path prefix; doc: 8200)",
+    "8621": "Agno AgentOS (backend/agent_server.py): one AGUI interface per page agent at /<name>/agui",
+    "8622": "the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only; doc: 8200, via PORT)",
+    "8623": "Components and surfaces page's own server.ts (my-copilot-app/server.genui.ts, BuiltInAgent + TanStack AI; doc: 8200, hardcoded)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "The doc's ports 5173 / 8200 / 8000 are overridden. The runtime is one CopilotRuntime per path prefix (`/<page>/api/copilotkit`), each an `HttpAgent` to an AGUI interface on 8621.",
+    "The Vue quickstart is the generic BuiltInAgent setup (no Agno agent): it runs verbatim on 8622; every guide page talks to Agno agents on 8621 (harness wiring).",
+    "The Declarative pages (Components and surfaces) live under /agno/generative-ui/components with Vue tabs (not under /vue/agno): their `docPath` is a full URL. The main page runs its own server.ts on 8623; the sub-pages use the Agno stand-in agent on 8621.",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`).",
+    "`vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "my-copilot-app",
+    "npm": [
+     "my-copilot-app"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8621/health",
+     "8622/api/copilotkit/info",
+     "8623/api/copilotkit/info",
+     "8620/api/copilotkit/info",
+     "5220/"
+    ],
+    "probeShards": 3,
+    "syncNote": "runner Python 3.13",
+    "filmBlockedInput": true
+   }
+  },
+  "ms-agent-python/react": {
+   "repo": "copilotkit-ms-agent-python-react",
+   "owner": "Tayyab765",
+   "branch": "main",
+   "state": "active",
+   "framework": "Microsoft Agent Framework (Python)",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/ms-agent-python",
+   "videoPrefix": "MSP-react",
+   "ports": {
+    "3260": "frontend (Next.js; Copilot Runtime at /api/copilotkit and /api/copilotkit-pages)",
+    "8261": "quickstart agent (backend/main.py)",
+    "8262": "page agents group A: chat, look and feel, threads, frontend tools, readables",
+    "8263": "page agents group B: generative UI",
+    "8264": "page agents group C: shared state, HITL, interrupts, sub-agents"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Status of every page comes from the team doc (2-shared/team-doc/team-testing-doc.docx, Microsoft-agent-framework (Python) React); pages it does not cover were set ✅ by the owner.",
+    "Every add_agent_framework_fastapi_endpoint call needs single_user=True (CHANGED; the published call raises at startup).",
+    "/api/copilotkit is the quickstart's Intelligence runtime (my_agent); guide-page agents are on /api/copilotkit-pages (frontend/harness/agents-{a,b,c}.ts).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`, `OPENAI_CHAT_MODEL_ID`), `frontend/.env.local` (`CPK_INTELLIGENCE_API_KEY`).",
+    "`npm run dev` never type-checks: TS errors are build-only findings.",
+    "The doc's port 8000 is overridden with uvicorn --port and CHANGED runtime URLs."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 6,
+    "syncNote": "runner Python 3.13; doc says Python 3.12 or later",
+    "health": [
+     "8261/docs",
+     "8262/docs",
+     "8263/docs",
+     "8264/docs",
+     "3260/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  },
+  "ms-agent-python/angular": {
+   "repo": "copilotkit-microsoft-agent-python-angular",
+   "owner": "Tayyab765",
+   "branch": "main",
+   "state": "active",
+   "framework": "Microsoft Agent Framework (Python)",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/ms-agent-python",
+   "videoPrefix": "MAF-angular",
+   "ports": {
+    "4800": "frontend (ng serve)",
+    "4801": "ng serve for frontend-headless/ (Headless UI page only)",
+    "4802": "ng serve for frontend-genui/ (Components and surfaces pages)",
+    "8800": "Copilot Runtime (frontend/server.ts): /api/copilotkit plus /threads, /voice, /auth mounts",
+    "8801": "agent server (backend/agent_server.py, Microsoft Agent Framework): /default, /subagents, /readables, /health",
+    "8802": "Copilot Runtime for frontend-genui/ (frontend-genui/server.ts, runtime 1.91)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Copied from openai-agents-python/angular: the guide pages' Angular code is the same on both doc trees; only the quickstart's backend step, Sub-agents and Readables (agent-app-context) differ.",
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8800); it binds the Python agent server (8801) with `HttpAgent`.",
+    "The Angular quickstart shows no Microsoft Agent Framework code: backend/agent_server.py is the MS Agent Framework quickstart's Python main.py (HARNESS), one endpoint per agent.",
+    "The Headless UI page runs alone in `frontend-headless/` (4801).",
+    "The Components and surfaces pages (main MS Agent Framework sidebar, Generative UI > Declarative, Angular tabs) run in `frontend-genui/` (4802, runtime 8802): `provideGenerativeUI` must be in the root providers and each page has its own catalog, so `src/main.ts` bootstraps the page's own `app.config.ts` by URL. `/genui` on the agent server is evidence only (FINDINGS.md #4); the demos use `/default`.",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).",
+    "Page statuses are taken from the team QA doc, not probed."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "frontend-headless",
+     "frontend-genui"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8801/health",
+     "8800/api/copilotkit/info",
+     "8802/api/copilotkit/info",
+     "4800/",
+     "4802/"
+    ],
+    "envScript": "ci/write-env.sh",
+    "syncNote": "runner Python 3.13 (backend/.python-version)"
+   }
+  },
+  "deepagents/angular": {
+   "repo": "copilotkit-deepagents-angular",
+   "owner": "Tayyab765",
+   "branch": "main",
+   "state": "building",
+   "framework": "Deep Agents (Python)",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/deepagents",
+   "videoPrefix": "DPA-angular",
+   "ports": {
+    "4390": "frontend (ng serve)",
+    "4391": "ng serve for frontend-headless/ (Headless UI page only)",
+    "8630": "Copilot Runtime (frontend/server.ts, LangGraphAgent), /threads mount",
+    "8631": "Deep Agents server (`langgraph dev`, backend/langgraph.json), one graph per agent",
+    "4392": "ng serve for frontend-genui/ (Components and surfaces pages)",
+    "8632": "frontend-genui/server.ts, step 2 of the Components page (BuiltInAgent, verbatim; evidence for FINDINGS.md #5)",
+    "8633": "frontend-genui/deepagents-server.ts (LangGraphAgent) for every Components and surfaces page (GENUI_GAP_FIX=1 turns on the recommended fix for FINDINGS.md #6)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8630); it binds each Deep Agents graph on 8631 with `LangGraphAgent`.",
+    "The Angular quickstart shows no Deep Agents backend; the agent is the Deep Agents quickstart's Python agent (`backend/main.py`, create_deep_agent + CopilotKitMiddleware), served by `langgraph dev` (marked `ADDED:`).",
+    "Each doc page is a route in `frontend/` with a chrome-free `<route>/demo`; doc snippets that don't compile are kept verbatim in `frontend/doc-verbatim/`.",
+    "The Headless UI page runs alone in `frontend-headless/` (4391), so a compile error in its verbatim code can't break the other pages.",
+    "The Declarative > Components and surfaces pages (Deep Agents sidebar, Angular tab, docs.copilotkit.ai/deepagents/generative-ui/components*) run in `frontend-genui/` (4392): each page needs its own root `provideGenerativeUI`, so `src/main.ts` bootstraps the page named by the URL with that page's own app.config.ts. Every page, Components included, uses the quickstart Deep Agent through `deepagents-server.ts` (8633).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`, read by langgraph.json), `frontend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).",
+    "Page statuses are taken from the team QA doc, not probed.",
+    "`ng serve` type-checks: TypeScript errors in a page's code are dev blockers, not build-only findings."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "frontend-headless",
+     "frontend-genui"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "syncNote": "runner Python 3.13; the doc gives no Python version",
+    "health": [
+     "8631/ok",
+     "8630/api/copilotkit/info",
+     "8633/api/copilotkit/info",
+     "4390/",
+     "4392/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
   }
  }
 }

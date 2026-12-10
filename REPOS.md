@@ -17,8 +17,8 @@ GitHub owner: `MMMustafakamran` unless the row names another. One repo per frame
 | `1-frameworks/ag2/react` | copilotkit-ag2-react | main | [docs](https://docs.copilotkit.ai/ag2) | 3170 · 8171-8174 | building |
 | `1-frameworks/agno/react` | copilotkit-agno-react | main | [docs](https://docs.copilotkit.ai/agno) | 3180 · 8181-8184 | building |
 | `1-frameworks/google-adk/react` | AhmedSaeed5000/Google-ADK-React | main | [docs](https://docs.copilotkit.ai/google-adk) | 3190 · 8191-8194 | building |
-| `1-frameworks/ag2/angular` | copilotkit-ag2-angular | main | [docs](https://docs.copilotkit.ai/angular/ag2) | 4310-4311 · 8410-8411 | building |
-| `1-frameworks/agno/angular` | copilotkit-agno-angular | main | [docs](https://docs.copilotkit.ai/angular/agno) | 4320-4321 · 8420-8421 | building |
+| `1-frameworks/ag2/angular` | Tayyab765/copilotkit-ag2-angular | main | [docs](https://docs.copilotkit.ai/angular/ag2) | 4310-4312 · 8410-8412 | building |
+| `1-frameworks/agno/angular` | Tayyab765/copilotkit-agno-angular | main | [docs](https://docs.copilotkit.ai/angular/agno) | 4320-4322 · 8420-8422 | building |
 | `1-frameworks/google-adk/vue` | AhmedSaeed5000/Google-ADK-Vue | main | [docs](https://docs.copilotkit.ai/vue/google-adk) | 5150 · 8500-8502 · 8504-8506 | building |
 | `1-frameworks/google-adk/angular` | AhmedSaeed5000/Google-ADK-Angular | main | [docs](https://docs.copilotkit.ai/angular/google-adk) | 4760-4761 · 8760-8761 | building |
 | `1-frameworks/google-adk/react-native` | AhmedSaeed5000/Google-ADK-React-Native | main | [docs](https://docs.copilotkit.ai/react-native/google-adk) | 8770-8773 · 8779 | building |
@@ -49,5 +49,9 @@ GitHub owner: `MMMustafakamran` unless the row names another. One repo per frame
 | `1-frameworks/agent-spec/react` | copilotkit-agent-spec-react | main | [docs](https://docs.copilotkit.ai/agent-spec) | 3390 · 8590 | building |
 | `1-frameworks/agent-spec/vue` | copilotkit-agent-spec-vue | main | [docs](https://docs.copilotkit.ai/vue/agent-spec) | 5210 · 8600-8602 | building |
 | `1-frameworks/agent-spec/angular` | copilotkit-agent-spec-angular | main | [docs](https://docs.copilotkit.ai/angular/agent-spec) | 4380 · 8610-8611 | building |
+| `1-frameworks/agno/vue` | Tayyab765/copilotkit-agno-vue | main | [docs](https://docs.copilotkit.ai/vue/agno) | 5220 · 8620-8623 | building |
+| `1-frameworks/ms-agent-python/react` | Tayyab765/copilotkit-ms-agent-python-react | main | [docs](https://docs.copilotkit.ai/ms-agent-python) | 3260 · 8261-8264 | active |
+| `1-frameworks/ms-agent-python/angular` | Tayyab765/copilotkit-microsoft-agent-python-angular | main | [docs](https://docs.copilotkit.ai/angular/ms-agent-python) | 4800-4802 · 8800-8802 | active |
+| `1-frameworks/deepagents/angular` | Tayyab765/copilotkit-deepagents-angular | main | [docs](https://docs.copilotkit.ai/angular/deepagents) | 4390-4392 · 8630-8633 | building |
 
 Template to copy for a new framework, by frontend: react → `openai-agents-python/react`, react-native → `openai-agents-python/react-native`, vue → `openai-agents-python/vue`, angular → `openai-agents-python/angular`.

@@ -130,6 +130,16 @@ export interface PageDefinition {
   docStorage?: Record<string, string>;
 
   /**
+   * The docs page's code tab to read, e.g. "Angular" for a page that shows React / Angular / React
+   * Native / Vue tabs (a frontend-neutral page such as /ag2/generative-ui/components). When the doc
+   * loads, if the page's first tab group with that tab is not already on it, the cursor glides to the
+   * tab and clicks it, before the skim, so the clip shows the reader picking the framework; the site
+   * persists the choice, so every tab group of the page follows. Nothing happens when it is already
+   * selected or the page has no such tab.
+   */
+  docTab?: string;
+
+  /**
    * Voice pages: a wav (path relative to `autorecorder/`) played as the browser's microphone, so
    * the demo clicks the real mic button and speaks the prompt. Only this page's take gets a
    * Chromium launched with fake-media flags and microphone permission; every other page keeps
