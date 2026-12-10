@@ -2084,6 +2084,61 @@
     "envScript": "ci/write-env.sh",
     "syncNote": "runner Python 3.13 (backend/.python-version)"
    }
+  },
+  "deepagents/angular": {
+   "repo": "copilotkit-deepagents-angular",
+   "owner": "Tayyab765",
+   "branch": "main",
+   "state": "building",
+   "framework": "Deep Agents (Python)",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/deepagents",
+   "videoPrefix": "DPA-angular",
+   "ports": {
+    "4390": "frontend (ng serve)",
+    "4391": "ng serve for frontend-headless/ (Headless UI page only)",
+    "8630": "Copilot Runtime (frontend/server.ts, LangGraphAgent), /threads mount",
+    "8631": "Deep Agents server (`langgraph dev`, backend/langgraph.json), one graph per agent",
+    "4392": "ng serve for frontend-genui/ (Components and surfaces pages)",
+    "8632": "frontend-genui/server.ts, step 2 of the Components page (BuiltInAgent, verbatim; evidence for FINDINGS.md #5)",
+    "8633": "frontend-genui/deepagents-server.ts (LangGraphAgent) for every Components and surfaces page (GENUI_GAP_FIX=1 turns on the recommended fix for FINDINGS.md #6)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8630); it binds each Deep Agents graph on 8631 with `LangGraphAgent`.",
+    "The Angular quickstart shows no Deep Agents backend; the agent is the Deep Agents quickstart's Python agent (`backend/main.py`, create_deep_agent + CopilotKitMiddleware), served by `langgraph dev` (marked `ADDED:`).",
+    "Each doc page is a route in `frontend/` with a chrome-free `<route>/demo`; doc snippets that don't compile are kept verbatim in `frontend/doc-verbatim/`.",
+    "The Headless UI page runs alone in `frontend-headless/` (4391), so a compile error in its verbatim code can't break the other pages.",
+    "The Declarative > Components and surfaces pages (Deep Agents sidebar, Angular tab, docs.copilotkit.ai/deepagents/generative-ui/components*) run in `frontend-genui/` (4392): each page needs its own root `provideGenerativeUI`, so `src/main.ts` bootstraps the page named by the URL with that page's own app.config.ts. Every page, Components included, uses the quickstart Deep Agent through `deepagents-server.ts` (8633).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`, read by langgraph.json), `frontend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).",
+    "Page statuses are taken from the team QA doc, not probed.",
+    "`ng serve` type-checks: TypeScript errors in a page's code are dev blockers, not build-only findings."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "frontend-headless",
+     "frontend-genui"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "syncNote": "runner Python 3.13; the doc gives no Python version",
+    "health": [
+     "8631/ok",
+     "8630/api/copilotkit/info",
+     "8633/api/copilotkit/info",
+     "4390/",
+     "4392/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
   }
  }
 }

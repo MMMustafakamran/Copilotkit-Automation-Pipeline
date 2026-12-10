@@ -233,3 +233,10 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8800 | Copilot Runtime (frontend/server.ts): /api/copilotkit plus /threads, /voice, /auth mounts |
 |  | 8801 | agent server (backend/agent_server.py, Microsoft Agent Framework): /default, /subagents, /readables, /health |
 |  | 8802 | Copilot Runtime for frontend-genui/ (frontend-genui/server.ts, runtime 1.91) |
+| copilotkit-deepagents-angular (`deepagents/angular`) | 4390 | frontend (ng serve) |
+|  | 4391 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 4392 | ng serve for frontend-genui/ (Components and surfaces pages) |
+|  | 8630 | Copilot Runtime (frontend/server.ts, LangGraphAgent), /threads mount |
+|  | 8631 | Deep Agents server (`langgraph dev`, backend/langgraph.json), one graph per agent |
+|  | 8632 | frontend-genui/server.ts, step 2 of the Components page (BuiltInAgent, verbatim; evidence for FINDINGS.md #5) |
+|  | 8633 | frontend-genui/deepagents-server.ts (LangGraphAgent) for every Components and surfaces page (GENUI_GAP_FIX=1 turns on the recommended fix for FINDINGS.md #6) |

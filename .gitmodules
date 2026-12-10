@@ -137,3 +137,6 @@
 	path = 1-frameworks/ms-agent-python/angular
 	url = https://github.com/Tayyab765/copilotkit-microsoft-agent-python-angular.git
 	branch = main
+[submodule "1-frameworks/deepagents/angular"]
+	path = 1-frameworks/deepagents/angular
+	url = https://github.com/Tayyab765/copilotkit-deepagents-angular.git
