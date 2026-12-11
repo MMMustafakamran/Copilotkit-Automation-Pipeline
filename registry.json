@@ -390,6 +390,7 @@
   },
   "ag2/react": {
    "repo": "copilotkit-ag2-react",
+   "owner": "Tayyab765",
    "branch": "main",
    "state": "building",
    "framework": "AG2",
@@ -436,6 +437,7 @@
   },
   "agno/react": {
    "repo": "copilotkit-agno-react",
+   "owner": "Tayyab765",
    "branch": "main",
    "state": "building",
    "framework": "Agno",
@@ -1112,6 +1114,7 @@
   },
   "deepagents/react": {
    "repo": "copilotkit-deepagents-python-react",
+   "owner": "Tayyab765",
    "branch": "main",
    "state": "building",
    "framework": "Deep Agents (Python)",

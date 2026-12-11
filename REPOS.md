@@ -14,8 +14,8 @@ GitHub owner: `MMMustafakamran` unless the row names another. One repo per frame
 | `1-frameworks/deepagents/react-native` | copilotkit-deepagents-python-react-native | main | [docs](https://docs.copilotkit.ai/react-native/deepagents) | 8320-8323 · 8329 | building |
 | `1-frameworks/langgraph-python/react` | copilotkit-langgraph-python-react | main | [docs](https://docs.copilotkit.ai/langgraph-python) | 3150 · 8151-8154 | building |
 | `1-frameworks/langgraph-typescript/react` | copilotkit-langgraph-typescript-react | main | [docs](https://docs.copilotkit.ai/langgraph-typescript) | 3160 · 8161-8164 | building |
-| `1-frameworks/ag2/react` | copilotkit-ag2-react | main | [docs](https://docs.copilotkit.ai/ag2) | 3170 · 8171-8174 | building |
-| `1-frameworks/agno/react` | copilotkit-agno-react | main | [docs](https://docs.copilotkit.ai/agno) | 3180 · 8181-8184 | building |
+| `1-frameworks/ag2/react` | Tayyab765/copilotkit-ag2-react | main | [docs](https://docs.copilotkit.ai/ag2) | 3170 · 8171-8174 | building |
+| `1-frameworks/agno/react` | Tayyab765/copilotkit-agno-react | main | [docs](https://docs.copilotkit.ai/agno) | 3180 · 8181-8184 | building |
 | `1-frameworks/google-adk/react` | AhmedSaeed5000/Google-ADK-React | main | [docs](https://docs.copilotkit.ai/google-adk) | 3190 · 8191-8194 | building |
 | `1-frameworks/ag2/angular` | Tayyab765/copilotkit-ag2-angular | main | [docs](https://docs.copilotkit.ai/angular/ag2) | 4310-4312 · 8410-8412 | building |
 | `1-frameworks/agno/angular` | Tayyab765/copilotkit-agno-angular | main | [docs](https://docs.copilotkit.ai/angular/agno) | 4320-4322 · 8420-8422 | building |
@@ -29,7 +29,7 @@ GitHub owner: `MMMustafakamran` unless the row names another. One repo per frame
 | `1-frameworks/antigravity/vue` | copilotkit-antigravity-vue | main | [docs](https://docs.copilotkit.ai/vue/google-antigravity) | 5170 · 8530-8539 | building |
 | `1-frameworks/antigravity/angular` | copilotkit-antigravity-angular | main | [docs](https://docs.copilotkit.ai/angular/google-antigravity) | 4330-4331 · 8430-8431 | building |
 | `1-frameworks/antigravity/react-native` | copilotkit-antigravity-react-native | main | [docs](https://docs.copilotkit.ai/react-native/google-antigravity) | 8330-8333 · 8339 | building |
-| `1-frameworks/deepagents/react` | copilotkit-deepagents-python-react | main | [docs](https://docs.copilotkit.ai/deepagents) | 3240 · 8241-8244 | building |
+| `1-frameworks/deepagents/react` | Tayyab765/copilotkit-deepagents-python-react | main | [docs](https://docs.copilotkit.ai/deepagents) | 3240 · 8241-8244 | building |
 | `1-frameworks/claude-sdk-python/react-native` | copilotkit-claude-sdk-python-react-native | main | [docs](https://docs.copilotkit.ai/react-native/claude-sdk-python) | 8340-8343 · 8349 | building |
 | `1-frameworks/claude-sdk-typescript/react-native` | copilotkit-claude-sdk-typescript-react-native | main | [docs](https://docs.copilotkit.ai/react-native/claude-sdk-typescript) | 8350-8353 · 8359 | building |
 | `1-frameworks/agent-spec/react-native` | copilotkit-agent-spec-react-native | main | [docs](https://docs.copilotkit.ai/react-native/agent-spec) | 8360-8363 · 8369 | building |
