@@ -1947,8 +1947,7 @@
     "5220": "frontend (Vite; doc: 5173)",
     "8620": "runtime (my-copilot-app/server.agno.ts, one CopilotRuntime per path prefix; doc: 8200)",
     "8621": "Agno AgentOS (backend/agent_server.py): one AGUI interface per page agent at /<name>/agui",
-    "8622": "the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only; doc: 8200, via PORT)",
-    "8623": "Components and surfaces page's own server.ts (my-copilot-app/server.genui.ts, BuiltInAgent + TanStack AI; doc: 8200, hardcoded)"
+    "8622": "the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only; doc: 8200, via PORT)"
    },
    "keys": [
     "OPENAI_API_KEY",
@@ -1957,7 +1956,7 @@
    "notes": [
     "The doc's ports 5173 / 8200 / 8000 are overridden. The runtime is one CopilotRuntime per path prefix (`/<page>/api/copilotkit`), each an `HttpAgent` to an AGUI interface on 8621.",
     "The Vue quickstart is the generic BuiltInAgent setup (no Agno agent): it runs verbatim on 8622; every guide page talks to Agno agents on 8621 (harness wiring).",
-    "The Declarative pages (Components and surfaces) live under /agno/generative-ui/components with Vue tabs (not under /vue/agno): their `docPath` is a full URL. The main page runs its own server.ts on 8623; the sub-pages use the Agno stand-in agent on 8621.",
+    "The Declarative pages (Components and surfaces) live under /agno/generative-ui/components with Vue tabs (not under /vue/agno): their `docPath` is a full URL. Every page runs on the Agno stand-in agent (8621) through the runtime (8620), the page's own path for an existing setup (\"Do step 3 only\"), not its step 2 BuiltInAgent.",
     "Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`).",
     "`vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings."
    ],
@@ -1974,7 +1973,6 @@
     "health": [
      "8621/health",
      "8622/api/copilotkit/info",
-     "8623/api/copilotkit/info",
      "8620/api/copilotkit/info",
      "5220/"
     ],
