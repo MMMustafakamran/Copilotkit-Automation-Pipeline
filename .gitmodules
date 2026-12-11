@@ -24,10 +24,10 @@
 	url = https://github.com/MMMustafakamran/copilotkit-langgraph-python-react.git
 [submodule "1-frameworks/ag2/react"]
 	path = 1-frameworks/ag2/react
-	url = https://github.com/MMMustafakamran/copilotkit-ag2-react.git
+	url = https://github.com/Tayyab765/copilotkit-ag2-react.git
 [submodule "1-frameworks/agno/react"]
 	path = 1-frameworks/agno/react
-	url = https://github.com/MMMustafakamran/copilotkit-agno-react.git
+	url = https://github.com/Tayyab765/copilotkit-agno-react.git
 [submodule "1-frameworks/google-adk/react"]
 	path = 1-frameworks/google-adk/react
 	url = https://github.com/AhmedSaeed5000/Google-ADK-React.git
@@ -69,7 +69,7 @@
 	url = https://github.com/MMMustafakamran/copilotkit-claude-sdk-typescript-react-native.git
 [submodule "1-frameworks/deepagents/react"]
 	path = 1-frameworks/deepagents/react
-	url = https://github.com/MMMustafakamran/copilotkit-deepagents-python-react.git
+	url = https://github.com/Tayyab765/copilotkit-deepagents-python-react.git
 [submodule "1-frameworks/agent-spec/react-native"]
 	path = 1-frameworks/agent-spec/react-native
 	url = https://github.com/MMMustafakamran/copilotkit-agent-spec-react-native.git
