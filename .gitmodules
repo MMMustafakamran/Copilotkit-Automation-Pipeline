@@ -143,3 +143,9 @@
 [submodule "1-frameworks/deepagents/vue"]
 	path = 1-frameworks/deepagents/vue
 	url = https://github.com/Tayyab765/copilotkit-deepagents-vue.git
+[submodule "1-frameworks/ag2/vue"]
+	path = 1-frameworks/ag2/vue
+	url = https://github.com/Tayyab765/copilotkit-ag2-vue.git
+[submodule "1-frameworks/ms-agent-python/vue"]
+	path = 1-frameworks/ms-agent-python/vue
+	url = https://github.com/Tayyab765/copilotkit-ms-agent-python-vue.git
