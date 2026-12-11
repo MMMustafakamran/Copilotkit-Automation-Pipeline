@@ -2085,6 +2085,56 @@
     "syncNote": "runner Python 3.13 (backend/.python-version)"
    }
   },
+  "ms-agent-python/vue": {
+   "repo": "copilotkit-ms-agent-python-vue",
+   "owner": "Tayyab765",
+   "branch": "main",
+   "state": "active",
+   "framework": "Microsoft Agent Framework (Python)",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue/ms-agent-python",
+   "videoPrefix": "MAF-vue",
+   "ports": {
+    "5270": "frontend (Vite)",
+    "8270": "runtime (my-copilot-app/server.agents.ts, one CopilotRuntime per path prefix)",
+    "8271": "quickstart agent (backend/main.py, Microsoft Agent Framework quickstart main.py)",
+    "8272": "page agents (backend/pages.py): build with agents, shared state, HITL, readables, sub-agents and the failing pages' verbatim agents",
+    "8275": "the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Copied from openai-agents-python/vue: the Vue guide pages' code is the same on both doc trees; the Python agents are Microsoft Agent Framework (backend/), not OpenAI Agents SDK.",
+    "Status of every page comes from the team doc (2-shared/team-doc/team-testing-doc.docx, Microsoft-agent-framework (Python) > Guides (Vue)); pages it does not cover were set ✅ by the owner.",
+    "The Vue quickstart is the generic BuiltInAgent quickstart (my-copilot-app/server.ts, 8275); every other page runs on server.agents.ts (8270), whose HttpAgents reach backend/main.py (8271, the MS Agent Framework quickstart main.py) and backend/pages.py (8272).",
+    "Every add_agent_framework_fastapi_endpoint call needs single_user=True (CHANGED; the published call raises at startup).",
+    "The doc's ports 5173 / 8200 / 8000 are overridden.",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).",
+    "`vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings.",
+    "The Declarative pages (Components and surfaces + 8 sub-pages) live under /ms-agent-python/generative-ui/components with Vue tabs (not under /vue/ms-agent-python): their `docPath` is a full URL. They run on the quickstart agent on 8271 through the runtime's per-page prefixes, the page's own path for an existing setup (\"Do step 3 only\"), not its step 2 BuiltInAgent."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "my-copilot-app",
+    "npm": [
+     "my-copilot-app"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8271/docs",
+     "8272/docs",
+     "8275/",
+     "8270/api/copilotkit/info",
+     "5270/"
+    ],
+    "probeShards": 3
+   }
+  },
   "deepagents/angular": {
    "repo": "copilotkit-deepagents-angular",
    "owner": "Tayyab765",
@@ -2184,6 +2234,54 @@
      "5230/"
     ],
     "envScript": "ci/write-env.sh"
+   }
+  },
+  "ag2/vue": {
+   "repo": "copilotkit-ag2-vue",
+   "owner": "Tayyab765",
+   "branch": "main",
+   "state": "building",
+   "framework": "AG2",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue/ag2",
+   "videoPrefix": "AG2-vue",
+   "ports": {
+    "5240": "frontend (Vite; doc: 5173)",
+    "8650": "runtime (my-copilot-app/server.agents.ts, one CopilotRuntime per path prefix; doc: 8200)",
+    "8651": "AG2 agent server (backend/agent_server.py): /default + each page's own agent.py at /<page>/chat",
+    "8652": "the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only; doc: 8200, via PORT)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Copied from openai-agents-python/vue; the Vue pages' frontend code is the same doc text as ms-agent-python/vue, so those page roots were taken from it. The agents are AG2 (backend/), not OpenAI Agents SDK.",
+    "Status of every page comes from the team doc (2-shared/team-doc/team-testing-doc.docx, AG2 > Guides (Vue)); MCP Apps (✅) and Build with agents (N/A) are not in it and were set by the owner.",
+    "The Vue quickstart is the generic BuiltInAgent setup (my-copilot-app/server.ts, 8652); every other page runs on server.agents.ts (8650), whose HttpAgents reach backend/agent_server.py (8651): /default for frontend-only pages, the page's own agent.py for Shared State, HITL and Sub-agents.",
+    "The doc's ports 5173 / 8200 / 8000 are overridden.",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).",
+    "`vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings.",
+    "The Declarative pages (Components and surfaces + 8 sub-pages) live under /ag2/generative-ui/components with Vue tabs (not under /vue/ag2): their `docPath` is a full URL. They run on the AG2 agent on 8651 /default through the runtime's per-page prefixes, the page's own path for an existing setup (\"Do step 3 only\"), not its step 2 BuiltInAgent."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "my-copilot-app",
+    "npm": [
+     "my-copilot-app"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8651/health",
+     "8652/api/copilotkit/info",
+     "8650/api/copilotkit/info",
+     "5240/"
+    ],
+    "probeShards": 3,
+    "syncNote": "runner Python 3.13 (backend/.python-version)"
    }
   }
  }

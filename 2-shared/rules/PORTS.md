@@ -233,6 +233,11 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8800 | Copilot Runtime (frontend/server.ts): /api/copilotkit plus /threads, /voice, /auth mounts |
 |  | 8801 | agent server (backend/agent_server.py, Microsoft Agent Framework): /default, /subagents, /readables, /health |
 |  | 8802 | Copilot Runtime for frontend-genui/ (frontend-genui/server.ts, runtime 1.91) |
+| copilotkit-ms-agent-python-vue (`ms-agent-python/vue`) | 5270 | frontend (Vite) |
+|  | 8270 | runtime (my-copilot-app/server.agents.ts, one CopilotRuntime per path prefix) |
+|  | 8271 | quickstart agent (backend/main.py, Microsoft Agent Framework quickstart main.py) |
+|  | 8272 | page agents (backend/pages.py): build with agents, shared state, HITL, readables, sub-agents and the failing pages' verbatim agents |
+|  | 8275 | the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only) |
 | copilotkit-deepagents-angular (`deepagents/angular`) | 4390 | frontend (ng serve) |
 |  | 4391 | ng serve for frontend-headless/ (Headless UI page only) |
 |  | 4392 | ng serve for frontend-genui/ (Components and surfaces pages) |
@@ -244,3 +249,7 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8640 | Copilot Runtime (my-copilot-app/server.deepagents.ts, one runtime per path prefix) |
 |  | 8641 | Deep Agents server (`langgraph dev`, backend/langgraph.json), one graph per agent |
 |  | 8645 | the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only) |
+| copilotkit-ag2-vue (`ag2/vue`) | 5240 | frontend (Vite; doc: 5173) |
+|  | 8650 | runtime (my-copilot-app/server.agents.ts, one CopilotRuntime per path prefix; doc: 8200) |
+|  | 8651 | AG2 agent server (backend/agent_server.py): /default + each page's own agent.py at /<page>/chat |
+|  | 8652 | the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only; doc: 8200, via PORT) |
