@@ -756,6 +756,86 @@
     "envScript": "ci/write-env.sh"
    }
   },
+  "google-adk-js/angular": {
+   "repo": "Google-ADK-JS-Angular",
+   "owner": "AhmedSaeed5000",
+   "branch": "main",
+   "state": "building",
+   "framework": "Google ADK JS",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/google-adk-js",
+   "videoPrefix": "ADKJS-angular",
+   "ports": {
+    "4660": "frontend (ng serve)",
+    "4661": "ng serve for frontend-headless/ (Headless UI page only, if needed)",
+    "8660": "Copilot Runtime with the in-process ADK JS agent (frontend/server.ts; doc port 8200 overridden by PORT)"
+   },
+   "keys": [
+    "GOOGLE_API_KEY",
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Built from the google-adk/angular harness. ADK JS runs inside the Copilot Runtime process (`ADKJSAgent` from `@ag-ui/adk-js`), so there is no separate agent server and no backend/.",
+    "All pages marked ✅ by the owner's decision (2026-12-17), without probing.",
+    "Models run as published (Gemini, `GOOGLE_API_KEY`)."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "frontend-headless"
+    ],
+    "shards": 5,
+    "health": [
+     "8660/api/copilotkit/info",
+     "4660/"
+    ]
+   }
+  },
+  "google-adk-js/react-native": {
+   "repo": "Google-ADK-JS-React-Native",
+   "owner": "AhmedSaeed5000",
+   "branch": "main",
+   "state": "building",
+   "framework": "Google ADK JS",
+   "ui": "react-native",
+   "docs": "https://docs.copilotkit.ai/react-native/google-adk-js",
+   "videoPrefix": "ADKJS-rn",
+   "ports": {
+    "8670": "Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8670",
+    "8671": "quickstart Copilot Runtime (MyCopilotApp/server.ts)",
+    "8672": "page runtimes (MyCopilotApp/runtime/pages-server.ts), ADK JS agents in-process",
+    "8679": "device mirror (autorecorder/actions/android-mirror.ts): the emulator screen as the demo window"
+   },
+   "keys": [
+    "GOOGLE_API_KEY",
+    "OPENAI_API_KEY"
+   ],
+   "notes": [
+    "Built from the google-adk/react-native harness. ADK JS runs inside the Copilot Runtime process (`ADKJSAgent`), so there is no backend/.",
+    "The quickstart shows only a `BuiltInAgent` runtime (OpenAI key), no ADK JS: a doc defect kept verbatim. Guide pages with ADK JS agent code run in MyCopilotApp/runtime/pages-server.ts.",
+    "All pages marked ✅ by the owner's decision (2026-12-17), without probing.",
+    "The doc's runtime port 8200 is overridden with its own `PORT`; guide pages' `localhost:8200` runtime URLs are `CHANGED:` to `10.0.2.2:<harness port>`."
+   ],
+   "ci": {
+    "template": "react-native",
+    "appDir": "MyCopilotApp",
+    "npm": [
+     "MyCopilotApp"
+    ],
+    "shards": 4,
+    "probeShards": 4,
+    "probeTimeout": 120,
+    "health": [
+     "8670/status",
+     "8671/api/copilotkit/info",
+     "8672/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  },
   "langgraph-typescript/vue": {
    "repo": "copilotkit-langgraph-typescript-vue",
    "branch": "main",

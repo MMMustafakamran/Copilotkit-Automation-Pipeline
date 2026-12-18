@@ -86,6 +86,13 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8772 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with an ADK agent |
 |  | 8773 | ADK agent server (backend/, Python) |
 |  | 8779 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
+| Google-ADK-JS-Angular (`google-adk-js/angular`) | 4660 | frontend (ng serve) |
+|  | 4661 | ng serve for frontend-headless/ (Headless UI page only, if needed) |
+|  | 8660 | Copilot Runtime with the in-process ADK JS agent (frontend/server.ts; doc port 8200 overridden by PORT) |
+| Google-ADK-JS-React-Native (`google-adk-js/react-native`) | 8670 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8670 |
+|  | 8671 | quickstart Copilot Runtime (MyCopilotApp/server.ts) |
+|  | 8672 | page runtimes (MyCopilotApp/runtime/pages-server.ts), ADK JS agents in-process |
+|  | 8679 | device mirror (autorecorder/actions/android-mirror.ts): the emulator screen as the demo window |
 | copilotkit-langgraph-typescript-vue (`langgraph-typescript/vue`) | 5160 | frontend (Vite) |
 |  | 8510 | runtime (my-copilot-app/server.langgraph.ts, one CopilotRuntime per path prefix, LangGraphAgents) |
 |  | 8511 | quickstart agent (agent/, LangGraph CLI, graph sample_agent) |

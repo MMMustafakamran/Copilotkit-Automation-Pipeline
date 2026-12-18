@@ -22,6 +22,8 @@ GitHub owner: `MMMustafakamran` unless the row names another. One repo per frame
 | `1-frameworks/google-adk/vue` | AhmedSaeed5000/Google-ADK-Vue | main | [docs](https://docs.copilotkit.ai/vue/google-adk) | 5150 · 8500-8502 · 8504-8506 | building |
 | `1-frameworks/google-adk/angular` | AhmedSaeed5000/Google-ADK-Angular | main | [docs](https://docs.copilotkit.ai/angular/google-adk) | 4760-4761 · 8760-8761 | building |
 | `1-frameworks/google-adk/react-native` | AhmedSaeed5000/Google-ADK-React-Native | main | [docs](https://docs.copilotkit.ai/react-native/google-adk) | 8770-8773 · 8779 | building |
+| `1-frameworks/google-adk-js/angular` | AhmedSaeed5000/Google-ADK-JS-Angular | main | [docs](https://docs.copilotkit.ai/angular/google-adk-js) | 4660-4661 · 8660 | building |
+| `1-frameworks/google-adk-js/react-native` | AhmedSaeed5000/Google-ADK-JS-React-Native | main | [docs](https://docs.copilotkit.ai/react-native/google-adk-js) | 8670-8672 · 8679 | building |
 | `1-frameworks/langgraph-typescript/vue` | copilotkit-langgraph-typescript-vue | main | [docs](https://docs.copilotkit.ai/vue/langgraph-typescript) | 5160 · 8510-8515 | building |
 | `1-frameworks/mastra/react` | copilotkit-mastra-react | main | [docs](https://docs.copilotkit.ai/mastra) | 3210 · 8211 | building |
 | `1-frameworks/pydantic-ai/react` | copilotkit-pydantic-ai-react | main | [docs](https://docs.copilotkit.ai/pydantic-ai) | 3220 · 8221-8224 | building |
