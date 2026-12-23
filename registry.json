@@ -248,6 +248,106 @@
     "envScript": "ci/write-env.sh"
    }
   },
+  "langgraph-python/vue": {
+   "repo": "copilotkit-langgraph-python-vue",
+   "owner": "yasirkhn11",
+   "branch": "main",
+   "state": "building",
+   "framework": "LangGraph (Python)",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue/langgraph-python",
+   "videoPrefix": "LGP-vue",
+   "ports": {
+    "5300": "frontend (Vite)",
+    "8370": "runtime (my-copilot-app/server.openai.ts, one runtime per path prefix)",
+    "8372": "page agents: chat (backend/a, langgraph dev)",
+    "8374": "page agents: generative UI (backend/b, langgraph dev)",
+    "8375": "the Vue quickstart's own server.ts (quickstart route only)",
+    "8376": "page agents: shared state, HITL, sub-agents and the guide agent for pages with no agent (backend/c, langgraph dev)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Copied from openai-agents-python/vue: the Vue guide pages share their frontend snippets; the agents are LangGraph (Python), served over AG-UI with ag-ui-langgraph.",
+    "Status of every page comes from the team doc (2-shared/team-doc/team-testing-doc.docx, \"Guides (Vue) - LangGraph\", LangGraph.python column).",
+    "The doc's ports 5173 / 8200 / 8000 are overridden. Page agents take 8372–8379; the runtime is one CopilotRuntime per path prefix (`/<page>/api/copilotkit`).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`).",
+    "`vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings.",
+    "Backends are LangGraph Python (copied from langgraph-python/react/backend): page graphs run under `langgraph dev`; pages with no agent of their own use the HITL page's frontend_tools.py graph."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "my-copilot-app",
+    "npm": [
+     "my-copilot-app"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8372/ok",
+     "8374/ok",
+     "8375/api/copilotkit/info",
+     "8376/ok",
+     "8370/api/copilotkit/info",
+     "5300/"
+    ],
+    "probeShards": 3,
+    "syncNote": "runner Python 3.13; doc requires >=3.13",
+    "filmBlockedInput": true
+   }
+  },
+  "langgraph-python/angular": {
+   "repo": "copilotkit-langgraph-python-angular-qa",
+   "owner": "yasirkhn11",
+   "branch": "main",
+   "state": "building",
+   "framework": "LangGraph (Python)",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/langgraph-python",
+   "videoPrefix": "LGP-angular",
+   "ports": {
+    "4410": "frontend (ng serve)",
+    "4411": "ng serve for frontend-headless/ (Headless UI page only)",
+    "8380": "Copilot Runtime (frontend/server.ts), /threads mount",
+    "8381": "quickstart agent (backend/main.py, the React LangGraph quickstart's FastAPI main.py)",
+    "8382": "Sub-agents graph (backend/c, langgraph dev)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Copied from openai-agents-python/angular: the Angular guide pages share their frontend snippets; the agents are LangGraph (Python), served over AG-UI with ag-ui-langgraph.",
+    "Status of every page comes from the team doc (2-shared/team-doc/team-testing-doc.docx, \"Angular Guides ( LangGraph )\", LangGraph.python column).",
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8380); the browser posts to it across origins.",
+    "The Headless UI page runs alone in `frontend-headless/` (4411).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).",
+    "`ng serve` type-checks: TypeScript errors in a page's code are dev blockers, not build-only findings.",
+    "Backends are LangGraph Python (copied from langgraph-python/react/backend): the quickstart agent is the React quickstart's FastAPI main.py; page graphs run under `langgraph dev`."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "frontend-headless"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8381/health",
+     "8382/ok",
+     "8380/api/copilotkit/info",
+     "4410/"
+    ]
+   }
+  },
   "deepagents/react-native": {
    "repo": "copilotkit-deepagents-python-react-native",
    "branch": "main",
