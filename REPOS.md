@@ -59,5 +59,6 @@ GitHub owner: `MMMustafakamran` unless the row names another. One repo per frame
 | `1-frameworks/ms-agent-dotnet/react` | yasirkhn11/copilotkit-ms-agent-dotnet-react-v2 | main | [docs](https://docs.copilotkit.ai/ms-agent-dotnet) | 3400 · 8661-8664 | building |
 | `1-frameworks/ms-agent-dotnet/vue` | yasirkhn11/copilotkit-ms-agent-dotnet-vue | main | [docs](https://docs.copilotkit.ai/vue/ms-agent-dotnet) | 5280 · 8680-8682 · 8685 | building |
 | `1-frameworks/ms-agent-dotnet/angular` | yasirkhn11/copilotkit-ms-agent-dotnet-angular-v2 | main | [docs](https://docs.copilotkit.ai/angular/ms-agent-dotnet) | 4810-4812 · 8810-8813 | building |
+| `1-frameworks/ms-agent-harness-dotnet/react` | yasirkhn11/copilotkit-ms-agent-harness-dotnet-react | main | [docs](https://docs.copilotkit.ai/ms-agent-harness-dotnet) | 3410 · 8691-8694 | building |
 
 Template to copy for a new framework, by frontend: react → `openai-agents-python/react`, react-native → `openai-agents-python/react-native`, vue → `openai-agents-python/vue`, angular → `openai-agents-python/angular`.

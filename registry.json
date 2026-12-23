@@ -2437,6 +2437,54 @@
     ],
     "envScript": "ci/write-env.sh"
    }
+  },
+  "ms-agent-harness-dotnet/react": {
+   "repo": "copilotkit-ms-agent-harness-dotnet-react",
+   "owner": "yasirkhn11",
+   "branch": "main",
+   "state": "building",
+   "framework": "Microsoft Agent Framework Harness (.NET)",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/ms-agent-harness-dotnet",
+   "videoPrefix": "MSH-react",
+   "ports": {
+    "3410": "frontend (Next.js; Copilot Runtime at /api/copilotkit and /api/copilotkit-pages)",
+    "8691": "quickstart agent (backend/AGUIServer, .NET, doc Program.cs)",
+    "8692": "page agents group A (backend/PageAgents, .NET Harness): chat, look and feel, threads, frontend tools, readables",
+    "8693": "page agents group B (backend/PageAgents, .NET Harness): generative UI",
+    "8694": "page agents group C (backend/PageAgents, .NET Harness): shared state, HITL, interrupts, sub-agents"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Status of every page comes from the team doc (2-shared/team-doc/team-testing-doc.docx, \"Microsoft-agent Harness (.NET)\").",
+    "Copied from ms-agent-dotnet/react: the two doc trees share the quickstart and most frontend snippets; the guide pages' agents use Microsoft Agent Harness (`AsHarnessAgent`, package Microsoft.Agents.AI.Harness).",
+    "OPENAI_API_KEY: .NET user secret locally (the doc's `dotnet user-secrets set`), environment variable in CI; ASP.NET configuration reads both.",
+    "Env files: `frontend/.env.local` (`CPK_INTELLIGENCE_API_KEY`).",
+    "`npm run dev` never type-checks: TS errors are build-only findings.",
+    "The doc's port 8000 is hardcoded in Program.cs: CHANGED to 8691 there and in the runtime URL."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [],
+    "dotnet": [
+     "backend/AGUIServer",
+     "backend/PageAgents"
+    ],
+    "shards": 6,
+    "health": [
+     "8691/",
+     "8692/health",
+     "3410/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
   }
  }
 }

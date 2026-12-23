@@ -269,3 +269,8 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8811 | agent (backend/AGUIServer, .NET: the main .NET quickstart's Program.cs, mapped at /) |
 |  | 8812 | Copilot Runtime for frontend-genui/ (frontend-genui/server.ts) |
 |  | 8813 | page agents (backend/PageAgents, .NET): Sub-agents and Readables pages |
+| copilotkit-ms-agent-harness-dotnet-react (`ms-agent-harness-dotnet/react`) | 3410 | frontend (Next.js; Copilot Runtime at /api/copilotkit and /api/copilotkit-pages) |
+|  | 8691 | quickstart agent (backend/AGUIServer, .NET, doc Program.cs) |
+|  | 8692 | page agents group A (backend/PageAgents, .NET Harness): chat, look and feel, threads, frontend tools, readables |
+|  | 8693 | page agents group B (backend/PageAgents, .NET Harness): generative UI |
+|  | 8694 | page agents group C (backend/PageAgents, .NET Harness): shared state, HITL, interrupts, sub-agents |
