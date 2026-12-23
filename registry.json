@@ -153,7 +153,8 @@
    }
   },
   "openai-agents-python/react-native": {
-   "repo": "copilotkit-openai-agents-python-react-native",
+   "repo": "OpenAI-Agents-Python-React-Native",
+   "owner": "AhmedSaeed5000",
    "branch": "main",
    "state": "active",
    "framework": "OpenAI Agents (Python)",
@@ -499,11 +500,12 @@
    },
    "keys": [
     "OPENAI_API_KEY",
-    "CPK_INTELLIGENCE_API_KEY"
+    "CPK_INTELLIGENCE_API_KEY",
+    "GOOGLE_API_KEY"
    ],
    "notes": [
     "Guide pages' agent names are registered in `frontend/harness/agents-{a,b,c}.ts` (no doc step registers them).",
-    "Env files: `backend/.env` (`OPENAI_API_KEY`; the ADK agents run on OpenAI via LiteLlm), `frontend/.env` (`CPK_INTELLIGENCE_API_KEY`), `frontend/.env.local` (`MCP_SERVER_URL`, `OPENAI_TRANSCRIPTION_API_KEY`).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`; the ADK agents run on OpenAI via LiteLlm, except the Reasoning agent, which runs on the doc's Gemini with `GOOGLE_API_KEY`), `frontend/.env` (`CPK_INTELLIGENCE_API_KEY`), `frontend/.env.local` (`MCP_SERVER_URL`, `OPENAI_TRANSCRIPTION_API_KEY`).",
     "`npm run dev` never type-checks: TS errors are build-only findings.",
     "The doc hardcodes port 8000 (runtime `HttpAgent` and `uv run main.py`); both are changed to 8191 (`CHANGED:`)."
    ],
@@ -648,13 +650,14 @@
    },
    "keys": [
     "OPENAI_API_KEY",
-    "CPK_INTELLIGENCE_API_KEY"
+    "CPK_INTELLIGENCE_API_KEY",
+    "GOOGLE_API_KEY"
    ],
    "notes": [
     "Ports 5173 / 8200 / 8000 overridden; one CopilotRuntime per path prefix (`/<page>/api/copilotkit`) on 8500.",
     "The Vue quickstart has no ADK agent: runtime HttpAgents and the ADK quickstart's main.py are harness wiring.",
-    "No Google key: every ADK agent runs on OpenAI gpt-6-luna via LiteLlm.",
-    "Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`).",
+    "The ADK agents run on OpenAI gpt-6-luna via LiteLlm, except State Streaming, which runs on the doc's Gemini with `GOOGLE_API_KEY`.",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`, `GOOGLE_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`).",
     "`vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings."
    ],
    "ci": {
@@ -770,6 +773,44 @@
      "8773/docs"
     ],
     "envScript": "ci/write-env.sh"
+   }
+  },
+  "google-adk-js/angular": {
+   "repo": "Google-ADK-JS-Angular",
+   "owner": "AhmedSaeed5000",
+   "branch": "main",
+   "state": "building",
+   "framework": "Google ADK JS",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/google-adk-js",
+   "videoPrefix": "ADKJS-angular",
+   "ports": {
+    "4660": "frontend (ng serve)",
+    "4661": "ng serve for frontend-headless/ (Headless UI page only, if needed)",
+    "8660": "Copilot Runtime with the in-process ADK JS agent (frontend/server.ts; doc port 8200 overridden by PORT)"
+   },
+   "keys": [
+    "GOOGLE_API_KEY",
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Built from the google-adk/angular harness. ADK JS runs inside the Copilot Runtime process (`ADKJSAgent` from `@ag-ui/adk-js`), so there is no separate agent server and no backend/.",
+    "All pages marked ✅ by the owner's decision (2026-12-17), without probing.",
+    "Models run as published (Gemini, `GOOGLE_API_KEY`)."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "frontend-headless"
+    ],
+    "shards": 5,
+    "health": [
+     "8660/api/copilotkit/info",
+     "4660/"
+    ]
    }
   },
   "langgraph-typescript/vue": {

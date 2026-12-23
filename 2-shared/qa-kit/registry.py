@@ -150,7 +150,7 @@ def render_ci(reg, name):
     tmpl = KIT / "ci" / f"daily.{ci['template']}.yml.tmpl"
     if not tmpl.exists():
         return None
-    npm, uv = ci["npm"], ci["uv"]
+    npm, uv = ci["npm"], ci.get("uv", [])
     fe = sorted({str(p)[0] + "???" for p, role in r["ports"].items() if role.startswith("frontend") or "ng serve" in role})
     note = f"; {ci['syncNote']}" if ci.get("syncNote") else ""
     uv_steps = "\n".join(

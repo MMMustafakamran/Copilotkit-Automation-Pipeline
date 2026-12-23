@@ -9,7 +9,7 @@ GitHub owner: `MMMustafakamran` unless the row names another. One repo per frame
 | `1-frameworks/openai-agents-python/angular` | copilotkit-openai-agents-python-angular | main | [docs](https://docs.copilotkit.ai/angular/openai-agents-python) | 4290-4291 · 8290-8291 | active |
 | `1-frameworks/openai-agents-python/vue` | copilotkit-openai-agents-python-vue | main | [docs](https://docs.copilotkit.ai/vue/openai-agents-python) | 5130 · 8130-8132 · 8134-8136 | active |
 | `1-frameworks/openai-agents-python/react` | copilotkit-openai-agents-python-react | main | [docs](https://docs.copilotkit.ai/openai-agents-python) | 3090 · 8091-8094 | active |
-| `1-frameworks/openai-agents-python/react-native` | copilotkit-openai-agents-python-react-native | main | [docs](https://docs.copilotkit.ai/react-native/openai-agents-python) | 8300-8303 · 8309 | active |
+| `1-frameworks/openai-agents-python/react-native` | AhmedSaeed5000/OpenAI-Agents-Python-React-Native | main | [docs](https://docs.copilotkit.ai/react-native/openai-agents-python) | 8300-8303 · 8309 | active |
 | `1-frameworks/langgraph-python/react-native` | copilotkit-langgraph-python-react-native | main | [docs](https://docs.copilotkit.ai/react-native/langgraph-python) | 8310-8313 · 8319 | building |
 | `1-frameworks/deepagents/react-native` | copilotkit-deepagents-python-react-native | main | [docs](https://docs.copilotkit.ai/react-native/deepagents) | 8320-8323 · 8329 | building |
 | `1-frameworks/langgraph-python/react` | copilotkit-langgraph-python-react | main | [docs](https://docs.copilotkit.ai/langgraph-python) | 3150 · 8151-8154 | building |
@@ -22,6 +22,7 @@ GitHub owner: `MMMustafakamran` unless the row names another. One repo per frame
 | `1-frameworks/google-adk/vue` | AhmedSaeed5000/Google-ADK-Vue | main | [docs](https://docs.copilotkit.ai/vue/google-adk) | 5150 · 8500-8502 · 8504-8506 | building |
 | `1-frameworks/google-adk/angular` | AhmedSaeed5000/Google-ADK-Angular | main | [docs](https://docs.copilotkit.ai/angular/google-adk) | 4760-4761 · 8760-8761 | building |
 | `1-frameworks/google-adk/react-native` | AhmedSaeed5000/Google-ADK-React-Native | main | [docs](https://docs.copilotkit.ai/react-native/google-adk) | 8770-8773 · 8779 | building |
+| `1-frameworks/google-adk-js/angular` | AhmedSaeed5000/Google-ADK-JS-Angular | main | [docs](https://docs.copilotkit.ai/angular/google-adk-js) | 4660-4661 · 8660 | building |
 | `1-frameworks/langgraph-typescript/vue` | copilotkit-langgraph-typescript-vue | main | [docs](https://docs.copilotkit.ai/vue/langgraph-typescript) | 5160 · 8510-8515 | building |
 | `1-frameworks/mastra/react` | copilotkit-mastra-react | main | [docs](https://docs.copilotkit.ai/mastra) | 3210 · 8211 | building |
 | `1-frameworks/pydantic-ai/react` | copilotkit-pydantic-ai-react | main | [docs](https://docs.copilotkit.ai/pydantic-ai) | 3220 · 8221-8224 | building |
