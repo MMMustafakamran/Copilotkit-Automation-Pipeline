@@ -2284,6 +2284,43 @@
     "probeShards": 3,
     "syncNote": "runner Python 3.13 (backend/.python-version)"
    }
+  },
+  "google-adk-js/react": {
+   "repo": "copilotkit-google-adk-js-react",
+   "owner": "Tayyab765",
+   "branch": "main",
+   "state": "building",
+   "framework": "Google ADK (JavaScript)",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/google-adk-js",
+   "videoPrefix": "ADKJS-react",
+   "ports": {
+    "3400": "frontend (Next.js); Copilot Runtime at /api/copilotkit, the ADK JS agents run inside it (@ag-ui/adk-js)"
+   },
+   "keys": [
+    "GOOGLE_API_KEY",
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "No separate agent server: the docs run each ADK JS agent inside the Next.js Copilot Runtime through `@ag-ui/adk-js`.",
+    "Env file: `frontend/.env.local` (`GOOGLE_API_KEY` for the docs' Gemini model, `CPK_INTELLIGENCE_API_KEY` for the Threads pages, `OPENAI_API_KEY` only where a page uses OpenAI itself).",
+    "`npm run dev` never type-checks: TS errors are build-only findings.",
+    "The doc's port 3000 is overridden with `next dev -p 3400` (`CHANGED:`)."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [],
+    "shards": 6,
+    "health": [
+     "3400/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
   }
  }
 }

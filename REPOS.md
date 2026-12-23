@@ -56,5 +56,6 @@ GitHub owner: `MMMustafakamran` unless the row names another. One repo per frame
 | `1-frameworks/deepagents/angular` | Tayyab765/copilotkit-deepagents-angular | main | [docs](https://docs.copilotkit.ai/angular/deepagents) | 4390-4392 · 8630-8633 | building |
 | `1-frameworks/deepagents/vue` | Tayyab765/copilotkit-deepagents-vue | main | [docs](https://docs.copilotkit.ai/vue/deepagents) | 5230 · 8640-8641 · 8645 | building |
 | `1-frameworks/ag2/vue` | Tayyab765/copilotkit-ag2-vue | main | [docs](https://docs.copilotkit.ai/vue/ag2) | 5240 · 8650-8652 | building |
+| `1-frameworks/google-adk-js/react` | Tayyab765/copilotkit-google-adk-js-react | main | [docs](https://docs.copilotkit.ai/google-adk-js) | 3400 | building |
 
 Template to copy for a new framework, by frontend: react → `openai-agents-python/react`, react-native → `openai-agents-python/react-native`, vue → `openai-agents-python/vue`, angular → `openai-agents-python/angular`.
