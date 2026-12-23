@@ -158,3 +158,9 @@
 [submodule "1-frameworks/ms-agent-dotnet/angular"]
 	path = 1-frameworks/ms-agent-dotnet/angular
 	url = https://github.com/yasirkhn11/copilotkit-ms-agent-dotnet-angular-v2.git
+[submodule "1-frameworks/langgraph-python/vue"]
+	path = 1-frameworks/langgraph-python/vue
+	url = https://github.com/yasirkhn11/copilotkit-langgraph-python-vue.git
+[submodule "1-frameworks/langgraph-python/angular"]
+	path = 1-frameworks/langgraph-python/angular
+	url = https://github.com/yasirkhn11/copilotkit-langgraph-python-angular-qa.git
