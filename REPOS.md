@@ -56,5 +56,8 @@ GitHub owner: `MMMustafakamran` unless the row names another. One repo per frame
 | `1-frameworks/deepagents/angular` | Tayyab765/copilotkit-deepagents-angular | main | [docs](https://docs.copilotkit.ai/angular/deepagents) | 4390-4392 · 8630-8633 | building |
 | `1-frameworks/deepagents/vue` | Tayyab765/copilotkit-deepagents-vue | main | [docs](https://docs.copilotkit.ai/vue/deepagents) | 5230 · 8640-8641 · 8645 | building |
 | `1-frameworks/ag2/vue` | Tayyab765/copilotkit-ag2-vue | main | [docs](https://docs.copilotkit.ai/vue/ag2) | 5240 · 8650-8652 | building |
+| `1-frameworks/ms-agent-dotnet/react` | yasirkhn11/copilotkit-ms-agent-dotnet-react-v2 | main | [docs](https://docs.copilotkit.ai/ms-agent-dotnet) | 3400 · 8661-8664 | building |
+| `1-frameworks/ms-agent-dotnet/vue` | yasirkhn11/copilotkit-ms-agent-dotnet-vue | main | [docs](https://docs.copilotkit.ai/vue/ms-agent-dotnet) | 5280 · 8680-8682 · 8685 | building |
+| `1-frameworks/ms-agent-dotnet/angular` | yasirkhn11/copilotkit-ms-agent-dotnet-angular-v2 | main | [docs](https://docs.copilotkit.ai/angular/ms-agent-dotnet) | 4810-4812 · 8810-8812 | building |
 
 Template to copy for a new framework, by frontend: react → `openai-agents-python/react`, react-native → `openai-agents-python/react-native`, vue → `openai-agents-python/vue`, angular → `openai-agents-python/angular`.

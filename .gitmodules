@@ -149,3 +149,12 @@
 [submodule "1-frameworks/ms-agent-python/vue"]
 	path = 1-frameworks/ms-agent-python/vue
 	url = https://github.com/Tayyab765/copilotkit-ms-agent-python-vue.git
+[submodule "1-frameworks/ms-agent-dotnet/react"]
+	path = 1-frameworks/ms-agent-dotnet/react
+	url = https://github.com/yasirkhn11/copilotkit-ms-agent-dotnet-react-v2.git
+[submodule "1-frameworks/ms-agent-dotnet/vue"]
+	path = 1-frameworks/ms-agent-dotnet/vue
+	url = https://github.com/yasirkhn11/copilotkit-ms-agent-dotnet-vue.git
+[submodule "1-frameworks/ms-agent-dotnet/angular"]
+	path = 1-frameworks/ms-agent-dotnet/angular
+	url = https://github.com/yasirkhn11/copilotkit-ms-agent-dotnet-angular-v2.git

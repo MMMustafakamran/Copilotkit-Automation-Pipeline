@@ -156,6 +156,10 @@ def render_ci(reg, name):
     uv_steps = "\n".join(
         f"      - name: Sync {d} (uv, {note.lstrip('; ') or 'runner Python 3.13'})\n        env:\n          UV_PYTHON_DOWNLOADS: never\n"
         f"        run: cd {d} && uv sync --python \"$(command -v python3.13 || command -v python3)\"" for d in uv)
+    # .NET agents (optional `ci.dotnet`: project dirs): the SDK from actions/setup-dotnet, then a restore per dir.
+    dotnet = ci.get("dotnet") or []
+    dotnet_steps = ("      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: '" + ci.get("dotnetVersion", "10.0.x") + "'\n"
+                    + "\n".join(f"      - name: Restore {d} (dotnet)\n        run: cd {d} && dotnet restore" for d in dotnet)) if dotnet else ""
     vals = {
         "REPO": r["repo"], "FOLDER": name, "SHARDS": str(ci.get("shards", 5)),
         "NPM_CSV": ",".join(npm), "UV_CSV": ",".join(uv), "NPM_DIRS": " ".join(npm),
@@ -163,7 +167,7 @@ def render_ci(reg, name):
         "LOCK_PATHS": "\n".join(f"            {d}/package-lock.json" for d in npm + ["autorecorder"]),
         "NM_PATHS": "\n".join(f"            {d}/node_modules" for d in npm + ["autorecorder"]),
         "LOCK_HASH": ", ".join(f"'{d}/package-lock.json'" for d in npm + ["autorecorder"]),
-        "UV_SYNC_STEPS": uv_steps, "HEALTH": " ".join(ci["health"]), "FRONTEND_PORT": "|".join(fe),
+        "UV_SYNC_STEPS": uv_steps, "DOTNET_STEPS": dotnet_steps, "HEALTH": " ".join(ci["health"]), "FRONTEND_PORT": "|".join(fe),
         "ENV_SCRIPT": ci.get("envScript", "ci/write-env.sh"),
         "PROBE_SHARDS": str(ci.get("probeShards", 5)), "PROBE_TIMEOUT": str(ci.get("probeTimeout", 60)),
         # react-native template only (unused by the web template): the app dir the APK is built from,

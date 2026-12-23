@@ -16,6 +16,7 @@ Per repo, only these are written by hand: the `ci` block of its registry entry, 
 |---|---|---|
 | `template` | (required) | `web` → `daily.web.yml.tmpl`, `react-native` → `daily.react-native.yml.tmpl`; a template that doesn't exist = the workflow stays hand-written |
 | `npm`, `uv` | (required) | app dirs (npm installs, lockfiles, node_modules cache, `versions.mjs --npm`) and uv dirs (`uv sync`, `versions.mjs --uv`) |
+| `dotnet` | none | .NET project dirs: adds `actions/setup-dotnet` (`dotnetVersion`, default `10.0.x`) and a `dotnet restore` step per dir |
 | `health` | (required) | `port/path` checks after `start-all.sh`; a frontend port (role `frontend…` or `ng serve`) that stays down fails the job |
 | `shards` | 5 | default parallel record runners |
 | `probeShards` | 5 | default `mode=probe` runners |
