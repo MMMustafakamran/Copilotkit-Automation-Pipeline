@@ -2321,11 +2321,13 @@
     ],
     "uv": [],
     "dotnet": [
-     "backend/AGUIServer"
+     "backend/AGUIServer",
+     "backend/PageAgents"
     ],
     "shards": 6,
     "health": [
      "8661/",
+     "8662/health",
      "3400/"
     ],
     "envScript": "ci/write-env.sh"
@@ -2344,7 +2346,7 @@
     "5280": "frontend (Vite)",
     "8680": "runtime (my-copilot-app/server.agents.ts, one CopilotRuntime per path prefix)",
     "8681": "quickstart agent (backend/AGUIServer, .NET: the main .NET quickstart's Program.cs)",
-    "8682": "page agents (.NET): build with agents, shared state, HITL, readables, sub-agents",
+    "8682": "page agents (backend/PageAgents, .NET): build with agents, shared state, state rendering, tool rendering, HITL, readables, sub-agents",
     "8685": "the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only)"
    },
    "keys": [
@@ -2367,11 +2369,13 @@
     ],
     "uv": [],
     "dotnet": [
-     "backend/AGUIServer"
+     "backend/AGUIServer",
+     "backend/PageAgents"
     ],
     "shards": 5,
     "health": [
      "8681/",
+     "8682/health",
      "8685/",
      "8680/api/copilotkit/info",
      "5280/"
@@ -2394,7 +2398,8 @@
     "4812": "ng serve for frontend-genui/ (Components and surfaces pages)",
     "8810": "Copilot Runtime (frontend/server.ts): /api/copilotkit plus /threads, /voice, /auth mounts",
     "8811": "agent (backend/AGUIServer, .NET: the main .NET quickstart's Program.cs, mapped at /)",
-    "8812": "Copilot Runtime for frontend-genui/ (frontend-genui/server.ts)"
+    "8812": "Copilot Runtime for frontend-genui/ (frontend-genui/server.ts)",
+    "8813": "page agents (backend/PageAgents, .NET): Sub-agents and Readables pages"
    },
    "keys": [
     "OPENAI_API_KEY",
@@ -2418,11 +2423,13 @@
     ],
     "uv": [],
     "dotnet": [
-     "backend/AGUIServer"
+     "backend/AGUIServer",
+     "backend/PageAgents"
     ],
     "shards": 5,
     "health": [
      "8811/",
+     "8813/health",
      "8810/api/copilotkit/info",
      "8812/api/copilotkit/info",
      "4810/",

@@ -260,7 +260,7 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 | copilotkit-ms-agent-dotnet-vue (`ms-agent-dotnet/vue`) | 5280 | frontend (Vite) |
 |  | 8680 | runtime (my-copilot-app/server.agents.ts, one CopilotRuntime per path prefix) |
 |  | 8681 | quickstart agent (backend/AGUIServer, .NET: the main .NET quickstart's Program.cs) |
-|  | 8682 | page agents (.NET): build with agents, shared state, HITL, readables, sub-agents |
+|  | 8682 | page agents (backend/PageAgents, .NET): build with agents, shared state, state rendering, tool rendering, HITL, readables, sub-agents |
 |  | 8685 | the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only) |
 | copilotkit-ms-agent-dotnet-angular-v2 (`ms-agent-dotnet/angular`) | 4810 | frontend (ng serve) |
 |  | 4811 | ng serve for frontend-headless/ (Headless UI page only) |
@@ -268,3 +268,4 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8810 | Copilot Runtime (frontend/server.ts): /api/copilotkit plus /threads, /voice, /auth mounts |
 |  | 8811 | agent (backend/AGUIServer, .NET: the main .NET quickstart's Program.cs, mapped at /) |
 |  | 8812 | Copilot Runtime for frontend-genui/ (frontend-genui/server.ts) |
+|  | 8813 | page agents (backend/PageAgents, .NET): Sub-agents and Readables pages |
