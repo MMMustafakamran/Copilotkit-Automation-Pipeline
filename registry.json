@@ -2295,7 +2295,7 @@
    "docs": "https://docs.copilotkit.ai/google-adk-js",
    "videoPrefix": "ADKJS-react",
    "ports": {
-    "3400": "frontend (Next.js); Copilot Runtime at /api/copilotkit, the ADK JS agents run inside it (@ag-ui/adk-js)"
+    "3420": "frontend (Next.js); Copilot Runtime at /api/copilotkit, the ADK JS agents run inside it (@ag-ui/adk-js)"
    },
    "keys": [
     "GOOGLE_API_KEY",
@@ -2306,7 +2306,7 @@
     "No separate agent server: the docs run each ADK JS agent inside the Next.js Copilot Runtime through `@ag-ui/adk-js`.",
     "Env file: `frontend/.env.local` (`GOOGLE_API_KEY` for the docs' Gemini model, `CPK_INTELLIGENCE_API_KEY` for the Threads pages, `OPENAI_API_KEY` only where a page uses OpenAI itself).",
     "`npm run dev` never type-checks: TS errors are build-only findings.",
-    "The doc's port 3000 is overridden with `next dev -p 3400` (`CHANGED:`)."
+    "The doc's port 3000 is overridden with `next dev -p 3420` (`CHANGED:`)."
    ],
    "ci": {
     "template": "web",
@@ -2317,7 +2317,153 @@
     "uv": [],
     "shards": 6,
     "health": [
+     "3420/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  },
+  "ms-agent-dotnet/react": {
+   "repo": "copilotkit-ms-agent-dotnet-react-v2",
+   "owner": "yasirkhn11",
+   "branch": "main",
+   "state": "building",
+   "framework": "Microsoft Agent Framework (.NET)",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/ms-agent-dotnet",
+   "videoPrefix": "MSD-react",
+   "ports": {
+    "3400": "frontend (Next.js; Copilot Runtime at /api/copilotkit and /api/copilotkit-pages)",
+    "8661": "quickstart agent (backend/AGUIServer, .NET, doc Program.cs)",
+    "8662": "page agents group A (.NET): chat, look and feel, threads, frontend tools, readables",
+    "8663": "page agents group B (.NET): generative UI",
+    "8664": "page agents group C (.NET): shared state, HITL, interrupts, sub-agents"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Status of every page comes from the team doc (2-shared/team-doc/team-testing-doc.docx, Microsoft-agent Harness (.NET), React).",
+    "The frontend is copied from ms-agent-python/react: the React docs of both frameworks share every frontend snippet; only the agent code differs.",
+    "OPENAI_API_KEY: .NET user secret locally (the doc's `dotnet user-secrets set`), environment variable in CI; ASP.NET configuration reads both.",
+    "Env files: `frontend/.env.local` (`CPK_INTELLIGENCE_API_KEY`).",
+    "`npm run dev` never type-checks: TS errors are build-only findings.",
+    "The doc's port 8000 is hardcoded in Program.cs: CHANGED to 8661 there and in the runtime URL."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [],
+    "dotnet": [
+     "backend/AGUIServer"
+    ],
+    "shards": 6,
+    "health": [
+     "8661/",
      "3400/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  },
+  "ms-agent-dotnet/vue": {
+   "repo": "copilotkit-ms-agent-dotnet-vue",
+   "owner": "yasirkhn11",
+   "branch": "main",
+   "state": "building",
+   "framework": "Microsoft Agent Framework (.NET)",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue/ms-agent-dotnet",
+   "videoPrefix": "MSD-vue",
+   "ports": {
+    "5280": "frontend (Vite)",
+    "8680": "runtime (my-copilot-app/server.agents.ts, one CopilotRuntime per path prefix)",
+    "8681": "quickstart agent (backend/AGUIServer, .NET: the main .NET quickstart's Program.cs)",
+    "8682": "page agents (.NET): build with agents, shared state, HITL, readables, sub-agents",
+    "8685": "the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Copied from ms-agent-python/vue: the Vue guide pages' code is the same on both doc trees; the agents are .NET (backend/AGUIServer), not Python.",
+    "Status of every page comes from the team doc (2-shared/team-doc/team-testing-doc.docx, Microsoft-agent-framework (.NET) > Guides (Vue) - MS Dotnet); pages it does not cover are N/A until the owner decides.",
+    "The Vue quickstart is the generic BuiltInAgent quickstart (my-copilot-app/server.ts, 8685); every other page runs on server.agents.ts (8680), whose HttpAgents reach the .NET agent (8681) and the page agents (8682).",
+    "OPENAI_API_KEY: backend/.env, exported by start-all.sh for the .NET agent (the doc uses a .NET user secret) and read by the Node servers.",
+    "The doc's ports 5173 / 8200 / 8000 are overridden (Program.cs hardcodes 8000: CHANGED to 8681).",
+    "`vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "my-copilot-app",
+    "npm": [
+     "my-copilot-app"
+    ],
+    "uv": [],
+    "dotnet": [
+     "backend/AGUIServer"
+    ],
+    "shards": 5,
+    "health": [
+     "8681/",
+     "8685/",
+     "8680/api/copilotkit/info",
+     "5280/"
+    ],
+    "probeShards": 3
+   }
+  },
+  "ms-agent-dotnet/angular": {
+   "repo": "copilotkit-ms-agent-dotnet-angular-v2",
+   "owner": "yasirkhn11",
+   "branch": "main",
+   "state": "building",
+   "framework": "Microsoft Agent Framework (.NET)",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/ms-agent-dotnet",
+   "videoPrefix": "MSD-angular",
+   "ports": {
+    "4810": "frontend (ng serve)",
+    "4811": "ng serve for frontend-headless/ (Headless UI page only)",
+    "4812": "ng serve for frontend-genui/ (Components and surfaces pages)",
+    "8810": "Copilot Runtime (frontend/server.ts): /api/copilotkit plus /threads, /voice, /auth mounts",
+    "8811": "agent (backend/AGUIServer, .NET: the main .NET quickstart's Program.cs, mapped at /)",
+    "8812": "Copilot Runtime for frontend-genui/ (frontend-genui/server.ts)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Copied from ms-agent-python/angular: the guide pages' Angular code is the same on both doc trees; the agent is .NET (backend/AGUIServer), not Python.",
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8810); it binds the .NET agent (8811) with `HttpAgent`.",
+    "The Angular quickstart shows no .NET agent code: backend/AGUIServer is the main .NET quickstart's Program.cs (HARNESS).",
+    "The Headless UI page runs alone in `frontend-headless/` (4811); the Components and surfaces pages in `frontend-genui/` (4812, runtime 8812).",
+    "OPENAI_API_KEY: backend/.env, exported by start-all.sh for the .NET agent (the doc uses a .NET user secret); `frontend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).",
+    "Page statuses are taken from the team QA doc (Angular Guides (MS Dotnet)), not probed; pages it does not cover are N/A until the owner decides."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "frontend-headless",
+     "frontend-genui"
+    ],
+    "uv": [],
+    "dotnet": [
+     "backend/AGUIServer"
+    ],
+    "shards": 5,
+    "health": [
+     "8811/",
+     "8810/api/copilotkit/info",
+     "8812/api/copilotkit/info",
+     "4810/",
+     "4812/"
     ],
     "envScript": "ci/write-env.sh"
    }

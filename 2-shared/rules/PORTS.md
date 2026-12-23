@@ -252,4 +252,20 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8650 | runtime (my-copilot-app/server.agents.ts, one CopilotRuntime per path prefix; doc: 8200) |
 |  | 8651 | AG2 agent server (backend/agent_server.py): /default + each page's own agent.py at /<page>/chat |
 |  | 8652 | the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only; doc: 8200, via PORT) |
-| copilotkit-google-adk-js-react (`google-adk-js/react`) | 3400 | frontend (Next.js); Copilot Runtime at /api/copilotkit, the ADK JS agents run inside it (@ag-ui/adk-js) |
+| copilotkit-google-adk-js-react (`google-adk-js/react`) | 3420 | frontend (Next.js); Copilot Runtime at /api/copilotkit, the ADK JS agents run inside it (@ag-ui/adk-js) |
+| copilotkit-ms-agent-dotnet-react-v2 (`ms-agent-dotnet/react`) | 3400 | frontend (Next.js; Copilot Runtime at /api/copilotkit and /api/copilotkit-pages) |
+|  | 8661 | quickstart agent (backend/AGUIServer, .NET, doc Program.cs) |
+|  | 8662 | page agents group A (.NET): chat, look and feel, threads, frontend tools, readables |
+|  | 8663 | page agents group B (.NET): generative UI |
+|  | 8664 | page agents group C (.NET): shared state, HITL, interrupts, sub-agents |
+| copilotkit-ms-agent-dotnet-vue (`ms-agent-dotnet/vue`) | 5280 | frontend (Vite) |
+|  | 8680 | runtime (my-copilot-app/server.agents.ts, one CopilotRuntime per path prefix) |
+|  | 8681 | quickstart agent (backend/AGUIServer, .NET: the main .NET quickstart's Program.cs) |
+|  | 8682 | page agents (.NET): build with agents, shared state, HITL, readables, sub-agents |
+|  | 8685 | the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only) |
+| copilotkit-ms-agent-dotnet-angular-v2 (`ms-agent-dotnet/angular`) | 4810 | frontend (ng serve) |
+|  | 4811 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 4812 | ng serve for frontend-genui/ (Components and surfaces pages) |
+|  | 8810 | Copilot Runtime (frontend/server.ts): /api/copilotkit plus /threads, /voice, /auth mounts |
+|  | 8811 | agent (backend/AGUIServer, .NET: the main .NET quickstart's Program.cs, mapped at /) |
+|  | 8812 | Copilot Runtime for frontend-genui/ (frontend-genui/server.ts) |

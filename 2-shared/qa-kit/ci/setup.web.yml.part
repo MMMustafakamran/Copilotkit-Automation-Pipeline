@@ -28,6 +28,7 @@
         with:
           python-version: '3.13'
 @@UV_SYNC_STEPS@@
+@@DOTNET_STEPS@@
 
       - name: Cache node_modules + Playwright browser
         id: nm-cache
