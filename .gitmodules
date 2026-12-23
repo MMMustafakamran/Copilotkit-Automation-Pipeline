@@ -3,7 +3,7 @@
 	url = https://github.com/MMMustafakamran/copilotkit-openai-agents-python-react.git
 [submodule "1-frameworks/openai-agents-python/react-native"]
 	path = 1-frameworks/openai-agents-python/react-native
-	url = https://github.com/MMMustafakamran/copilotkit-openai-agents-python-react-native.git
+	url = https://github.com/AhmedSaeed5000/OpenAI-Agents-Python-React-Native.git
 [submodule "1-frameworks/openai-agents-python/vue"]
 	path = 1-frameworks/openai-agents-python/vue
 	url = https://github.com/MMMustafakamran/copilotkit-openai-agents-python-vue.git
@@ -158,3 +158,6 @@
 [submodule "1-frameworks/ms-agent-dotnet/angular"]
 	path = 1-frameworks/ms-agent-dotnet/angular
 	url = https://github.com/yasirkhn11/copilotkit-ms-agent-dotnet-angular-v2.git
+[submodule "1-frameworks/google-adk-js/angular"]
+	path = 1-frameworks/google-adk-js/angular
+	url = https://github.com/AhmedSaeed5000/Google-ADK-JS-Angular.git
