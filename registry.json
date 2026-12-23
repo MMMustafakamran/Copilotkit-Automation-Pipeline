@@ -822,6 +822,51 @@
     "filmBlockedInput": true
    }
   },
+  "langgraph-typescript/angular": {
+   "repo": "copilotkit-langgraph-typescript-angular-qa",
+   "branch": "main",
+   "state": "building",
+   "framework": "LangGraph (TypeScript)",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/langgraph-typescript",
+   "videoPrefix": "LGT-angular",
+   "ports": {
+    "4440": "frontend (ng serve)",
+    "4441": "ng serve for frontend-headless/ (Headless UI page only)",
+    "8440": "Copilot Runtime (frontend/server.ts), /threads mount, LangGraphAgents",
+    "8441": "quickstart agent (agent/, LangGraph CLI, graph sample_agent)",
+    "8442": "page agents (agent/group-c, LangGraph CLI: frontend tools for the guide pages, sub-agents)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Copied from langgraph-python/angular (Angular frontend, same snippets) with the LangGraph TypeScript agents of langgraph-typescript/vue (`agent/`).",
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8440); the browser posts to it across origins.",
+    "The Headless UI page runs alone in `frontend-headless/` (4441).",
+    "Status of every page comes from the team doc (2-shared/team-doc/team-testing-doc.docx, \"Angular Guides ( LangGraph )\", LangGraph.js column).",
+    "Env files: `agent/.env` (`OPENAI_API_KEY`, read by every langgraph.json), `frontend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).",
+    "The LangGraph CLI binds localhost (::1): clients use localhost, never 127.0.0.1. `ng serve` type-checks: TypeScript errors in a page's code are dev blockers."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "frontend-headless",
+     "agent"
+    ],
+    "uv": [],
+    "shards": 5,
+    "health": [
+     "8441/ok",
+     "8442/ok",
+     "8440/api/copilotkit/info",
+     "4440/"
+    ]
+   }
+  },
   "mastra/react": {
    "repo": "copilotkit-mastra-react",
    "branch": "main",
