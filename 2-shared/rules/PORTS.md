@@ -22,7 +22,7 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8092 | page agents group A: chat, look and feel, threads, frontend tools |
 |  | 8093 | page agents group B: generative UI |
 |  | 8094 | page agents group C: shared state, HITL, WebMCP, sub-agents |
-| copilotkit-openai-agents-python-react-native (`openai-agents-python/react-native`) | 8300 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8300 |
+| OpenAI-Agents-Python-React-Native (`openai-agents-python/react-native`) | 8300 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8300 |
 |  | 8301 | quickstart Copilot Runtime (MyCopilotApp/server.ts, built-in agent) |
 |  | 8302 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent |
 |  | 8303 | Python agent server (backend/agent_server.py) |
@@ -32,6 +32,17 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8312 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent |
 |  | 8313 | Python agent server (backend/agent_server.py) |
 |  | 8319 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
+| copilotkit-langgraph-python-vue (`langgraph-python/vue`) | 5300 | frontend (Vite) |
+|  | 8370 | runtime (my-copilot-app/server.openai.ts, one runtime per path prefix) |
+|  | 8372 | page agents: chat (backend/a, langgraph dev) |
+|  | 8374 | page agents: generative UI (backend/b, langgraph dev) |
+|  | 8375 | the Vue quickstart's own server.ts (quickstart route only) |
+|  | 8376 | page agents: shared state, HITL, sub-agents and the guide agent for pages with no agent (backend/c, langgraph dev) |
+| copilotkit-langgraph-python-angular-qa (`langgraph-python/angular`) | 4410 | frontend (ng serve) |
+|  | 4411 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 8380 | Copilot Runtime (frontend/server.ts), /threads mount |
+|  | 8381 | quickstart agent (backend/main.py, the React LangGraph quickstart's FastAPI main.py) |
+|  | 8382 | Sub-agents graph (backend/c, langgraph dev) |
 | copilotkit-deepagents-python-react-native (`deepagents/react-native`) | 8320 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8320 |
 |  | 8321 | quickstart Copilot Runtime (MyCopilotApp/server.ts) |
 |  | 8322 | page runtimes (MyCopilotApp/runtime/pages-server.ts, LangGraphAgent), one per guide page with an agent |
@@ -90,6 +101,9 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8772 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with an ADK agent |
 |  | 8773 | ADK agent server (backend/, Python) |
 |  | 8779 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
+| Google-ADK-JS-Angular (`google-adk-js/angular`) | 4660 | frontend (ng serve) |
+|  | 4661 | ng serve for frontend-headless/ (Headless UI page only, if needed) |
+|  | 8660 | Copilot Runtime with the in-process ADK JS agent (frontend/server.ts; doc port 8200 overridden by PORT) |
 | copilotkit-langgraph-typescript-vue (`langgraph-typescript/vue`) | 5160 | frontend (Vite) |
 |  | 8510 | runtime (my-copilot-app/server.langgraph.ts, one CopilotRuntime per path prefix, LangGraphAgents) |
 |  | 8511 | quickstart agent (agent/, LangGraph CLI, graph sample_agent) |
