@@ -158,6 +158,9 @@
 [submodule "1-frameworks/ms-agent-dotnet/angular"]
 	path = 1-frameworks/ms-agent-dotnet/angular
 	url = https://github.com/yasirkhn11/copilotkit-ms-agent-dotnet-angular-v2.git
+[submodule "1-frameworks/ms-agent-harness-dotnet/react"]
+	path = 1-frameworks/ms-agent-harness-dotnet/react
+	url = https://github.com/yasirkhn11/copilotkit-ms-agent-harness-dotnet-react.git
 [submodule "1-frameworks/google-adk-js/angular"]
 	path = 1-frameworks/google-adk-js/angular
 	url = https://github.com/AhmedSaeed5000/Google-ADK-JS-Angular.git
