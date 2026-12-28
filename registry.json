@@ -153,7 +153,8 @@
    }
   },
   "openai-agents-python/react-native": {
-   "repo": "copilotkit-openai-agents-python-react-native",
+   "repo": "OpenAI-Agents-Python-React-Native",
+   "owner": "AhmedSaeed5000",
    "branch": "main",
    "state": "active",
    "framework": "OpenAI Agents (Python)",
@@ -246,6 +247,106 @@
      "8313/docs"
     ],
     "envScript": "ci/write-env.sh"
+   }
+  },
+  "langgraph-python/vue": {
+   "repo": "copilotkit-langgraph-python-vue",
+   "owner": "yasirkhn11",
+   "branch": "main",
+   "state": "building",
+   "framework": "LangGraph (Python)",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue/langgraph-python",
+   "videoPrefix": "LGP-vue",
+   "ports": {
+    "5300": "frontend (Vite)",
+    "8370": "runtime (my-copilot-app/server.openai.ts, one runtime per path prefix)",
+    "8372": "page agents: chat (backend/a, langgraph dev)",
+    "8374": "page agents: generative UI (backend/b, langgraph dev)",
+    "8375": "the Vue quickstart's own server.ts (quickstart route only)",
+    "8376": "page agents: shared state, HITL, sub-agents and the guide agent for pages with no agent (backend/c, langgraph dev)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Copied from openai-agents-python/vue: the Vue guide pages share their frontend snippets; the agents are LangGraph (Python), served over AG-UI with ag-ui-langgraph.",
+    "Status of every page comes from the team doc (2-shared/team-doc/team-testing-doc.docx, \"Guides (Vue) - LangGraph\", LangGraph.python column).",
+    "The doc's ports 5173 / 8200 / 8000 are overridden. Page agents take 8372–8379; the runtime is one CopilotRuntime per path prefix (`/<page>/api/copilotkit`).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`).",
+    "`vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings.",
+    "Backends are LangGraph Python (copied from langgraph-python/react/backend): page graphs run under `langgraph dev`; pages with no agent of their own use the HITL page's frontend_tools.py graph."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "my-copilot-app",
+    "npm": [
+     "my-copilot-app"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8372/ok",
+     "8374/ok",
+     "8375/api/copilotkit/info",
+     "8376/ok",
+     "8370/api/copilotkit/info",
+     "5300/"
+    ],
+    "probeShards": 3,
+    "syncNote": "runner Python 3.13; doc requires >=3.13",
+    "filmBlockedInput": true
+   }
+  },
+  "langgraph-python/angular": {
+   "repo": "copilotkit-langgraph-python-angular-qa",
+   "owner": "yasirkhn11",
+   "branch": "main",
+   "state": "building",
+   "framework": "LangGraph (Python)",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/langgraph-python",
+   "videoPrefix": "LGP-angular",
+   "ports": {
+    "4410": "frontend (ng serve)",
+    "4411": "ng serve for frontend-headless/ (Headless UI page only)",
+    "8380": "Copilot Runtime (frontend/server.ts), /threads mount",
+    "8381": "quickstart agent (backend/main.py, the React LangGraph quickstart's FastAPI main.py)",
+    "8382": "Sub-agents graph (backend/c, langgraph dev)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Copied from openai-agents-python/angular: the Angular guide pages share their frontend snippets; the agents are LangGraph (Python), served over AG-UI with ag-ui-langgraph.",
+    "Status of every page comes from the team doc (2-shared/team-doc/team-testing-doc.docx, \"Angular Guides ( LangGraph )\", LangGraph.python column).",
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8380); the browser posts to it across origins.",
+    "The Headless UI page runs alone in `frontend-headless/` (4411).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).",
+    "`ng serve` type-checks: TypeScript errors in a page's code are dev blockers, not build-only findings.",
+    "Backends are LangGraph Python (copied from langgraph-python/react/backend): the quickstart agent is the React quickstart's FastAPI main.py; page graphs run under `langgraph dev`."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "frontend-headless"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8381/health",
+     "8382/ok",
+     "8380/api/copilotkit/info",
+     "4410/"
+    ]
    }
   },
   "deepagents/react-native": {
@@ -499,11 +600,12 @@
    },
    "keys": [
     "OPENAI_API_KEY",
-    "CPK_INTELLIGENCE_API_KEY"
+    "CPK_INTELLIGENCE_API_KEY",
+    "GOOGLE_API_KEY"
    ],
    "notes": [
     "Guide pages' agent names are registered in `frontend/harness/agents-{a,b,c}.ts` (no doc step registers them).",
-    "Env files: `backend/.env` (`OPENAI_API_KEY`; the ADK agents run on OpenAI via LiteLlm), `frontend/.env` (`CPK_INTELLIGENCE_API_KEY`), `frontend/.env.local` (`MCP_SERVER_URL`, `OPENAI_TRANSCRIPTION_API_KEY`).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`; the ADK agents run on OpenAI via LiteLlm, except the Reasoning agent, which runs on the doc's Gemini with `GOOGLE_API_KEY`), `frontend/.env` (`CPK_INTELLIGENCE_API_KEY`), `frontend/.env.local` (`MCP_SERVER_URL`, `OPENAI_TRANSCRIPTION_API_KEY`).",
     "`npm run dev` never type-checks: TS errors are build-only findings.",
     "The doc hardcodes port 8000 (runtime `HttpAgent` and `uv run main.py`); both are changed to 8191 (`CHANGED:`)."
    ],
@@ -648,13 +750,14 @@
    },
    "keys": [
     "OPENAI_API_KEY",
-    "CPK_INTELLIGENCE_API_KEY"
+    "CPK_INTELLIGENCE_API_KEY",
+    "GOOGLE_API_KEY"
    ],
    "notes": [
     "Ports 5173 / 8200 / 8000 overridden; one CopilotRuntime per path prefix (`/<page>/api/copilotkit`) on 8500.",
     "The Vue quickstart has no ADK agent: runtime HttpAgents and the ADK quickstart's main.py are harness wiring.",
-    "No Google key: every ADK agent runs on OpenAI gpt-6-luna via LiteLlm.",
-    "Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`).",
+    "The ADK agents run on OpenAI gpt-6-luna via LiteLlm, except State Streaming, which runs on the doc's Gemini with `GOOGLE_API_KEY`.",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`, `GOOGLE_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`).",
     "`vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings."
    ],
    "ci": {
@@ -770,6 +873,44 @@
      "8773/docs"
     ],
     "envScript": "ci/write-env.sh"
+   }
+  },
+  "google-adk-js/angular": {
+   "repo": "Google-ADK-JS-Angular",
+   "owner": "AhmedSaeed5000",
+   "branch": "main",
+   "state": "building",
+   "framework": "Google ADK JS",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/google-adk-js",
+   "videoPrefix": "ADKJS-angular",
+   "ports": {
+    "4660": "frontend (ng serve)",
+    "4661": "ng serve for frontend-headless/ (Headless UI page only, if needed)",
+    "8660": "Copilot Runtime with the in-process ADK JS agent (frontend/server.ts; doc port 8200 overridden by PORT)"
+   },
+   "keys": [
+    "GOOGLE_API_KEY",
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Built from the google-adk/angular harness. ADK JS runs inside the Copilot Runtime process (`ADKJSAgent` from `@ag-ui/adk-js`), so there is no separate agent server and no backend/.",
+    "All pages marked ✅ by the owner's decision (2026-12-17), without probing.",
+    "Models run as published (Gemini, `GOOGLE_API_KEY`)."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "frontend-headless"
+    ],
+    "shards": 5,
+    "health": [
+     "8660/api/copilotkit/info",
+     "4660/"
+    ]
    }
   },
   "langgraph-typescript/vue": {
@@ -2343,7 +2484,7 @@
     "CPK_INTELLIGENCE_API_KEY"
    ],
    "notes": [
-    "Status of every page comes from the team doc (2-shared/team-doc/team-testing-doc.docx, Microsoft-agent Harness (.NET), React).",
+    "Status of every page comes from the team doc (2-shared/team-doc/team-testing-doc.docx, \"Microsoft-agent-framework (.NET)\" > React Guides).",
     "The frontend is copied from ms-agent-python/react: the React docs of both frameworks share every frontend snippet; only the agent code differs.",
     "OPENAI_API_KEY: .NET user secret locally (the doc's `dotnet user-secrets set`), environment variable in CI; ASP.NET configuration reads both.",
     "Env files: `frontend/.env.local` (`CPK_INTELLIGENCE_API_KEY`).",
@@ -2358,11 +2499,13 @@
     ],
     "uv": [],
     "dotnet": [
-     "backend/AGUIServer"
+     "backend/AGUIServer",
+     "backend/PageAgents"
     ],
     "shards": 6,
     "health": [
      "8661/",
+     "8662/health",
      "3400/"
     ],
     "envScript": "ci/write-env.sh"
@@ -2381,7 +2524,7 @@
     "5280": "frontend (Vite)",
     "8680": "runtime (my-copilot-app/server.agents.ts, one CopilotRuntime per path prefix)",
     "8681": "quickstart agent (backend/AGUIServer, .NET: the main .NET quickstart's Program.cs)",
-    "8682": "page agents (.NET): build with agents, shared state, HITL, readables, sub-agents",
+    "8682": "page agents (backend/PageAgents, .NET): build with agents, shared state, state rendering, tool rendering, HITL, readables, sub-agents",
     "8685": "the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only)"
    },
    "keys": [
@@ -2404,11 +2547,13 @@
     ],
     "uv": [],
     "dotnet": [
-     "backend/AGUIServer"
+     "backend/AGUIServer",
+     "backend/PageAgents"
     ],
     "shards": 5,
     "health": [
      "8681/",
+     "8682/health",
      "8685/",
      "8680/api/copilotkit/info",
      "5280/"
@@ -2431,7 +2576,8 @@
     "4812": "ng serve for frontend-genui/ (Components and surfaces pages)",
     "8810": "Copilot Runtime (frontend/server.ts): /api/copilotkit plus /threads, /voice, /auth mounts",
     "8811": "agent (backend/AGUIServer, .NET: the main .NET quickstart's Program.cs, mapped at /)",
-    "8812": "Copilot Runtime for frontend-genui/ (frontend-genui/server.ts)"
+    "8812": "Copilot Runtime for frontend-genui/ (frontend-genui/server.ts)",
+    "8813": "page agents (backend/PageAgents, .NET): Sub-agents and Readables pages"
    },
    "keys": [
     "OPENAI_API_KEY",
@@ -2455,15 +2601,65 @@
     ],
     "uv": [],
     "dotnet": [
-     "backend/AGUIServer"
+     "backend/AGUIServer",
+     "backend/PageAgents"
     ],
     "shards": 5,
     "health": [
      "8811/",
+     "8813/health",
      "8810/api/copilotkit/info",
      "8812/api/copilotkit/info",
      "4810/",
      "4812/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  },
+  "ms-agent-harness-dotnet/react": {
+   "repo": "copilotkit-ms-agent-harness-dotnet-react",
+   "owner": "yasirkhn11",
+   "branch": "main",
+   "state": "building",
+   "framework": "Microsoft Agent Framework Harness (.NET)",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/ms-agent-harness-dotnet",
+   "videoPrefix": "MSH-react",
+   "ports": {
+    "3410": "frontend (Next.js; Copilot Runtime at /api/copilotkit and /api/copilotkit-pages)",
+    "8691": "quickstart agent (backend/AGUIServer, .NET, doc Program.cs)",
+    "8692": "page agents group A (backend/PageAgents, .NET Harness): chat, look and feel, threads, frontend tools, readables",
+    "8693": "page agents group B (backend/PageAgents, .NET Harness): generative UI",
+    "8694": "page agents group C (backend/PageAgents, .NET Harness): shared state, HITL, interrupts, sub-agents"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Status of every page comes from the team doc (2-shared/team-doc/team-testing-doc.docx, \"Microsoft-agent Harness (.NET)\").",
+    "Copied from ms-agent-dotnet/react: the two doc trees share the quickstart and most frontend snippets; the guide pages' agents use Microsoft Agent Harness (`AsHarnessAgent`, package Microsoft.Agents.AI.Harness).",
+    "OPENAI_API_KEY: .NET user secret locally (the doc's `dotnet user-secrets set`), environment variable in CI; ASP.NET configuration reads both.",
+    "Env files: `frontend/.env.local` (`CPK_INTELLIGENCE_API_KEY`).",
+    "`npm run dev` never type-checks: TS errors are build-only findings.",
+    "The doc's port 8000 is hardcoded in Program.cs: CHANGED to 8691 there and in the runtime URL."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [],
+    "dotnet": [
+     "backend/AGUIServer",
+     "backend/PageAgents"
+    ],
+    "shards": 6,
+    "health": [
+     "8691/",
+     "8692/health",
+     "3410/"
     ],
     "envScript": "ci/write-env.sh"
    }
