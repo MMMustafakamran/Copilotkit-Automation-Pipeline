@@ -22,7 +22,7 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8092 | page agents group A: chat, look and feel, threads, frontend tools |
 |  | 8093 | page agents group B: generative UI |
 |  | 8094 | page agents group C: shared state, HITL, WebMCP, sub-agents |
-| copilotkit-openai-agents-python-react-native (`openai-agents-python/react-native`) | 8300 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8300 |
+| OpenAI-Agents-Python-React-Native (`openai-agents-python/react-native`) | 8300 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8300 |
 |  | 8301 | quickstart Copilot Runtime (MyCopilotApp/server.ts, built-in agent) |
 |  | 8302 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent |
 |  | 8303 | Python agent server (backend/agent_server.py) |
@@ -101,6 +101,9 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8772 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with an ADK agent |
 |  | 8773 | ADK agent server (backend/, Python) |
 |  | 8779 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
+| Google-ADK-JS-Angular (`google-adk-js/angular`) | 4660 | frontend (ng serve) |
+|  | 4661 | ng serve for frontend-headless/ (Headless UI page only, if needed) |
+|  | 8660 | Copilot Runtime with the in-process ADK JS agent (frontend/server.ts; doc port 8200 overridden by PORT) |
 | copilotkit-langgraph-typescript-vue (`langgraph-typescript/vue`) | 5160 | frontend (Vite) |
 |  | 8510 | runtime (my-copilot-app/server.langgraph.ts, one CopilotRuntime per path prefix, LangGraphAgents) |
 |  | 8511 | quickstart agent (agent/, LangGraph CLI, graph sample_agent) |
@@ -268,6 +271,7 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8650 | runtime (my-copilot-app/server.agents.ts, one CopilotRuntime per path prefix; doc: 8200) |
 |  | 8651 | AG2 agent server (backend/agent_server.py): /default + each page's own agent.py at /<page>/chat |
 |  | 8652 | the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only; doc: 8200, via PORT) |
+| copilotkit-google-adk-js-react (`google-adk-js/react`) | 3420 | frontend (Next.js); Copilot Runtime at /api/copilotkit, the ADK JS agents run inside it (@ag-ui/adk-js) |
 | copilotkit-ms-agent-dotnet-react-v2 (`ms-agent-dotnet/react`) | 3400 | frontend (Next.js; Copilot Runtime at /api/copilotkit and /api/copilotkit-pages) |
 |  | 8661 | quickstart agent (backend/AGUIServer, .NET, doc Program.cs) |
 |  | 8662 | page agents group A (.NET): chat, look and feel, threads, frontend tools, readables |
@@ -276,7 +280,7 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 | copilotkit-ms-agent-dotnet-vue (`ms-agent-dotnet/vue`) | 5280 | frontend (Vite) |
 |  | 8680 | runtime (my-copilot-app/server.agents.ts, one CopilotRuntime per path prefix) |
 |  | 8681 | quickstart agent (backend/AGUIServer, .NET: the main .NET quickstart's Program.cs) |
-|  | 8682 | page agents (.NET): build with agents, shared state, HITL, readables, sub-agents |
+|  | 8682 | page agents (backend/PageAgents, .NET): build with agents, shared state, state rendering, tool rendering, HITL, readables, sub-agents |
 |  | 8685 | the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only) |
 | copilotkit-ms-agent-dotnet-angular-v2 (`ms-agent-dotnet/angular`) | 4810 | frontend (ng serve) |
 |  | 4811 | ng serve for frontend-headless/ (Headless UI page only) |
@@ -284,3 +288,9 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8810 | Copilot Runtime (frontend/server.ts): /api/copilotkit plus /threads, /voice, /auth mounts |
 |  | 8811 | agent (backend/AGUIServer, .NET: the main .NET quickstart's Program.cs, mapped at /) |
 |  | 8812 | Copilot Runtime for frontend-genui/ (frontend-genui/server.ts) |
+|  | 8813 | page agents (backend/PageAgents, .NET): Sub-agents and Readables pages |
+| copilotkit-ms-agent-harness-dotnet-react (`ms-agent-harness-dotnet/react`) | 3410 | frontend (Next.js; Copilot Runtime at /api/copilotkit and /api/copilotkit-pages) |
+|  | 8691 | quickstart agent (backend/AGUIServer, .NET, doc Program.cs) |
+|  | 8692 | page agents group A (backend/PageAgents, .NET Harness): chat, look and feel, threads, frontend tools, readables |
+|  | 8693 | page agents group B (backend/PageAgents, .NET Harness): generative UI |
+|  | 8694 | page agents group C (backend/PageAgents, .NET Harness): shared state, HITL, interrupts, sub-agents |
