@@ -49,6 +49,12 @@
 [submodule "1-frameworks/mastra/react"]
 	path = 1-frameworks/mastra/react
 	url = https://github.com/MMMustafakamran/copilotkit-mastra-react.git
+[submodule "1-frameworks/mastra/angular"]
+	path = 1-frameworks/mastra/angular
+	url = https://github.com/Muhammad-Hammad-59/copilotkit-mastra-angular.git
+[submodule "1-frameworks/mastra/vue"]
+	path = 1-frameworks/mastra/vue
+	url = https://github.com/Muhammad-Hammad-59/copilotkit-mastra-vue.git
 [submodule "1-frameworks/pydantic-ai/react"]
 	path = 1-frameworks/pydantic-ai/react
 	url = https://github.com/MMMustafakamran/copilotkit-pydantic-ai-react.git
