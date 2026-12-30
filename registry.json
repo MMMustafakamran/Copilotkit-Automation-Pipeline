@@ -1046,6 +1046,89 @@
     "envScript": "ci/write-env.sh"
    }
   },
+  "mastra/angular": {
+   "repo": "copilotkit-mastra-angular",
+   "owner": "Muhammad-Hammad-59",
+   "branch": "main",
+   "state": "building",
+   "framework": "Mastra",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/mastra",
+   "videoPrefix": "MASTRA-angular",
+   "ports": {
+    "4420": "frontend (ng serve; doc: 4200)",
+    "4421": "ng serve for frontend-headless/ (Headless UI page only)",
+    "8720": "Copilot Runtime (frontend/server.ts; doc: 8200), /threads mount",
+    "8721": "Mastra server (backend/, the doc's Mastra project, `PORT=8721 npx mastra dev`; doc: 4111)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8720); the browser posts to it across origins.",
+    "Each doc page is a route in `frontend/` with a chrome-free `<route>/demo`; doc snippets that don't compile are kept verbatim in `frontend/doc-verbatim/`.",
+    "Page statuses come from the team status doc (2-shared/team-doc, Mastra → ANGULAR GUIDE), not probes.",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).",
+    "`ng serve` type-checks: TypeScript errors in a page's code are dev blockers, not build-only findings."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "frontend-headless",
+     "backend"
+    ],
+    "uv": [],
+    "shards": 5,
+    "health": [
+     "8721/api/agents",
+     "8720/api/copilotkit/info",
+     "4420/"
+    ]
+   }
+  },
+  "mastra/vue": {
+   "repo": "copilotkit-mastra-vue",
+   "owner": "Muhammad-Hammad-59",
+   "branch": "main",
+   "state": "building",
+   "framework": "Mastra",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue/mastra",
+   "videoPrefix": "MASTRA-vue",
+   "ports": {
+    "5320": "frontend (Vite; doc: 5173)",
+    "8730": "Copilot Runtime (backend/server.runtime.ts; doc: 8200): the Mastra agents embedded with MastraAgent.getLocalAgents, one CopilotRuntime per path prefix",
+    "8731": "the Vue quickstart's own server.ts (BuiltInAgent; doc: 8200), quickstart route only"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "The doc's ports 5173 / 8200 are overridden. The Mastra agents run inside the runtime process (getLocalAgents): the Shared State page says working memory does not cross getRemoteAgents, so no `mastra dev` server.",
+    "Page statuses come from the team status doc (2-shared/team-doc, Mastra → Vue Guides), not probes.",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `backend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, threads pages).",
+    "`vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "my-copilot-app",
+    "npm": [
+     "my-copilot-app",
+     "backend"
+    ],
+    "uv": [],
+    "shards": 5,
+    "health": [
+     "8730/api/copilotkit/info",
+     "8731/api/copilotkit/info",
+     "5320/"
+    ]
+   }
+  },
   "pydantic-ai/react": {
    "repo": "copilotkit-pydantic-ai-react",
    "branch": "main",

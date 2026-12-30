@@ -28,6 +28,8 @@ GitHub owner: `MMMustafakamran` unless the row names another. One repo per frame
 | `1-frameworks/langgraph-typescript/vue` | copilotkit-langgraph-typescript-vue | main | [docs](https://docs.copilotkit.ai/vue/langgraph-typescript) | 5160 · 8510-8515 | building |
 | `1-frameworks/langgraph-typescript/angular` | yasirkhn11/copilotkit-langgraph-typescript-angular-qa | main | [docs](https://docs.copilotkit.ai/angular/langgraph-typescript) | 4440-4441 · 8440-8442 | building |
 | `1-frameworks/mastra/react` | copilotkit-mastra-react | main | [docs](https://docs.copilotkit.ai/mastra) | 3210 · 8211 | building |
+| `1-frameworks/mastra/angular` | Muhammad-Hammad-59/copilotkit-mastra-angular | main | [docs](https://docs.copilotkit.ai/angular/mastra) | 4420-4421 · 8720-8721 | building |
+| `1-frameworks/mastra/vue` | Muhammad-Hammad-59/copilotkit-mastra-vue | main | [docs](https://docs.copilotkit.ai/vue/mastra) | 5320 · 8730-8731 | building |
 | `1-frameworks/pydantic-ai/react` | copilotkit-pydantic-ai-react | main | [docs](https://docs.copilotkit.ai/pydantic-ai) | 3220 · 8221-8224 | building |
 | `1-frameworks/antigravity/react` | copilotkit-antigravity-react | main | [docs](https://docs.copilotkit.ai/google-antigravity) | 3230 · 8231-8236 | building |
 | `1-frameworks/antigravity/vue` | copilotkit-antigravity-vue | main | [docs](https://docs.copilotkit.ai/vue/google-antigravity) | 5170 · 8530-8539 | building |

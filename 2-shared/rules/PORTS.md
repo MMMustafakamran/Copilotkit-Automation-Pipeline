@@ -118,6 +118,13 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8442 | page agents (agent/group-c, LangGraph CLI: frontend tools for the guide pages, sub-agents) |
 | copilotkit-mastra-react (`mastra/react`) | 3210 | frontend (Next.js; guide pages' Mastra agents embedded via getLocalAgents; Copilot Runtimes at /api/copilotkit*, quickstart at /api/copilotkit-quickstart) |
 |  | 8211 | quickstart agent (backend/, the doc's Mastra project, `PORT=8211 npx mastra dev`) |
+| copilotkit-mastra-angular (`mastra/angular`) | 4420 | frontend (ng serve; doc: 4200) |
+|  | 4421 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 8720 | Copilot Runtime (frontend/server.ts; doc: 8200), /threads mount |
+|  | 8721 | Mastra server (backend/, the doc's Mastra project, `PORT=8721 npx mastra dev`; doc: 4111) |
+| copilotkit-mastra-vue (`mastra/vue`) | 5320 | frontend (Vite; doc: 5173) |
+|  | 8730 | Copilot Runtime (backend/server.runtime.ts; doc: 8200): the Mastra agents embedded with MastraAgent.getLocalAgents, one CopilotRuntime per path prefix |
+|  | 8731 | the Vue quickstart's own server.ts (BuiltInAgent; doc: 8200), quickstart route only |
 | copilotkit-pydantic-ai-react (`pydantic-ai/react`) | 3220 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
 |  | 8221 | quickstart agent (backend/main.py) |
 |  | 8222 | page agents group A: chat, look and feel, threads, frontend tools |
