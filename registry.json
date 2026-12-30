@@ -1299,6 +1299,145 @@
     "envScript": "ci/write-env.sh"
    }
   },
+  "llamaindex/angular": {
+   "repo": "copilotkit-llamaindex-angular",
+   "owner": "Muhammad-Hammad-59",
+   "branch": "main",
+   "state": "building",
+   "framework": "LlamaIndex",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/llamaindex",
+   "videoPrefix": "LLI-angular",
+   "ports": {
+    "4400": "frontend (ng serve; doc: 4200)",
+    "4401": "ng serve for frontend-headless/ (Headless UI page only)",
+    "8780": "Copilot Runtime (frontend/server.ts; doc: 8200), /threads mount",
+    "8781": "LlamaIndex agent server (backend/agent_server.py; doc: 8000): /default (quickstart main.py), /state-io, /subagents"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Built from the openai-agents-python/angular reference; the agent backend is Python LlamaIndex (`llama-index` + `llama-index-protocols-ag-ui`, FastAPI), started with `uv run`.",
+    "Each LlamaIndex router (`get_ag_ui_workflow_router`) is mounted under its own prefix; the runtime registers them as `LlamaIndexAgent`s (`@ag-ui/llamaindex`) at http://localhost:8781/<prefix>/run.",
+    "The doc's ports 4200 / 8200 / 8000 are overridden (QA-RULES §4).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).",
+    "Page statuses come from the team status doc (2-shared/team-doc), not probes.",
+    "`ng serve` type-checks: TypeScript errors in a page's code are dev blockers, not build-only findings."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "frontend-headless"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8781/health",
+     "8780/api/copilotkit/info",
+     "4400/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  },
+  "llamaindex/react": {
+   "repo": "copilotkit-llamaindex-react",
+   "owner": "Muhammad-Hammad-59",
+   "branch": "main",
+   "state": "building",
+   "framework": "LlamaIndex",
+   "ui": "react",
+   "docs": "https://docs.copilotkit.ai/llamaindex",
+   "videoPrefix": "LLI-react",
+   "ports": {
+    "3440": "frontend (Next.js; Copilot Runtime at /api/copilotkit)",
+    "8790": "quickstart agent (backend/main.py; doc: 8000)",
+    "8791": "showcase agent server (backend/showcase: Code-tab agents; frontend AGENT_URL)",
+    "8792": "page agents from the guide pages' own snippets (backend/pages: /frontend-tools, /state-io, /shared-state, /tool-rendering)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Built from the openai-agents-python/react reference; the agent backend is Python LlamaIndex (`llama-index` + `llama-index-protocols-ag-ui`, FastAPI), started with `uv run`.",
+    "`backend/showcase/` is the CopilotKit showcase's `integrations/llamaindex/src` agents + `integrations/_shared` + `shared/python/tools`, copied verbatim (the Code tabs' source); the demo routes are its `src/app/demos`.",
+    "The doc's port 8000 is overridden in `main.py`, with `PORT` for the showcase server and with `AGENT_URL` for the Code-tab routes (QA-RULES §4).",
+    "Env: backend/.env OPENAI_API_KEY; frontend/.env.local AGENT_URL=http://localhost:8791, CPK_INTELLIGENCE_API_KEY, OPENAI_TRANSCRIPTION_API_KEY, MCP_SERVER_URL.",
+    "Page statuses come from the team status doc (2-shared/team-doc), not probes.",
+    "`npm run dev` never type-checks: TS errors are build-only findings."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 6,
+    "health": [
+     "8790/health",
+     "8791/health",
+     "8792/health",
+     "3440/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  },
+  "llamaindex/vue": {
+   "repo": "copilotkit-llamaindex-vue",
+   "owner": "Muhammad-Hammad-59",
+   "branch": "main",
+   "state": "building",
+   "framework": "LlamaIndex",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue/llamaindex",
+   "videoPrefix": "LLI-vue",
+   "ports": {
+    "5660": "frontend (Vite; doc: 5173)",
+    "8820": "runtime (my-copilot-app/server.llamaindex.ts; doc: 8200), one runtime per path prefix",
+    "8821": "LlamaIndex agent server (backend/agent_server.py; doc: 8000): /default (quickstart main.py), /tool-rendering, /hitl, /state-io, /shared-state, /subagents, each `/run`",
+    "8665": "the Vue quickstart's own server.ts (quickstart route only; doc: 8200)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Built from the openai-agents-python/vue reference; the agent backend is Python LlamaIndex (`llama-index` + `llama-index-protocols-ag-ui`, FastAPI), started with `uv run`.",
+    "Each LlamaIndex router (`get_ag_ui_workflow_router`) is mounted under its own prefix; the runtime registers them as `LlamaIndexAgent`s (`@ag-ui/llamaindex`) at http://localhost:8821/<prefix>/run.",
+    "`backend/showcase/` is the CopilotKit showcase's `integrations/llamaindex/src/agents` (shared state, sub-agents), verbatim.",
+    "The doc's ports 5173 / 8200 / 8000 are overridden (QA-RULES §4).",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, threads pages).",
+    "Page statuses come from the team status doc (2-shared/team-doc), not probes.",
+    "`vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "my-copilot-app",
+    "npm": [
+     "my-copilot-app"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8821/health",
+     "8665/",
+     "8820/api/copilotkit/info",
+     "5660/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  },
   "deepagents/react": {
    "repo": "copilotkit-deepagents-python-react",
    "owner": "Tayyab765",

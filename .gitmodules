@@ -46,6 +46,15 @@
 [submodule "1-frameworks/antigravity/react-native"]
 	path = 1-frameworks/antigravity/react-native
 	url = https://github.com/MMMustafakamran/copilotkit-antigravity-react-native.git
+[submodule "1-frameworks/llamaindex/angular"]
+	path = 1-frameworks/llamaindex/angular
+	url = https://github.com/Muhammad-Hammad-59/copilotkit-llamaindex-angular.git
+[submodule "1-frameworks/llamaindex/react"]
+	path = 1-frameworks/llamaindex/react
+	url = https://github.com/Muhammad-Hammad-59/copilotkit-llamaindex-react.git
+[submodule "1-frameworks/llamaindex/vue"]
+	path = 1-frameworks/llamaindex/vue
+	url = https://github.com/Muhammad-Hammad-59/copilotkit-llamaindex-vue.git
 [submodule "1-frameworks/mastra/react"]
 	path = 1-frameworks/mastra/react
 	url = https://github.com/MMMustafakamran/copilotkit-mastra-react.git
