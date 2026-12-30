@@ -190,6 +190,11 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 | copilotkit-built-in-agent-vue (`built-in-agent/vue`) | 5180 | frontend (Vite; doc: 5173, via --port) |
 |  | 8480 | Copilot Runtime (backend/server.ts; doc: 8200, via PORT): /api/copilotkit, -single, -supersede, -sqlite, local MCP stand-ins |
 |  | 8481 | stand-in remote AG-UI agent (backend/harness/remote-agui-server.ts; doc: 8000), HttpAgent target |
+| copilotkit-cloudflare-agents-vue (`cloudflare-agents/vue`) | 5250 | frontend (Vite; doc: 5173) |
+|  | 8690 | runtime (my-copilot-app/server.cloudflare.ts; doc: 8200), one CopilotRuntime per path prefix |
+|  | 8695 | the Vue quickstart's own server.ts (quickstart route only; doc: 8200) |
+|  | 8830 | the Cloudflare Worker (backend/, `wrangler dev`; doc: 8000): /agents/assistant (quickstart), /agents/showcase, /agents/interrupt, /health |
+|  | 8831 | wrangler dev's inspector (default 9229) |
 | Strands-Typescript-Angular (`strands-typescript/angular`) | 4250 | frontend (ng serve) |
 |  | 4251 | ng serve for frontend-headless/ (Headless UI page only) |
 |  | 8250 | Copilot Runtime (frontend/server.ts), /threads mount |
