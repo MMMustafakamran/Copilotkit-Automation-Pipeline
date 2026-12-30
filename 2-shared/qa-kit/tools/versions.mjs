@@ -11,7 +11,8 @@
 //     -> <out>/resolved/<dir>/package.json + package-lock.json | uv.lock (+ pyproject.toml if raised)
 //        (copied over the checkout by each record shard before it installs)
 //        <out>/versions.json, <out>/versions.md   (committed vs installed vs latest)
-// Exit 0 always; a dir that fails to resolve keeps its committed files (said in versions.md).
+// A dir whose full re-resolve fails is retried on its committed lockfile (CopilotKit/AG-UI still latest).
+// Exit 0 always; a dir that fails both keeps its committed files (said in versions.md).
 import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
@@ -68,7 +69,7 @@ async function npmLatest(names) {
 }
 
 const rows = [], notes = [];
-const errText = (e) => String(e.stderr || e.message).split("\n").filter(Boolean).slice(-2).join(" ").slice(0, 200);
+const errText = (e) => String(e.stderr || e.message).split("\n").filter((l) => l && !/complete log of this run|In most cases you or one of your/.test(l)).slice(-2).join(" ").slice(0, 200);
 for (const dir of list(args.npm)) {
   const lock = path.join(dir, "package-lock.json"), pj = path.join(dir, "package.json");
   if (!fs.existsSync(pj)) { notes.push(`${dir}: no package.json, skipped`); continue; }
@@ -88,14 +89,26 @@ for (const dir of list(args.npm)) {
     pinned[n] = v;
   }
   const restore = () => { fs.writeFileSync(pj, pkgText); if (saved) fs.writeFileSync(lock, saved); else if (fs.existsSync(lock)) fs.rmSync(lock); };
+  const resolve = () => run("npm install --package-lock-only --ignore-scripts --no-audit --no-fund", dir);
   try {
     if (Object.keys(pinned).length) fs.writeFileSync(pj, JSON.stringify(pkg, null, 2) + "\n");
     if (fs.existsSync(lock)) fs.rmSync(lock);
-    run("npm install --package-lock-only --ignore-scripts --no-audit --no-fund", dir);
+    resolve();
   } catch (e) {
-    restore();
-    notes.push(`${dir}: resolve with CopilotKit/AG-UI latest failed, the committed package.json + lockfile are used (${errText(e)})`);
-    continue;
+    // A full re-resolve can fail for a reason outside CopilotKit (e.g. a third-party release whose peer
+    // range names a version not yet on npm: ETARGET). Retry on top of the committed lockfile: CopilotKit /
+    // AG-UI still move to latest, everything else stays locked. Only if that fails too is CK left behind.
+    const full = errText(e);
+    try {
+      if (!saved) throw e;
+      fs.writeFileSync(lock, saved);
+      resolve();
+      notes.push(`${dir}: full re-resolve failed (${full}); CopilotKit/AG-UI set to latest on top of the committed lockfile, other deps kept locked`);
+    } catch (e2) {
+      restore();
+      notes.push(`${dir}: resolve with CopilotKit/AG-UI latest failed, the committed package.json + lockfile are used (${full}${e2 === e ? "" : `; retry on the committed lockfile: ${errText(e2)}`})`);
+      continue;
+    }
   }
   const after = npmVersions(lock);
   fs.mkdirSync(path.join(OUT, "resolved", dir), { recursive: true });
