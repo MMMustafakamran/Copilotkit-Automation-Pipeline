@@ -150,6 +150,18 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8332 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent |
 |  | 8333 | Python agent server (backend/agent_server.py) |
 |  | 8339 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
+| copilotkit-llamaindex-angular (`llamaindex/angular`) | 4400 | frontend (ng serve; doc: 4200) |
+|  | 4401 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 8780 | Copilot Runtime (frontend/server.ts; doc: 8200), /threads mount |
+|  | 8781 | LlamaIndex agent server (backend/agent_server.py; doc: 8000): /default (quickstart main.py), /state-io, /subagents |
+| copilotkit-llamaindex-react (`llamaindex/react`) | 3440 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
+|  | 8790 | quickstart agent (backend/main.py; doc: 8000) |
+|  | 8791 | showcase agent server (backend/showcase: Code-tab agents; frontend AGENT_URL) |
+|  | 8792 | page agents from the guide pages' own snippets (backend/pages: /frontend-tools, /state-io, /shared-state, /tool-rendering) |
+| copilotkit-llamaindex-vue (`llamaindex/vue`) | 5660 | frontend (Vite; doc: 5173) |
+|  | 8665 | the Vue quickstart's own server.ts (quickstart route only; doc: 8200) |
+|  | 8820 | runtime (my-copilot-app/server.llamaindex.ts; doc: 8200), one runtime per path prefix |
+|  | 8821 | LlamaIndex agent server (backend/agent_server.py; doc: 8000): /default (quickstart main.py), /tool-rendering, /hitl, /state-io, /shared-state, /subagents, each `/run` |
 | copilotkit-deepagents-python-react (`deepagents/react`) | 3240 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
 |  | 8241 | quickstart agent (backend/main.py, FastAPI tab) |
 |  | 8242 | page agents group A (backend/a, langgraph dev; also the quickstart Deep Agent tab's sample_agent) |

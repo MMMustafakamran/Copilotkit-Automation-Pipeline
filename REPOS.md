@@ -33,6 +33,9 @@ GitHub owner: `MMMustafakamran` unless the row names another. One repo per frame
 | `1-frameworks/antigravity/vue` | copilotkit-antigravity-vue | main | [docs](https://docs.copilotkit.ai/vue/google-antigravity) | 5170 · 8530-8539 | building |
 | `1-frameworks/antigravity/angular` | copilotkit-antigravity-angular | main | [docs](https://docs.copilotkit.ai/angular/google-antigravity) | 4330-4331 · 8430-8431 | building |
 | `1-frameworks/antigravity/react-native` | copilotkit-antigravity-react-native | main | [docs](https://docs.copilotkit.ai/react-native/google-antigravity) | 8330-8333 · 8339 | building |
+| `1-frameworks/llamaindex/angular` | Muhammad-Hammad-59/copilotkit-llamaindex-angular | main | [docs](https://docs.copilotkit.ai/angular/llamaindex) | 4400-4401 · 8780-8781 | building |
+| `1-frameworks/llamaindex/react` | Muhammad-Hammad-59/copilotkit-llamaindex-react | main | [docs](https://docs.copilotkit.ai/llamaindex) | 3440 · 8790-8792 | building |
+| `1-frameworks/llamaindex/vue` | Muhammad-Hammad-59/copilotkit-llamaindex-vue | main | [docs](https://docs.copilotkit.ai/vue/llamaindex) | 5660 · 8665 · 8820-8821 | building |
 | `1-frameworks/deepagents/react` | Tayyab765/copilotkit-deepagents-python-react | main | [docs](https://docs.copilotkit.ai/deepagents) | 3240 · 8241-8244 | building |
 | `1-frameworks/claude-sdk-python/react-native` | copilotkit-claude-sdk-python-react-native | main | [docs](https://docs.copilotkit.ai/react-native/claude-sdk-python) | 8340-8343 · 8349 | building |
 | `1-frameworks/claude-sdk-typescript/react-native` | copilotkit-claude-sdk-typescript-react-native | main | [docs](https://docs.copilotkit.ai/react-native/claude-sdk-typescript) | 8350-8353 · 8359 | building |
