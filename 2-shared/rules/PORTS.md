@@ -123,6 +123,16 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8222 | page agents group A: chat, look and feel, threads, frontend tools |
 |  | 8223 | page agents group B: generative UI |
 |  | 8224 | page agents group C: shared state, HITL, WebMCP, sub-agents |
+| copilotkit-pydantic-ai-vue (`pydantic-ai/vue`) | 5310 | frontend (Vite) |
+|  | 8543 | page agents: tool rendering (backend/pages_genui.py) |
+|  | 8544 | page agents: shared state, HITL, sub-agents (backend/pages_interact.py) |
+|  | 8545 | the Vue quickstart's own server.ts (BuiltInAgent; doc 8200), quickstart route only |
+|  | 8700 | runtime (my-copilot-app/server.runtime.ts, one runtime per path prefix) |
+|  | 8701 | base Pydantic AI agent (backend/main.py): chat, frontend tools, MCP Apps, WebMCP pages |
+| copilotkit-pydantic-ai-angular (`pydantic-ai/angular`) | 4340 | frontend (ng serve; doc: 4200) |
+|  | 4341 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 8710 | Copilot Runtime (frontend/server.ts; doc: 8200), /threads mount |
+|  | 8711 | Pydantic AI agent server (backend/server.py; doc: 8000): /default (quickstart main.py), /subagents |
 | copilotkit-antigravity-react (`antigravity/react`) | 3230 | frontend (Next.js; Copilot Runtime at /api/copilotkit*) |
 |  | 8231 | quickstart agent (backend/main.py) |
 |  | 8232 | Shared State agent (backend/shared_state_main.py; also Render agent state) |

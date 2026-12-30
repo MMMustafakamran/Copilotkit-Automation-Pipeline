@@ -1093,6 +1093,99 @@
     "envScript": "ci/write-env.sh"
    }
   },
+  "pydantic-ai/vue": {
+   "repo": "copilotkit-pydantic-ai-vue",
+   "owner": "Muhammad-Hammad-59",
+   "branch": "main",
+   "state": "building",
+   "framework": "Pydantic AI",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue/pydantic-ai",
+   "videoPrefix": "PYD-vue",
+   "ports": {
+    "5310": "frontend (Vite)",
+    "8700": "runtime (my-copilot-app/server.runtime.ts, one runtime per path prefix)",
+    "8701": "base Pydantic AI agent (backend/main.py): chat, frontend tools, MCP Apps, WebMCP pages",
+    "8543": "page agents: tool rendering (backend/pages_genui.py)",
+    "8544": "page agents: shared state, HITL, sub-agents (backend/pages_interact.py)",
+    "8545": "the Vue quickstart's own server.ts (BuiltInAgent; doc 8200), quickstart route only"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Ports 5173 / 8200 / 8000 overridden; one CopilotRuntime per path prefix (`/<page>/api/copilotkit`) on 8700.",
+    "The Vue quickstart's steps only set up BuiltInAgent: the runtime's HttpAgents and the agents behind them are harness wiring.",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, threads pages).",
+    "`vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "my-copilot-app",
+    "npm": [
+     "my-copilot-app"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8701/",
+     "8543/health",
+     "8544/health",
+     "8545/api/copilotkit/info",
+     "8700/api/copilotkit/info",
+     "5310/"
+    ],
+    "probeShards": 3,
+    "syncNote": "runner Python 3.13"
+   }
+  },
+  "pydantic-ai/angular": {
+   "repo": "copilotkit-pydantic-ai-angular",
+   "owner": "Muhammad-Hammad-59",
+   "branch": "main",
+   "state": "building",
+   "framework": "Pydantic AI",
+   "ui": "angular",
+   "docs": "https://docs.copilotkit.ai/angular/pydantic-ai",
+   "videoPrefix": "PYD-angular",
+   "ports": {
+    "4340": "frontend (ng serve; doc: 4200)",
+    "4341": "ng serve for frontend-headless/ (Headless UI page only)",
+    "8710": "Copilot Runtime (frontend/server.ts; doc: 8200), /threads mount",
+    "8711": "Pydantic AI agent server (backend/server.py; doc: 8000): /default (quickstart main.py), /subagents"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8710); the browser posts to it across origins.",
+    "Each doc page is a route in `frontend/` with a chrome-free `<route>/demo`; doc snippets that don't compile are kept verbatim in `frontend/doc-verbatim/`.",
+    "Page statuses come from the team status doc (2-shared/team-doc), not probes.",
+    "Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).",
+    "`ng serve` type-checks: TypeScript errors in a page's code are dev blockers, not build-only findings."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "frontend",
+    "npm": [
+     "frontend",
+     "frontend-headless"
+    ],
+    "uv": [
+     "backend"
+    ],
+    "shards": 5,
+    "health": [
+     "8711/health",
+     "8710/api/copilotkit/info",
+     "4340/"
+    ]
+   }
+  },
   "antigravity/react": {
    "repo": "copilotkit-antigravity-react",
    "branch": "main",

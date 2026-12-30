@@ -52,6 +52,12 @@
 [submodule "1-frameworks/pydantic-ai/react"]
 	path = 1-frameworks/pydantic-ai/react
 	url = https://github.com/MMMustafakamran/copilotkit-pydantic-ai-react.git
+[submodule "1-frameworks/pydantic-ai/vue"]
+	path = 1-frameworks/pydantic-ai/vue
+	url = https://github.com/Muhammad-Hammad-59/copilotkit-pydantic-ai-vue.git
+[submodule "1-frameworks/pydantic-ai/angular"]
+	path = 1-frameworks/pydantic-ai/angular
+	url = https://github.com/Muhammad-Hammad-59/copilotkit-pydantic-ai-angular.git
 [submodule "1-frameworks/antigravity/react"]
 	path = 1-frameworks/antigravity/react
 	url = https://github.com/MMMustafakamran/copilotkit-antigravity-react.git
