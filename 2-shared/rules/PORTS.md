@@ -209,6 +209,18 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8392 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Strands agent |
 |  | 8393 | Strands agent server (backend/, Node) |
 |  | 8399 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
+| copilotkit-strands-agents-py (`strands-agents-py/react`) | 3430 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
+|  | 8740 | quickstart agent (backend/main.py) |
+|  | 8741 | showcase agent server (backend/showcase: Code-tab agents; frontend AGENT_URL) |
+|  | 8742 | page agents from the guide pages' own snippets (backend/pages) |
+| copilotkit-strands-agents-py-angular (`strands-agents-py/angular`) | 4270 | frontend (ng serve) |
+|  | 4271 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 8750 | Copilot Runtime (frontend/server.ts), /threads mount |
+|  | 8751 | Strands agent server (backend/agent_server.py, FastAPI), one AG-UI endpoint per agent |
+| copilotkit-strands-agents-py-vue (`strands-agents-py/vue`) | 5330 | frontend (Vite) |
+|  | 8280 | runtime (my-copilot-app/server.strands.ts, one runtime per path prefix) |
+|  | 8281 | Strands agent server (backend/agent_server.py, FastAPI), one AG-UI endpoint per agent |
+|  | 8285 | the Vue quickstart's own server.ts (quickstart route only) |
 | copilotkit-claude-sdk-typescript-react (`claude-sdk-typescript/react`) | 3370 | frontend (Next.js dev; every Copilot Runtime route at /api/copilotkit*) |
 |  | 8490 | Claude Agent SDK agent server (backend/src/agent-server.ts, Express; doc 8000, AGENT_PORT) |
 | copilotkit-claude-sdk-typescript-angular (`claude-sdk-typescript/angular`) | 4360 | frontend (ng serve) |

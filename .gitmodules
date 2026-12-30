@@ -94,6 +94,15 @@
 [submodule "1-frameworks/strands-typescript/react-native"]
 	path = 1-frameworks/strands-typescript/react-native
 	url = https://github.com/AhmedSaeed5000/Strands-Typescript-React-Native.git
+[submodule "1-frameworks/strands-agents-py/react"]
+	path = 1-frameworks/strands-agents-py/react
+	url = https://github.com/Muhammad-Hammad-59/copilotkit-strands-agents-py.git
+[submodule "1-frameworks/strands-agents-py/angular"]
+	path = 1-frameworks/strands-agents-py/angular
+	url = https://github.com/Muhammad-Hammad-59/copilotkit-strands-agents-py-angular.git
+[submodule "1-frameworks/strands-agents-py/vue"]
+	path = 1-frameworks/strands-agents-py/vue
+	url = https://github.com/Muhammad-Hammad-59/copilotkit-strands-agents-py-vue.git
 [submodule "1-frameworks/claude-sdk-typescript/react"]
 	path = 1-frameworks/claude-sdk-typescript/react
 	url = https://github.com/Ammar9290/copilotkit-claude-sdk-typescript-react.git
