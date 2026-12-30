@@ -1625,6 +1625,51 @@
     ]
    }
   },
+  "cloudflare-agents/vue": {
+   "repo": "copilotkit-cloudflare-agents-vue",
+   "owner": "Muhammad-Hammad-59",
+   "branch": "main",
+   "state": "building",
+   "framework": "Cloudflare Agents",
+   "ui": "vue",
+   "docs": "https://docs.copilotkit.ai/vue/cloudflare-agents",
+   "videoPrefix": "CFA-vue",
+   "ports": {
+    "5250": "frontend (Vite; doc: 5173)",
+    "8690": "runtime (my-copilot-app/server.cloudflare.ts; doc: 8200), one CopilotRuntime per path prefix",
+    "8830": "the Cloudflare Worker (backend/, `wrangler dev`; doc: 8000): /agents/assistant (quickstart), /agents/showcase, /agents/interrupt, /health",
+    "8831": "wrangler dev's inspector (default 9229)",
+    "8695": "the Vue quickstart's own server.ts (quickstart route only; doc: 8200)"
+   },
+   "keys": [
+    "OPENAI_API_KEY",
+    "CPK_INTELLIGENCE_API_KEY"
+   ],
+   "notes": [
+    "Built from the openai-agents-python/vue reference; the agent backend is a Cloudflare Worker (`agents` + `@ag-ui/cloudflare-agents` + AI SDK) run by `wrangler dev` on workerd with a local Durable Object store: no Cloudflare account or key.",
+    "`backend/src/index.ts` is the Cloudflare quickstart's Worker; `backend/src/agent/` and `backend/shared-tools/` are the CopilotKit showcase's `integrations/cloudflare-agents/src/agent` and `shared/typescript/tools`, verbatim (the source the pages quote).",
+    "The doc's ports 5173 / 8200 / 8000 are overridden (QA-RULES §4).",
+    "Env files: `backend/.dev.vars` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, threads pages).",
+    "`vite` and `wrangler dev` never type-check: `vue-tsc` / `tsc` / `vite build` errors are build-only findings."
+   ],
+   "ci": {
+    "template": "web",
+    "appDir": "my-copilot-app",
+    "npm": [
+     "my-copilot-app",
+     "backend"
+    ],
+    "uv": [],
+    "shards": 5,
+    "health": [
+     "8830/health",
+     "8695/api/copilotkit/info",
+     "8690/api/copilotkit/info",
+     "5250/"
+    ],
+    "envScript": "ci/write-env.sh"
+   }
+  },
   "strands-typescript/angular": {
    "repo": "Strands-Typescript-Angular",
    "owner": "AhmedSaeed5000",

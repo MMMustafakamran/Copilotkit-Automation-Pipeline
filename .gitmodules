@@ -82,6 +82,9 @@
 [submodule "1-frameworks/built-in-agent/vue"]
 	path = 1-frameworks/built-in-agent/vue
 	url = https://github.com/Ammar9290/copilotkit-built-in-agent-vue.git
+[submodule "1-frameworks/cloudflare-agents/vue"]
+	path = 1-frameworks/cloudflare-agents/vue
+	url = https://github.com/Muhammad-Hammad-59/copilotkit-cloudflare-agents-vue.git
 [submodule "1-frameworks/strands-typescript/react"]
 	path = 1-frameworks/strands-typescript/react
 	url = https://github.com/AhmedSaeed5000/Strands-Typscript-React.git
